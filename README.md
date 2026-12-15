@@ -1,4 +1,4 @@
-# Skiils-ayco
+# Skills-ayco
 
 A collection of standalone agent skills. Each skill lives in its own directory under `skills/` and can be installed independently.
 
