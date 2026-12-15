@@ -1,0 +1,1 @@
+# Keep output/ directory tracked while ignoring all generated per-project architectures (output/*).

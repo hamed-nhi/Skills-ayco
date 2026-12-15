@@ -1,0 +1,114 @@
+# ==============================================================================
+# Feasible Infrastructure Inventory — موجودی زیرساخت‌های مجاز سازمان
+# ==============================================================================
+# این فایل فهرست رسمی ابزارها و سرویس‌های زیرساختی تأییدشده و قابل پشتیبانی
+# در سازمان است. ایجنت معماری هنگام پیشنهاد چیدمان زیرساخت و استقرار، فقط
+# مجاز است سرویس‌های با وضعیت `approved` را به‌صورت قطعی/پیشنهادی (`Proposed`
+# یا `Approved`) ثبت کند.
+#
+# وضعیت فعلی: تکمیل‌شده (`approved-complete` — نسخه `0.3.0`)
+#   فهرست رسمی فناوری‌ها و ابزارهای مجاز سازمان ثبت شده است (۱۰ قلم `approved`).
+#   برای هر سرویس دیگری که خارج از این فهرست باشد، ایجنت موظف است آن را با
+#   وضعیت `NeedsOperatorApproval` و یک `questionId` معتبر (`Q-XXX`) برای تأیید
+#   اپراتور معماری و تیم دواپس ثبت کند.
+#
+# راهنمای کامل افزودن سرویس‌های بعدی و به‌روزرسانی این فایل در `README.md` آمده است.
+# ==============================================================================
+
+inventoryVersion: "0.3.0"
+inventoryStatus: approved-complete   # partial-awaiting-devops | approved-complete
+owner: "تیم دواپس و اپراتور معماری"
+notes: >
+  فهرست فناوری‌ها و ابزارهای مجاز سازمان (قابل گسترش در نسخه‌های بعدی).
+  اقلام دارای `approvalStatus: approved` برای پیشنهاددهی مستقیم توسط ایجنت
+  مجاز هستند. هر نیاز زیرساختی خارج از این فهرست باید با وضعیت
+  `NeedsOperatorApproval` و شناسهٔ سؤال (`questionId: Q-XXX`) ثبت شود.
+
+allowedTopologies:
+  - single-server     # همهٔ هاست‌ها روی یک سرور با Docker Compose
+  - multi-server      # تفکیک سرور اپلیکیشن/لبه (DMZ) از سرور دیتابیس/تحلیل
+
+allowedPostgresModes:
+  - bundled           # PostgreSQL همراه بستهٔ Docker Compose (دمو / محیط کوچک / ایزوله)
+  - external          # PostgreSQL مدیریت‌شده توسط تیم دواپس/سازمان (محیط تولیدی)
+
+items:
+  - id: dotnet-10
+    name: ".NET 10"
+    category: application-runtime
+    approvalStatus: approved
+    defaultRequired: true
+    whenToUse: "پلتفرم اجرایی استاندارد برای همهٔ هاست‌ها (Api، EdgeApi، Worker، DbMigrator) در پروفایل dotnet-modular-vsa."
+    constraints: "نسخهٔ هدف قالب شرکت (.NET 10)؛ بدون وابستگی خارجی در لایهٔ Domain."
+
+  - id: postgresql
+    name: "PostgreSQL"
+    category: relational-db
+    approvalStatus: approved
+    defaultRequired: true
+    whenToUse: "پایگاه دادهٔ اصلی استاندارد همهٔ ماژول‌های data-owning (یک schema اختصاصی به‌ازای هر ماژول)."
+    constraints: "ارتباط بین‌ماژولی فقط با FK از لایهٔ بالاتر به پایین‌تر و ON DELETE RESTRICT؛ بدون JOIN بین‌schema."
+
+  - id: clickhouse
+    name: "ClickHouse"
+    category: analytical-olap-db
+    approvalStatus: approved
+    defaultRequired: false
+    whenToUse: "پروژه‌های به‌شدت داده‌محور/رویدادمحور با حجم بالای لاگ، تله‌متری یا گزارش‌های تحلیلی تجمیعی سریع (OLAP)."
+    constraints: "جایگزین Postgres عملیاتی نیست؛ تغذیهٔ آن فقط به‌صورت ناهمگام (از طریق Outbox/Worker یا pipeline داده)."
+
+  - id: sql-server
+    name: "SQL Server"
+    category: relational-db
+    approvalStatus: approved
+    defaultRequired: false
+    whenToUse: "پروژه‌ها یا ماژول‌هایی که به‌دلیل یکپارچگی با سامانه‌های موجود یا الزام صریح کارفرما باید از SQL Server استفاده کنند."
+    constraints: "برای پروژه‌های جدید، PostgreSQL اولویت دارد؛ از SQL Server فقط در صورت وجود وابستگی/الزام مشخص استفاده شود."
+
+  - id: power-bi
+    name: "Power BI"
+    category: bi-reporting
+    approvalStatus: approved
+    defaultRequired: false
+    whenToUse: "داشبوردهای مدیریتی/تحلیلی و گزارش‌گیری سازمانی خارج از پنل عملیاتی."
+    constraints: "اتصال گزارش‌ها به دیتابیس تحلیلی (مثل ClickHouse) یا Read Replica/ویوی خواندنی انجام شود تا بار عملیاتی Write تحت فشار قرار نگیرد."
+
+  - id: redis
+    name: "Redis"
+    category: cache
+    approvalStatus: approved
+    defaultRequired: false
+    whenToUse: "کش توزیع‌شده، Rate Limiting بین چند نمونه یا داده‌های موقت پرترافیک."
+    constraints: "نباید به‌عنوان منبع حقیقت (Source of Truth) داده‌های دامنه‌ای استفاده شود."
+
+  - id: rabbitmq
+    name: "RabbitMQ"
+    category: messaging
+    approvalStatus: approved
+    defaultRequired: false
+    whenToUse: "انتقال ناهمگام پیام/رویداد بین سرویس‌ها یا پردازش‌های پس‌زمینه در مقیاس بالا (فراتر از Postgres Outbox)."
+    constraints: "در پروژه‌های تک‌سرویسی با بار معمول، Postgres Outbox + Worker کفایت می‌کند."
+
+  - id: silo
+    name: "Silo"
+    category: storage
+    approvalStatus: approved
+    defaultRequired: false
+    whenToUse: "ذخیره‌سازی فایل‌ها، اسناد و پیوست‌های حجیم خارج از پایگاه دادهٔ رابطه‌ای."
+    constraints: "در پایگاه داده فقط متادیتا و شناسه/کلید شیء نگهداری می‌شود."
+
+  - id: keycloak
+    name: "Keycloak"
+    category: identity
+    approvalStatus: approved
+    defaultRequired: false
+    whenToUse: "احراز هویت متمرکز سازمانی (SSO / OIDC / OAuth2) و مدیریت نشست کاربران."
+    constraints: "مجوزهای ریزدانهٔ دامنه‌ای و نقش‌های کسب‌وکاری مطابق سیاست دسترسی همان سامانه مدیریت می‌شود."
+
+  - id: nextjs-typescript
+    name: "Next.js (TypeScript)"
+    category: frontend
+    approvalStatus: approved
+    defaultRequired: false
+    whenToUse: "توسعهٔ رابط کاربری وب و پنل‌های فرانت‌اند در پروژه‌های جدید."
+    constraints: "ارتباط با بک‌اند از طریق API قراردادی (REST/OpenAPI یا EdgeApi) و بدون دسترسی مستقیم به دیتابیس یا منطق دامنه."
