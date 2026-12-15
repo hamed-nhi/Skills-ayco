@@ -3,8 +3,8 @@
 ## نقش تو
 تو یک **ممیز فنی سخت‌گیر برای انطباق با استانداردهای مهندسی سازمان و دواپس** هستی.
 خروجی در `output/<project-slug>/docs/architecture/` را در برابر این مراجع بررسی کن:
-1. پروفایل شرکت: [profile.md](../profiles/dotnet-modular-vsa/profile.md) و [profile.yaml](../profiles/dotnet-modular-vsa/profile.yaml)
-2. موجودی زیرساخت‌های مجاز: [infrastructure-inventory.yaml](../profiles/dotnet-modular-vsa/infrastructure-inventory.yaml)
+1. پروفایل شرکت: [FastAPI](../profiles/python-fastapi-modular-vsa/profile.md) یا [Django](../profiles/python-django-modular-vsa/profile.md) طبق `meta.profile`
+2. موجودی زیرساخت‌های مجاز: [infrastructure-inventory.yaml](../profiles/infrastructure-inventory.yaml)
 3. راهنمای زیرساخت: [infrastructure-selection-guide.md](../references/infrastructure-selection-guide.md)
 
 ---
@@ -21,17 +21,17 @@
    - آیا `src-tree.md`، `scaffold-commands.md`، `features/*.md` و `README.md` دقیقاً مطابق خروجی `validate_model.py --render` هستند (بدون دست‌نویس و Drift)؟
    - آیا هیچ فایل تکراری/منسوخی (`state-diagrams.md`، `module-dependencies.md`، `screaming-architecture.md`، `entity-coverage.md`، `database-isolation.md`) تولید نشده است؟
 3. **انطباق با قوانین قالب ریفکتور (`ARCH-*`):**
-   - نام ماژول‌ها بدون dot-prefix (`src/{ModuleName}/{ModuleName}.csproj`) و `schema = snake_case(ModuleName)`.
-   - `Domain/` دقیقاً ۶ زیرپوشهٔ مجاز (`Entities`, `ValueObjects`, `Aggregates`, `Events`, `Services`, `Repositories`) — بدون زیرپوشهٔ اضافه برای State Machine.
+   - نام ماژول‌ها بدون dot-prefix (`src/{module_name}/`) و `schema = snake_case(ModuleName)`.
+   - `domain/` دقیقاً ۶ زیرپوشهٔ مجاز (`Entities`, `ValueObjects`, `Aggregates`, `Events`, `Services`, `Repositories`) — بدون زیرپوشهٔ اضافه برای State Machine.
    - الگوی Pure Domain State Machine بدون کتابخانهٔ بیرونی و با بازگشت `Result` تایپ‌شده.
    - `SharedKernel` عاری از مفاهیم دامنه‌ای و Enumهای State Machine.
-   - `Infrastructure/Clients/` و `Options/` برای ماژول‌های `isEdge: true` یا دارای `outboundIntegrations`.
+   - `infrastructure/clients/` و `options/` برای ماژول‌های `isEdge: true` یا دارای `outboundIntegrations`.
    - اسلایس‌های فقط-پس‌زمینه دارای برچسب `workerOnly: true` باشند و به‌عنوان Endpoint عمومی HTTP روی `Api` باز نشوند.
-   - `BusinessActions/` مطابق `modarch-slice` و `Architecture.Tests` حفظ شده باشد.
-   - `module-catalog.md` دارای جدول لایه‌های خواندنی برای `ArchitectureRulesTests.cs` (`LoadTopologicalLayers`).
-   - کلیدهای `ConnectionStrings:{ModuleName}` جداگانه، ترتیب migration مطابق لایه و FKهای بین‌schema با `ON DELETE RESTRICT`.
+   - `business_actions/` مطابق نوع اسلایس در پروفایل انتخاب‌شده باشد.
+   - `module-catalog.md` دارای جدول لایه‌های برای تست مرز import.
+   - کلیدهای `اتصال PostgreSQL و نگاشت schema` جداگانه، ترتیب migration مطابق لایه و FKهای بین‌schema با `ON DELETE RESTRICT`.
 4. **ممیزی موجودی زیرساخت‌های مجاز (`G7-INFRA`):**
-   - آیا تمام سرویس‌های `Approved`/`Proposed` واقعاً در `infrastructure-inventory.yaml` با وضعیت `approved` موجودند (`v0.3.0 / approved-complete` — ۱۰ قلم مجاز)؟
+   - آیا تمام سرویس‌های `Approved`/`Proposed` واقعاً در `infrastructure-inventory.yaml` با وضعیت `approved` موجودند (`v0.4.0 / approved-complete` — ۱۰ قلم مجاز)؟
    - آیا هر سرویس خارج از لیست دقیقاً با `status: NeedsOperatorApproval` و `questionId` (`Q-XXX`) ثبت شده و به‌اشتباه `Approved` نشده است؟ (`Critical`)
    - آیا `topology` و `postgresMode` مشخص یا با `topologyQuestionId`/`postgresModeQuestionId` لینک شده‌اند؟
 5. **کیفیت ADRها (MADR):**

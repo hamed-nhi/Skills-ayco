@@ -25,7 +25,7 @@ stateDiagram-v2
 ### ۱.۱ Intake (دریافت)
 در حداکثر ۱۰ خط گزارش بده:
 - کدام ورودی‌ها رسید (`سند شناخت`، `Product Brief`، `Shape Pitchها`) و کدام ورودی ضروری کم است (و اثر نبودنش)
-- وضعیت `profiles/dotnet-modular-vsa/infrastructure-inventory.yaml` (آیا `partial-awaiting-devops` است یا `approved-complete`)
+- وضعیت `profiles/infrastructure-inventory.yaml` (آیا `partial-awaiting-devops` است یا `approved-complete`)
 - مسیر خروجی (`output/<project-slug>/docs/architecture/` یا مسیر اعلام‌شده توسط کاربر)
 - یادآوری: طراحی به‌صورت **فونداسیون کلان یک‌باره** (بدون طراحی Incremental) انجام می‌شود و نیازی به `PRD`/`Backlog` نیست.
 
@@ -47,7 +47,7 @@ stateDiagram-v2
 4. **مرز ماژول و Invariantها:** چه چیزی داخل مرز هر ماژول است (`owns`)، چه چیزی صراحتاً بیرون آن است (`excludes`)، و کدام داده‌ها باید اتمیک با هم درست بمانند؟
 5. **چرخهٔ عمر و State Machine:** کدام موجودیت‌ها جریان‌محورند؟ وضعیت‌ها، گذارهای مجاز، حالات خطا/برگشت و مالک هر گذار کیست؟
 6. **زیردامنه و Context Map:** `core` / `supporting` / `generic`؟ `sync` یا `async-outbox`؟ الگوی رابطه (`OHS-PL` / `Customer-Supplier` / `ACL` / `Conformist`)؟ یکپارچگی ورودی (`Edge`) و خروجی (`outboundIntegrations`)؟
-7. **بازیگر، هاست، امنیت و مرز اعتماد (`security`):** پنل‌ها/هاست‌ها (`Api`, `EdgeApi`, `Worker`, `DbMigrator`)، احراز هویت انسانی/شریک، دادهٔ حساس و تفکیک ممیزی امنیتی
+7. **بازیگر، هاست، امنیت و مرز اعتماد (`security`):** پنل‌ها/هاست‌ها (`Api`, `edge_api`, `Worker`, `migration job`)، احراز هویت انسانی/شریک، دادهٔ حساس و تفکیک ممیزی امنیتی
 8. **سیگنال‌های سبک مقیاس و زیرساخت استقرار:** تک‌سرور vs چندسرور، Postgres Bundled vs External، air-gapped، نیاز احتمالی به ClickHouse یا سرویس‌های خارج از Inventory (بدون تحمیل پرسش‌نامهٔ عددی سنگین)
 9. **نام‌گذاری قفل‌شده:** نام انگلیسی `PascalCase` برای Solution، ماژول‌ها، موجودیت‌ها و Stateها
 

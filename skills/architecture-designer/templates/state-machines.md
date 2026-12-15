@@ -3,8 +3,7 @@
 > **منبع حقیقت:** `docs/architecture/architecture.model.yaml` (بخش `stateMachines`)
 > **هدف:** تعریف دقیق، یکپارچه و بدون ابهام چرخهٔ عمر تمام موجودیت‌های جریان‌محور، جلوگیری از `if/else`های
 > پراکنده در `Orchestrator`ها و تضمین سلامت گراف وضعیت‌ها پیش از تولید کد.
-> **الگوی پیاده‌سازی در `.NET` (سازگار با `Architecture.Tests`):** Pure Domain Declarative Transition Table
-> در `Domain/Aggregates/{Aggregate}.cs` + Enumهای `State`/`Trigger` و خطای typed در `Domain/ValueObjects/`
+> **الگوی پایتون:** گذارها را با جدول صریح و Enum در دامنه پیاده کن و تغییر وضعیت را به گذار معتبر محدود کن.
 > (بدون کتابخانهٔ بیرونی و بدون `throw Exception` برای گذارهای نامعتبر — بازگشت `Result`).
 
 ---
@@ -53,12 +52,10 @@ stateDiagram-v2
 | `Processing` | `Cancel` | `Cancelled` | `CancelOrder` | هنوز به شرکت حمل تحویل نشده است | `OrderCancelledEvent` | `Orders.InvalidStateTransition` |
 
 #### نگاشت فایل‌ها برای ایجنت پیاده‌سازی (`arch.generic.md`)
-- `src/Orders/Domain/ValueObjects/OrderState.cs`
-- `src/Orders/Domain/ValueObjects/OrderTrigger.cs`
-- `src/Orders/Domain/ValueObjects/OrdersError.cs` (خطای typed `InvalidStateTransition`)
-- `src/Orders/Domain/Aggregates/Order.cs` (`State { get; private set; }` + جدول گذار `FrozenDictionary` + `TryTransition`)
-- `src/Orders/Domain/Events/Order*Event.cs`
 
+- `src/orders/domain/aggregates/order.py`
+- `src/orders/domain/value_objects/order_state.py`
+- `src/orders/domain/events.py`
 ---
 
 ## ۳. قواعد رفتار خطا، تکرارپذیری (Idempotency) و پیام‌های خارج از ترتیب

@@ -21,7 +21,7 @@
    - آیا برچسب `subdomain` (`core`/`supporting`/`generic`) متناسب است؟
 4. **صحت Context Map، `inProcessModules`، `outboundIntegrations` و رد امنیتی لبه:**
    - آیا هر رابطهٔ `command`/`query`/`event` الگوی DDD و `delivery` درست (`sync` در برابر `async-outbox`) دارد؟
-   - آیا `Contracts/` واقعاً Consumer-driven است؟
+   - آیا `contracts/` واقعاً Consumer-driven است؟
    - آیا ماژول‌های دامنه‌ای طرف فراخوانی همگام Edge در `inProcessModules` هاست `edge` فهرست شده‌اند و آداپتورهای خروجی در `outboundIntegrations` ماژول مالک قرار دارند؟
    - آیا مسیر ثبت ردهای امنیتی لبه (پیش از ورود به دامنه) بدون چرخهٔ وابستگی و جدا از نمای عملیاتی تعریف شده است؟
 5. **ممیزی عمیق State Machineها (`state-machines.md` و `stateMachines` در YAML):**
@@ -31,7 +31,7 @@
    - آیا وضعیت‌های پایانی واقعی هستند و هیچ بن‌بست یا گذار نامعتبر وجود ندارد؟
 6. **کیفیت و استقلال Sliceها (VSA L2):**
    - آیا نام Sliceها فعل دامنه‌ای دقیق دارند (نه `CreateX`/`UpdateX`/`ManageX`)؟
-   - آیا تفکیک `command` (روی ماژول دامنه یا ماژول `isEdge: true`) در برابر `edge` (`--EdgeTriggered` فقط روی ماژول دامنه با `exposesContracts: true`) درست رعایت شده است؟
+   - آیا تفکیک `command` (روی ماژول دامنه یا ماژول `isEdge: true`) در برابر `edge` (فقط روی ماژول دامنه با `exposesContracts: true`) درست رعایت شده است؟
    - آیا هیچ نشانه‌ای از **فراخوانی مستقیم یک Slice از درون Slice دیگر در همان ماژول** وجود دارد؟ (`Major`)
 
 ---

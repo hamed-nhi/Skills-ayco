@@ -3,7 +3,7 @@
 > **چرا این راهنما الزامی است؟**
 > پروژه‌های سازمان ماهیت جریان‌محور (Flow & State) دارند و در قالب اولیهٔ تیم ریفکتور الگوی صریح State Machine
 > دیده نشده بود. نبود State Machine باعث پخش شدن `if/else`های شرطی در Orchestratorها و بروز باگ‌های وضعیت نامعتبر می‌شود.
-> این الگو هم **به‌شدت AI-friendly** است و هم **صددرصد با قواعد `Architecture.Tests` و ۶ زیرپوشهٔ `Domain/` در قالب شرکت سازگار می‌ماند**.
+> این الگو هم **قابل آزمون است و **مستقل از چارچوب وب و ORM می‌ماند**.
 
 ---
 
@@ -21,7 +21,7 @@
 
 هر موجودیت جریان‌محور یک ورودی در بخش `stateMachines:` داخل `architecture.model.yaml` می‌گیرد و سند `docs/architecture/state-machines.md` از روی آن تهیه می‌شود (بدون ساخت فایل تکراری `state-diagrams.md`):
 
-1. **تک‌مالکی مطلق (`ownerModule`):** فقط **یک ماژول data-owning** مالک موجودیت و ماشین وضعیت آن است. هیچ ماژول دیگری حق تغییر مستقیم `State` را ندارد (فقط از طریق `Command` روی `Contracts/` ماژول مالک).
+1. **تک‌مالکی مطلق (`ownerModule`):** فقط **یک ماژول data-owning** مالک موجودیت و ماشین وضعیت آن است. هیچ ماژول دیگری حق تغییر مستقیم `State` را ندارد (فقط از طریق `Command` روی `contracts/` ماژول مالک).
 2. **نام‌گذاری شفاف (`PascalCase` انگلیسی):**
    - **وضعیت‌ها (`states`):** صفت یا حالت پایدار (`Draft`, `Submitted`, `UnderReview`, `Approved`, `Rejected`, `Cancelled`, `Expired`). هرگز فعل نباشد.
    - **محرک‌ها (`trigger`):** فعل دامنه‌ای (`Submit`, `Approve`, `Reject`, `Cancel`, `Expire`).
@@ -50,24 +50,20 @@
 
 ---
 
-## ۳. نگاشت استاندارد به کد `.NET` (سازگار ۱۰۰٪ با قالب ریفکتور)
+## ۳. نگاشت به پایتون
 
-> هیچ زیرپوشهٔ جدیدی زیر `Domain/` ساخته نمی‌شود (`ARCH_STR_002`) و هیچ کتابخانهٔ بیرونی (مثل `Stateless`) وارد `Domain/` نمی‌شود (`ARCH_SLC_001`).
+| مفهوم | محل | قرارداد |
+| --- | --- | --- |
+| وضعیت و محرک | `domain/value_objects/order_state.py` | `Enum` با نام‌های دامنه |
+| جدول گذار و guard | `domain/aggregates/order.py` | نگاشت صریح زوج وضعیت و محرک به وضعیت مقصد و بررسی پیش‌شرط‌ها |
+| گذار نامعتبر | `domain/value_objects/transition_error.py` | نتیجهٔ تایپ‌شده یا استثنای دامنه، ترجمه به پاسخ HTTP در لایهٔ delivery |
+| رویداد دامنه | `domain/events.py` | رویداد تایپ‌شده که همراه با تغییر وضعیت در لایهٔ کاربرد ثبت می‌شود |
 
-| نوع فایل | مسیر دقیق داخل `src/{ModuleName}/` | نقش |
-| :--- | :--- | :--- |
-| Enum وضعیت‌ها | `Domain/ValueObjects/{Aggregate}State.cs` | فهرست وضعیت‌های مجاز |
-| Enum محرک‌ها | `Domain/ValueObjects/{Aggregate}Trigger.cs` | فهرست محرک‌های مجاز |
-| خطای Typed گذار نامعتبر | `Domain/ValueObjects/{ModuleName}Error.cs` | خطای `InvalidStateTransition(current, trigger)` در `Result` |
-| جدول گذار + متدهای دامنه‌ای | `Domain/Aggregates/{Aggregate}.cs` | `State { get; private set; }` + `FrozenDictionary<(State, Trigger), State>` + متد دامنه‌ای با خروجی `Result` |
-| رویدادهای گذار | `Domain/Events/{Aggregate}{PastTense}Event.cs` | رویداد تولیدشده در هر گذار موفق |
-| سیاست گذار چندموجودیتی *(اختیاری)* | `Domain/Services/{Aggregate}TransitionPolicy.cs` | فقط وقتی Guard به چند موجودیت/ValueObject وابسته باشد |
-
----
+در تست واحد، گذارهای مجاز و نامجاز و عدم تغییر وضعیت پس از رد شدن را بررسی کن. ذخیره‌سازی، انتشار outbox و تکرار پردازش در بیرون دامنه انجام می‌شوند.
 
 ## ۴. ضدالگوهای ممنوع (Anti-Patterns)
 
-- ❌ پخش کردن `if (entity.State == ...)` داخل `Delivery/` یا `Workflow/Orchestrator` به‌جای Aggregate
+- ❌ پخش کردن `if (entity.State == ...)` داخل `delivery/` یا `workflow/Orchestrator` به‌جای Aggregate
 - ❌ **فراخوانی مستقیم یک Slice دیگر در همان ماژول برای انجام گذار وضعیت** (در VSA هر Slice مستقل است؛ متد دامنه‌ای Aggregate را صدا بزن)
 - ❌ گذاشتن `public set` روی فیلد `State` موجودیت
 - ❌ گذاشتن Enum وضعیت یک موجودیت در `SharedKernel`

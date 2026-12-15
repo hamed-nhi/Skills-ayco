@@ -10,7 +10,7 @@
 ## پیش‌شرط
 - حداقل: `سند شناخت پروژه` + `Product Brief` (یا پاسخ شفاف کاربر به پرسش‌نامهٔ زمینه و قابلیت‌ها).
 - توصیه‌شده (اختیاری): `Shape Pitchها` (دقیق‌تر شدن Sliceها، Stateها، Rabbit Holes و No-Gos).
-- موجودی زیرساخت: [profiles/dotnet-modular-vsa/infrastructure-inventory.yaml](../profiles/dotnet-modular-vsa/infrastructure-inventory.yaml).
+- موجودی زیرساخت: [profiles/infrastructure-inventory.yaml](../profiles/infrastructure-inventory.yaml).
 
 ---
 
@@ -19,9 +19,9 @@
 ### M1. Intake و تعیین چارچوب
 - ورودی‌های رسیده و وضعیت `infrastructure-inventory.yaml` را گزارش کن (`interaction-protocol.md §1.1`).
 - در یک دور کوتاه این موارد را تأیید بگیر:
-  - نام `Solution` (`PascalCase` انگلیسی — برای `host/{SolutionName}.*`)
+  - شناسهٔ منطقی پروژه در `meta.solution` (`PascalCase` انگلیسی)، با مسیرهای Python به‌شکل `snake_case`
   - اسلاگ پروژه (`projectSlug`) برای مسیر خروجی `output/<project-slug>/docs/architecture/`
-  - پروفایل سبک (پیش‌فرض `dotnet-modular-vsa`)
+  - پروفایل سبک (پیش‌فرض `python-fastapi-modular-vsa` یا `python-django-modular-vsa` با انتخاب صریح)
 
 ### M2. زمینه، امنیت، مقیاس و NFRهای کلان
 از `سند شناخت` و `Product Brief` استخراج کن و فقط کمبودها را با کارت توضیح شفاف بپرس. مقصد: [templates/context-map.md](../templates/context-map.md).
@@ -42,7 +42,7 @@
   - `subdomain`: `core` | `supporting` | `generic`
   - `purpose`: مسئولیت یک‌جمله‌ای بدون «و» (SRP)
   - **`boundaries`:** `owns`، `excludes`، `invariants` و `allowedCallers`
-  - `outboundIntegrations`: در صورت ارسال درخواست خروجی به سامانهٔ بیرونی (ایجاد `Infrastructure/Clients/` و `Options/`)
+  - `outboundIntegrations`: در صورت ارسال درخواست خروجی به سامانهٔ بیرونی (ایجاد `infrastructure/clients/` و `options/`)
   - `status`: **در Commit نهایی تمام ماژول‌های اصلی باید `Confirmed` باشند.** اگر جزئیات قرارداد بیرونی باز است، مرز کلان را با فرض صریح تأییدشدهٔ اپراتور (`A-XXX`) ببند و جزئیات را در `open-questions.md` (`Q-XXX`) پیگیری کن؛ ماژول را از فونداسیون حذف نکن و `plannedDependencies` نساز.
 - نمودارهای `C4 L1` (System Context) و `C4 L2` (Containers / Hosts) را در `context-map.md` بکش.
 
@@ -51,7 +51,7 @@
 - **کنترل پایدار `Idempotency`** فقط درون تراکنش دیتابیس ماژول `dataOwning` مالک قرار می‌گیرد (هرگز در ماژول `Data-Less` مثل Edge).
 - مسیر ثبت ردهای امنیتی لبه (`rejectionAudit` در `security.partnerTrust`) و تفکیک جدول ممیزی امنیتی خام (`Admin Only`) از نمای عملیاتی را مشخص کن.
 - ماژول‌های بدون جدول یا باید در ماژول مالک به‌صورت Slice ادغام شوند، یا با `dataLessJustification` روشن (مثل ماژول `Edge`) توجیه شوند.
-- ترتیب Migration (مطابق لایه)، `DbContext`، کلید `ConnectionStrings:{ModuleName}` و FKهای بین‌schema (`onDelete: RESTRICT`) را یکجا در `entity-ownership.md` ثبت کن.
+- ترتیب Migration (مطابق لایه)، `نگاشت ORM`، کلید `اتصال PostgreSQL و نگاشت schema` و FKهای بین‌schema (`onDelete: RESTRICT`) را یکجا در `entity-ownership.md` ثبت کن.
 
 ### M6. طراحی ماشین‌های وضعیت (`state-machines.md`)
 - طبق [state-machine-guide.md](state-machine-guide.md) همهٔ موجودیت‌های جریان‌محور (≥ ۳ وضعیت و گذارهای قانون‌مند) را شناسایی کن.
@@ -62,10 +62,10 @@
 ### M7. طراحی Sliceهای کلان (VSA L2)، ترکیب هاست‌ها و لایه‌بندی توپولوژیک
 - برای هر ماژول، Sliceهای کلان (`command`, `read`, `edge`) را مشخص کن:
   - روی ماژول `isEdge: true`: endpointهای ورودی شریک از نوع `command` (یا `read`) هستند.
-  - روی ماژول دامنه: عملیاتی که فقط از طریق `Contracts/` توسط ماژول Edge صدا زده می‌شود از نوع `edge` (`--EdgeTriggered true`) است.
-  - عملیاتی که فقط توسط `{Solution}.Worker` اجرا می‌شود `type: command` با پرچم **`workerOnly: true`** می‌گیرد تا به‌عنوان Endpoint عمومی HTTP روی `Api` باز نشود.
+  - روی ماژول دامنه: عملیاتی که فقط از طریق `contracts/` توسط ماژول Edge صدا زده می‌شود از نوع `edge` است.
+  - عملیاتی که فقط توسط `worker` اجرا می‌شود `type: command` با پرچم **`workerOnly: true`** می‌گیرد تا به‌عنوان Endpoint عمومی HTTP روی `Api` باز نشود.
   - فراخوانی مستقیم یک Slice از درون Slice دیگر در همان ماژول **ممنوع** است.
-- ماژول‌های دامنه‌ای که ماژول Edge به‌صورت `sync` صدا می‌زند در `inProcessModules` هاست `EdgeApi` فهرست کن.
+- ماژول‌های دامنه‌ای که ماژول Edge به‌صورت `sync` صدا می‌زند در `inProcessModules` هاست `edge_api` فهرست کن.
 - روابط Context Map را در `dependencies` (بدون `plannedDependencies`) ثبت کن و لایهٔ توپولوژیک هر ماژول را محاسبه کن.
 
 ### M8. پیشنهاد چیدمان زیرساخت و استقرار (`deployment-infrastructure.md`)
@@ -76,7 +76,7 @@
 ### M9. ADRهای هدفمند، Review، Commit و Verify
 1. **ADRهای واقعی و پرهزینه:**
    - `ADR-0001`: سبک معماری و پروفایل + الگوی Pure Domain State Machine
-   - `ADR-0002`: تفکیک هاست‌ها (`Api`, `EdgeApi`, `Worker`, `DbMigrator`) و چیدمان زیرساختی پیشنهادی
+   - `ADR-0002`: تفکیک هاست‌ها (`Api`, `edge_api`, `Worker`, `migration job`) و چیدمان زیرساختی پیشنهادی
    - یک ADR برای هر تصمیم مرزی/پایداری/امنیتی غیربدیهی (با گزینه‌های ردشده و پیامدها؛ بدون ADR کلیشه‌ای).
 2. **Review کوتاه با اپراتور معماری:** ارائهٔ پیش‌نویس ۲دقیقه‌ای به زبان ساده (بدون اصطلاحات سنگین و بدون پاراگراف طولانی فلش‌دار) و گرفتن تأیید صریح.
 3. **Commit:**

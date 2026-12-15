@@ -14,7 +14,7 @@ When verifying `<project-slug>`:
 2. **Inputs provided to each judge:**
    - Only the **raw project inputs** (Discovery doc, Product Brief, optional Shape Pitches)
    - Only the **generated output files** under `output/<project-slug>/docs/architecture/`
-   - Only the **standard rules** (`profiles/dotnet-modular-vsa/*` and `references/*`)
+   - Only the **standard rules** (the selected Python profile under `profiles/` and `references/*`)
    - The judge's own rubric (`verifiers/*-judge.md`)
 3. **Inputs strictly withheld from judges:**
    - The designer agent's conversation history

@@ -30,6 +30,49 @@ def codes(issues: list[vm.Issue], severity: str | None = None) -> set[str]:
 
 
 class ValidateModelV3Tests(unittest.TestCase):
+    def test_python_profiles_render_distinct_scaffolds(self) -> None:
+        model, _, _ = load_base()
+        model["meta"].pop("profile", None)
+        fastapi, _ = vm.resolve_profile(model, None)
+        self.assertEqual(fastapi["id"], "python-fastapi-modular-vsa")
+        self.assertIn("alembic init migrations", vm.generate_scaffold(model, fastapi))
+        self.assertIn("app/main.py", vm.generate_tree(model, fastapi))
+
+        model["meta"]["profile"] = "python-django-modular-vsa"
+        django, _ = vm.resolve_profile(model, None)
+        self.assertEqual(django["id"], "python-django-modular-vsa")
+        self.assertIn("django-admin startproject config .", vm.generate_scaffold(model, django))
+        self.assertIn("manage.py", vm.generate_tree(model, django))
+        self.assertIn("apps.py", vm.generate_tree(model, django))
+        for profile in (fastapi, django):
+            with self.subTest(profile=profile["id"]), tempfile.TemporaryDirectory() as tmp:
+                active, profile_dir = vm.resolve_profile(model, profile["id"])
+                inventory = vm.resolve_inventory(active, profile_dir, None)
+                self.assertEqual(vm.validate(model, active, inventory), [])
+                output = Path(tmp)
+                vm.render_outputs(model, active, output)
+                tree = (output / "src-tree.md").read_text(encoding="utf-8")
+                scaffold = (output / "scaffold-commands.md").read_text(encoding="utf-8")
+                readme = (output / "README.md").read_text(encoding="utf-8")
+                self.assertIn(profile["id"], readme)
+                for artifact in (tree, scaffold):
+                    self.assertIn("dispatch_order_outbox/jobs", artifact)
+                    self.assertNotIn("dispatch_order_outbox/delivery", artifact)
+                    self.assertIn("submit_partner_order/workflow", artifact)
+                    self.assertNotIn("submit_partner_order/delivery", artifact)
+                if profile["framework"] == "django":
+                    self.assertIn("config/edge_urls.py", scaffold)
+                    self.assertIn("python manage.py migrate", scaffold)
+                    self.assertNotIn("alembic", scaffold)
+                else:
+                    self.assertIn("app/edge.py", scaffold)
+                    self.assertIn("alembic upgrade head", scaffold)
+                    self.assertNotIn("manage.py", scaffold)
+
+    def test_legacy_profile_requires_migration(self) -> None:
+        with self.assertRaisesRegex(ValueError, "Migrate"):
+            vm.resolve_profile({"meta": {"profile": "dotnet-modular-vsa"}}, None)
+
     def test_template_model_passes_strict(self) -> None:
         model, profile, inventory = load_base()
         issues = vm.validate(model, profile, inventory)
@@ -90,10 +133,10 @@ class ValidateModelV3Tests(unittest.TestCase):
         orders = next(m for m in model["modules"] if m["name"] == "Orders")
         orders["outboundIntegrations"] = [{"target": "ShippingCarrier", "protocol": "HTTPS", "purpose": "Dispatch notification"}]
         tree = vm.generate_tree(model, profile)
-        self.assertIn("Infrastructure/", tree)
-        self.assertIn("Persistence/", tree)
-        self.assertIn("Clients/", tree)
-        self.assertIn("Options/", tree)
+        self.assertIn("infrastructure/", tree)
+        self.assertIn("persistence/", tree)
+        self.assertIn("clients/", tree)
+        self.assertIn("options/", tree)
         # Ensure module-catalog.md and entity-ownership.md appear and deprecated files do not
         self.assertIn("module-catalog.md", tree)
         self.assertIn("entity-ownership.md", tree)
@@ -115,7 +158,7 @@ class ValidateModelV3Tests(unittest.TestCase):
         self.assertEqual(
             inv_ids,
             {
-                "dotnet-10",
+                "python",
                 "postgresql",
                 "sql-server",
                 "clickhouse",
@@ -234,7 +277,7 @@ class ValidateModelV3Tests(unittest.TestCase):
             )
             orders_md = (out_dir / "features" / "Orders.md").read_text(encoding="utf-8")
             self.assertIn("SubmitPartnerOrder", orders_md)
-            self.assertIn("--EdgeTriggered", (out_dir / "scaffold-commands.md").read_text(encoding="utf-8"))
+            self.assertIn("submit_partner_order/workflow", (out_dir / "scaffold-commands.md").read_text(encoding="utf-8"))
             self.assertIn("OrderLifecycle", orders_md)
             self.assertIn("تولید خودکار", orders_md)
             readme = (out_dir / "README.md").read_text(encoding="utf-8")

@@ -4,7 +4,7 @@ Architecture Knowledge Base Validator & Renderer (v3).
 
 Validates docs/architecture/architecture.model.yaml against the active style profile
 (profiles/<profile>/profile.yaml) and Feasible Infrastructure Inventory
-(profiles/<profile>/infrastructure-inventory.yaml), enforcing macro-foundation quality
+(profiles/infrastructure-inventory.yaml), enforcing macro-foundation quality
 gates from references/quality-gates.md:
   - Complete upfront macro-foundation (no incremental 'plannedDependencies' or 'Candidate')
   - Screaming Architecture & explicit boundaries (owns / excludes / invariants)
@@ -13,7 +13,7 @@ gates from references/quality-gates.md:
   - State Machine graph integrity (reachability, dead-ends, terminal states, slice binding)
   - Context Map dependencies, delivery modes, topological layers, and cycle detection
   - Cross-schema FK rules (RESTRICT, downward layer only)
-  - Host composition (including EdgeApi 'inProcessModules') & outboundIntegrations
+  - Host composition (including edge-host 'inProcessModules') & outboundIntegrations
   - Security & trust boundaries (G7-SEC)
   - Feasible Infrastructure Inventory compliance (G7-INFRA)
 
@@ -108,20 +108,24 @@ def resolve_profile(model: dict[str, Any], explicit_profile: str | None) -> tupl
     script_dir = Path(__file__).resolve().parent
     profiles_root = script_dir.parent / "profiles"
 
-    if explicit_profile:
-        p = Path(explicit_profile)
-        if p.is_file():
-            return load_yaml(p), p.parent
-        candidate = profiles_root / explicit_profile / "profile.yaml"
-        if candidate.is_file():
-            return load_yaml(candidate), candidate.parent
-        raise FileNotFoundError(f"Profile not found: {explicit_profile}")
+    declared = (model.get("meta") or {}).get("profile")
+    legacy = "dotnet-modular-vsa"
+    if declared == legacy or explicit_profile == legacy:
+        raise ValueError(
+            "Migrate the legacy .NET model before validation: use python-fastapi-modular-vsa "
+            "or python-django-modular-vsa, replace the runtime inventory item with 'python', "
+            "and update host and contract examples using the skill README."
+        )
 
-    profile_id = (model.get("meta") or {}).get("profile") or "dotnet-modular-vsa"
-    candidate = profiles_root / profile_id / "profile.yaml"
+    profile_id = explicit_profile or declared or "python-fastapi-modular-vsa"
+    path = Path(profile_id)
+    candidate = path if explicit_profile and path.is_file() else profiles_root / profile_id / "profile.yaml"
     if not candidate.is_file():
-        raise FileNotFoundError(f"Profile '{profile_id}' not found at {candidate}")
-    return load_yaml(candidate), candidate.parent
+        raise FileNotFoundError(f"Profile not found: {profile_id}")
+    profile = load_yaml(candidate)
+    if profile.get("framework") not in {"fastapi", "django"}:
+        raise ValueError(f"Profile '{profile_id}' must specify framework: fastapi or django")
+    return profile, candidate.parent
 
 
 def resolve_inventory(profile: dict[str, Any], profile_dir: Path, explicit_inventory: str | None) -> dict[str, Any] | None:
@@ -203,7 +207,7 @@ def _declared_contract_members(module: dict[str, Any]) -> list[str]:
     if not isinstance(contracts, dict):
         return []
     name = module.get("name", "")
-    facade = contracts.get("facade") or f"I{name}Api"
+    facade = contracts.get("facade") or f"{name}Contracts"
     declared: list[str] = []
     for bucket in ("commands", "queries"):
         for item in contracts.get(bucket) or []:
@@ -471,7 +475,7 @@ def validate(
                     err(
                         "G4",
                         "EDGE_SLICE_ON_EDGE_MODULE",
-                        f"Module '{name}' has isEdge: true; its incoming partner endpoints use type 'command' or 'read' (with Delivery/). Type 'edge' (--EdgeTriggered) belongs on domain modules invoked via Contracts/.",
+                        f"Module '{name}' has isEdge: true; its incoming partner endpoints use type 'command' or 'read' (with delivery/). Type 'edge' belongs on domain modules invoked via contracts/.",
                         target,
                     )
                 elif not m.get("exposesContracts"):
@@ -481,9 +485,9 @@ def validate(
                         f"Slice '{target}' has type 'edge' which requires owning module '{name}' to set exposesContracts: true.",
                         target,
                     )
-                elif declared_members and sname not in declared_members:
-                    facade = (m.get("contracts") or {}).get("facade") or f"I{name}Api"
-                    if f"{facade}.{sname}" not in declared_members:
+                elif declared_members:
+                    candidates = {sname, pascal_to_snake(sname)}
+                    if candidates.isdisjoint(declared_members):
                         warn(
                             "G4",
                             "EDGE_SLICE_UNDECLARED_CONTRACT",
@@ -933,63 +937,111 @@ def validate(
     return issues
 
 
+def confirmed_modules(model: dict[str, Any]) -> list[dict[str, Any]]:
+    modules = [module for module in model.get("modules", []) if module.get("status") == "Confirmed"]
+    return sorted(modules, key=lambda module: (module["layer"], module["name"]))
+
+
+def slice_folders(slice_model: dict[str, Any], profile: dict[str, Any]) -> list[str]:
+    kind = slice_model.get("type", "command")
+    folders = profile["sliceTypes"][kind]["folders"]
+    if slice_model.get("workerOnly"):
+        return ["jobs" if folder == "delivery" else folder for folder in folders]
+    return folders
+
+
 def generate_scaffold(model: dict[str, Any], profile: dict[str, Any]) -> str:
-    meta = model.get("meta") or {}
-    solution = meta.get("solution", "MySolution")
-    scaffold_cfg = profile.get("scaffold") or {}
-    slice_types_cfg = profile.get("sliceTypes") or {}
-
-    confirmed = [m for m in (model.get("modules") or []) if m.get("status") == "Confirmed"]
-    confirmed.sort(key=lambda m: (m.get("layer") or 999, m.get("name", "")))
-    include_edge = any(m.get("isEdge") for m in confirmed)
-    include_release = bool(scaffold_cfg.get("includeRelease", True))
-    include_database = bool(scaffold_cfg.get("includeDatabase", True))
-    pg_version = str(scaffold_cfg.get("postgresVersion", "18.3"))
-
-    lines: list[str] = [
-        f"# Scaffold commands for {solution} (Confirmed modules only, topological order)",
-        "",
-        "# 1. Solution",
-        scaffold_cfg.get(
-            "solution",
-            "dotnet new modarch-sln -n {solution} --IncludeEdge {includeEdge} --IncludeRelease {includeRelease} --IncludeDatabase {includeDatabase} --PostgresVersion {postgresVersion}",
-        ).format(
-            solution=solution,
-            includeEdge=str(include_edge).lower(),
-            includeRelease=str(include_release).lower(),
-            includeDatabase=str(include_database).lower(),
-            postgresVersion=pg_version,
-        ),
-        f"cd {solution}",
-        "",
-        "# 2. Modules & Slices",
+    name = pascal_to_snake((model.get("meta") or {}).get("solution", "MyProject"))
+    modules = confirmed_modules(model)
+    hosts = model.get("hosts") or []
+    django = profile["framework"] == "django"
+    has_database = any(module.get("dataOwning") for module in modules)
+    dependencies = ["Django", "djangorestframework"] if django else ["fastapi[standard]", "pydantic"]
+    if has_database:
+        dependencies += ["psycopg[binary]"] if django else ["SQLAlchemy", "alembic", "psycopg[binary]"]
+    installs = " ".join(f'"{item}"' for item in dependencies)
+    lines = [
+        f"# Python scaffold for {name} (POSIX shell, Confirmed modules in layer order)",
+        f"mkdir -p {name}",
+        f"cd {name}",
+        "python -m venv .venv",
+        ". .venv/bin/activate",
+        f"python -m pip install {installs}",
+        "# Record compatible Python and dependency versions in pyproject.toml and lock dependencies.",
+        "mkdir -p src/shared_kernel tests/architecture",
+        "touch src/__init__.py src/shared_kernel/__init__.py",
     ]
+    if django:
+        lines.append("django-admin startproject config .")
+        lines.append("# Configure Django REST Framework and register app configs in INSTALLED_APPS.")
+    else:
+        lines.extend(["mkdir -p app", "touch app/__init__.py app/main.py",
+                      "# Define app = FastAPI() in app/main.py and register selected APIRouters."])
+        if has_database:
+            lines.append("alembic init migrations")
 
-    for m in confirmed:
-        name = m["name"]
-        layer = m.get("layer", 1)
-        exposes = str(bool(m.get("exposesContracts"))).lower()
-        data_owning = str(bool(m.get("dataOwning"))).lower()
-        lines.append(f"\n# --- Layer {layer}: {name} ---")
-        lines.append(
-            scaffold_cfg.get(
-                "module",
-                "dotnet new modarch-module -n {module} --ExposeContracts {exposesContracts} --HasPersistence {dataOwning} --Layer {layer}",
-            ).format(module=name, exposesContracts=exposes, dataOwning=data_owning, layer=layer)
-        )
-        lines.append(f"dotnet sln {solution}.slnx add src/{name}/{name}.csproj tests/{name}.Tests/{name}.Tests.csproj")
-
-        for sl in m.get("slices") or []:
-            if sl.get("status") and sl.get("status") != "Confirmed":
+    for module in modules:
+        package = pascal_to_snake(module["name"])
+        path = f"src/{package}"
+        lines.extend([f"# Layer {module['layer']}: {module['name']}", f"mkdir -p {path} tests/{package}"])
+        if django:
+            # The generated AppConfig uses the short name. The package lives under src.
+            app_label = f"{package}_app" if package in {"admin", "auth", "contenttypes", "sessions", "messages", "staticfiles", "rest_framework"} else package
+            lines.append(f"python manage.py startapp {app_label} {path}")
+            lines.append(f"# Set AppConfig.name to 'src.{package}', label to '{app_label}', and register it in config/settings.py.")
+            if not module.get("dataOwning"):
+                lines.append("# Leave the app without ORM models or data migrations.")
+        else:
+            lines.append(f"touch {path}/__init__.py")
+        lines.append(f"mkdir -p {path}/domain")
+        if module.get("exposesContracts"):
+            lines.append(f"mkdir -p {path}/contracts")
+        if module.get("dataOwning") and not django:
+            lines.append(f"mkdir -p {path}/infrastructure/persistence")
+        if module.get("outboundIntegrations") or module.get("isEdge"):
+            lines.append(f"mkdir -p {path}/infrastructure/clients {path}/infrastructure/options")
+        for slice_model in module.get("slices") or []:
+            if slice_model.get("status", "Confirmed") != "Confirmed":
                 continue
-            stype = sl.get("type", "command")
-            flags = (slice_types_cfg.get(stype) or {}).get("scaffoldFlags", "")
-            cmd = scaffold_cfg.get(
-                "slice",
-                "dotnet new modarch-slice -n {slice} --ModuleName {module} -o src/{module} {flags}",
-            ).format(slice=sl["name"], module=name, flags=flags).strip()
-            lines.append(cmd)
-
+            slice_path = f"{path}/slices/{pascal_to_snake(slice_model['name'])}"
+            folders = slice_folders(slice_model, profile)
+            paths = " ".join(f"{slice_path}/{folder}" for folder in folders)
+            if paths:
+                lines.append(f"mkdir -p {paths}")
+            if "delivery" in folders:
+                edge = module.get("isEdge")
+                if django:
+                    entry = "config/edge_urls.py" if edge else "config/urls.py"
+                else:
+                    entry = "app/edge.py" if edge else "app/main.py"
+                lines.append(f"# Register this slice in {entry} only on the API host assigned to {module['name']}.")
+            elif slice_model.get("workerOnly"):
+                lines.append("# Register this slice only in its worker entry point.")
+    for host in hosts:
+        kind = host["kind"]
+        direct = ", ".join(host.get("modules") or []) or "none"
+        in_process = ", ".join(host.get("inProcessModules") or []) or "none"
+        name = " ".join(str(host["name"]).split())
+        lines.append(f"# Host {name} ({kind}): modules={direct}; in-process contracts={in_process}.")
+        if kind == "edge":
+            entry = "config/edge_urls.py" if django else "app/edge.py"
+            lines.append(f"# Define the external-only edge routes in {entry} and wire the allowed in-process contracts.")
+            if django:
+                lines.append("# Use config/edge_settings.py with ROOT_URLCONF='config.edge_urls' in config/edge_asgi.py.")
+        elif kind == "worker":
+            lines.append("# Define a separate worker entry point and run outbox jobs outside the API process.")
+    if has_database:
+        if django:
+            lines.extend(["# Create PostgreSQL schemas before dependent table operations and declare cross-app migration dependencies.",
+                          "# After model and database configuration: python manage.py makemigrations",
+                          "# Migration job: python manage.py migrate"])
+        else:
+            lines.extend(["# Configure Alembic metadata, PostgreSQL schemas, and revisions in dependency order.",
+                          "# Migration job after revisions are authored: alembic upgrade head"])
+    if django:
+        lines.append("# Run the main API locally after URL composition: python manage.py runserver")
+    else:
+        lines.append("# Run the API after route composition: fastapi dev app/main.py")
     return "\n".join(lines)
 
 
@@ -1109,80 +1161,62 @@ def _format_outbound_item(item: Any) -> str:
 def generate_tree(model: dict[str, Any], profile: dict[str, Any]) -> str:
     meta = model.get("meta") or {}
     solution = meta.get("solution", "MySolution")
-    slice_types_cfg = profile.get("sliceTypes") or {}
     out_files = resolve_output_files(profile)
     all_modules = model.get("modules") or []
-    confirmed = [m for m in all_modules if m.get("status") == "Confirmed"]
-    confirmed.sort(key=lambda m: (m.get("layer") or 999, m.get("name", "")))
+    confirmed = confirmed_modules(model)
     hosts = model.get("hosts") or []
     sms = model.get("stateMachines") or []
 
+    django = profile["framework"] == "django"
     total_slices = 0
     total_tables = 0
-
-    lines = [
-        "```text",
-        f"{solution}.slnx",
-        "├── src/",
-        "│   ├── SharedKernel/",
-    ]
-    for idx, m in enumerate(confirmed):
-        is_last_mod = idx == len(confirmed) - 1
-        prefix = "│   └── " if is_last_mod else "│   ├── "
-        child_prefix = "│       " if is_last_mod else "│   │   "
-        name = m["name"]
-        total_tables += len(m.get("entities") or [])
-        lines.append(f"{prefix}{name}/  # Layer {m.get('layer')} · {m.get('subdomain', '')}")
-
-        entries: list[tuple[str, list[str]]] = [
-            (f"{name}.csproj", []),
-            (f"{name}Module.cs", []),
-        ]
-        if m.get("exposesContracts"):
-            entries.append(("Contracts/", [f"I{name}Api.cs", f"{name}Api.cs"]))
-        entries.append(("Domain/", ["Entities/", "ValueObjects/", "Aggregates/", "Events/", "Services/", "Repositories/"]))
-
-        infra_subs: list[str] = []
-        if m.get("dataOwning"):
-            infra_subs.extend([
-                "Persistence/",
-                f"Persistence/{name}DbContext.cs",
-                f"Persistence/{name}DesignTimeDbContextFactory.cs",
-                "Persistence/Configurations/",
-                "Persistence/Migrations/",
-            ])
-        has_outbound = bool(m.get("isEdge")) or bool(m.get("outboundIntegrations"))
-        if has_outbound:
-            infra_subs.extend(["Clients/", "Options/"])
-        if infra_subs:
-            entries.append(("Infrastructure/", infra_subs))
-
-        for sl in m.get("slices") or []:
-            if sl.get("status") and sl.get("status") != "Confirmed":
+    host_kinds = {host["kind"] for host in hosts}
+    lines = ["```text", pascal_to_snake(solution) + "/", "├── pyproject.toml"]
+    if django:
+        lines.extend(["├── manage.py", "├── config/", "│   ├── settings.py", "│   ├── urls.py"])
+        if "edge" in host_kinds:
+            lines.extend(["│   ├── asgi.py", "│   ├── edge_urls.py", "│   ├── edge_settings.py", "│   └── edge_asgi.py"])
+        else:
+            lines.append("│   └── asgi.py")
+    else:
+        lines.append("├── app/main.py")
+        if "edge" in host_kinds:
+            lines.append("├── app/edge.py")
+        if any(module.get("dataOwning") for module in confirmed):
+            lines.extend(["├── alembic.ini", "├── migrations/versions/"])
+    if "worker" in host_kinds:
+        lines.append("├── worker.py")
+    lines.extend(["├── src/", "│   ├── __init__.py", "│   ├── shared_kernel/"])
+    for index, module in enumerate(confirmed):
+        package = pascal_to_snake(module["name"])
+        total_tables += len(module.get("entities") or [])
+        last = index == len(confirmed) - 1
+        lines.append(f"│   {'└──' if last else '├──'} {package}/  # Layer {module['layer']}")
+        prefix = "│       " if last else "│   │   "
+        entries = ["__init__.py", "domain/"]
+        if django:
+            entries.append("apps.py")
+        if module.get("exposesContracts"):
+            entries.append("contracts/")
+        if module.get("dataOwning"):
+            if django:
+                entries.extend(["models.py", "migrations/"])
+            else:
+                entries.extend(["infrastructure/persistence/models.py", "infrastructure/persistence/repositories.py"])
+        if module.get("isEdge") or module.get("outboundIntegrations"):
+            entries.extend(["infrastructure/clients/", "infrastructure/options/"])
+        for sl in module.get("slices") or []:
+            if sl.get("status", "Confirmed") != "Confirmed":
                 continue
             total_slices += 1
-            folders = [f"{f}/" for f in (slice_types_cfg.get(sl.get("type", "command")) or {}).get("folders", [])]
-            entries.append((f"{sl['name']}/  # {sl.get('type', 'command')}", folders))
-
-        for e_idx, (entry_name, subitems) in enumerate(entries):
-            e_last = e_idx == len(entries) - 1
-            e_branch = "└── " if e_last else "├── "
-            s_prefix = "    " if e_last else "│   "
-            lines.append(f"{child_prefix}{e_branch}{entry_name}")
-            for s_idx, sub in enumerate(subitems):
-                s_branch = "└── " if s_idx == len(subitems) - 1 else "├── "
-                lines.append(f"{child_prefix}{s_prefix}{s_branch}{sub}")
-
-    lines.append("├── host/")
-    for idx, h in enumerate(hosts):
-        branch = "└── " if idx == len(hosts) - 1 else "├── "
-        lines.append(f"│   {branch}{h['name']}/")
-
+            base = f"slices/{pascal_to_snake(sl['name'])}"
+            entries.extend(f"{base}/{folder}/" for folder in slice_folders(sl, profile))
+        for index, entry in enumerate(entries):
+            lines.append(f"{prefix}{'└──' if index == len(entries)-1 else '├──'} {entry}")
     lines.append("├── tests/")
-    test_projects = ["Architecture.Tests/"] + [f"{m['name']}.Tests/" for m in confirmed]
-    for idx, tp in enumerate(test_projects):
-        branch = "└── " if idx == len(test_projects) - 1 else "├── "
-        lines.append(f"│   {branch}{tp}")
+    tests = ["architecture/"] + [pascal_to_snake(module["name"]) + "/" for module in confirmed]
+    for index, entry in enumerate(tests):
+        lines.append(f"│   {'└──' if index == len(tests)-1 else '├──'} {entry}")
 
     lines.extend([
         "├── database/target-ddl/",
@@ -1208,7 +1242,6 @@ def generate_tree(model: dict[str, Any], profile: dict[str, Any]) -> str:
 
 def _render_feature_module(model: dict[str, Any], module: dict[str, Any], profile: dict[str, Any]) -> str:
     out_files = resolve_output_files(profile)
-    slice_types_cfg = profile.get("sliceTypes") or {}
     name = module["name"]
     fa_name = module.get("faName") or name
     status = module.get("status", "Confirmed")
@@ -1220,7 +1253,7 @@ def _render_feature_module(model: dict[str, Any], module: dict[str, Any], profil
     dataless_just = (module.get("dataLessJustification") or "—").strip()
     exposes = bool(module.get("exposesContracts"))
     contracts = module.get("contracts") if isinstance(module.get("contracts"), dict) else {}
-    facade = contracts.get("facade") or f"I{name}Api"
+    facade = contracts.get("facade") or f"{name}Contracts"
 
     hosts_for_mod: list[str] = []
     for h in model.get("hosts") or []:
@@ -1261,9 +1294,9 @@ def _render_feature_module(model: dict[str, Any], module: dict[str, Any], profil
             else f"- **مالکیت داده:** خیر (Data-Less: {dataless_just})"
         ),
         (
-            f"- **دارای `Contracts/`:** بله (`{facade}`)"
+            f"- **دارای `contracts/`:** بله (`{facade}`)"
             if exposes
-            else "- **دارای `Contracts/`:** خیر (Consumer-only)"
+            else "- **دارای `contracts/`:** خیر (Consumer-only)"
         ),
         f"- **هاست(ها):** {', '.join(f'`{h}`' for h in hosts_for_mod) if hosts_for_mod else '—'}",
         f"- **منابع:** {markdown_cell(module.get('sources'))}",
@@ -1303,7 +1336,7 @@ def _render_feature_module(model: dict[str, Any], module: dict[str, Any], profil
             if is_wo:
                 has_worker_only = True
             type_label = f"`{stype}` (فقط Worker)" if is_wo else f"`{stype}`"
-            folders = ", ".join((slice_types_cfg.get(stype) or {}).get("folders", []))
+            folders = ", ".join(slice_folders(sl, profile))
             lines.append(
                 f"| `{sl.get('name', '')}` | {type_label} | `{folders}` | {markdown_cell(sl.get('actor'))} | {markdown_cell(sl.get('summary'))} | `{sl.get('status', 'Confirmed')}` | {markdown_cell(sl.get('traces'))} |"
             )
@@ -1323,7 +1356,7 @@ def _render_feature_module(model: dict[str, Any], module: dict[str, Any], profil
     entities = module.get("entities") or []
     if entities:
         lines.extend([
-            "| موجودیت (C#) | جدول (`schema.table`) | نوع | توضیح | منبع |",
+            "| موجودیت دامنه (Python) | جدول (`schema.table`) | نوع | توضیح | منبع |",
             "| :--- | :--- | :---: | :--- | :--- |",
         ])
         for ent in entities:
@@ -1356,7 +1389,7 @@ def _render_feature_module(model: dict[str, Any], module: dict[str, Any], profil
     if outbound:
         lines.extend([
             "",
-            "## ۶. یکپارچگی‌های خروجی (`Infrastructure/Clients/` و `Options/`)",
+            "## ۶. یکپارچگی‌های خروجی (`infrastructure/clients/` و `options/`)",
             "",
         ])
         for item in outbound:
@@ -1364,7 +1397,7 @@ def _render_feature_module(model: dict[str, Any], module: dict[str, Any], profil
 
     lines.extend([
         "",
-        "## ۷. سطح عمومی (`Contracts/`)",
+        "## ۷. سطح عمومی (`contracts/`)",
         "",
     ])
     if exposes:
@@ -1376,13 +1409,13 @@ def _render_feature_module(model: dict[str, Any], module: dict[str, Any], profil
             f"- **مصرف‌کنندگان فعلی (`Consumers`):** {markdown_cell(consumers)}",
         ])
     else:
-        lines.append("این ماژول `Contracts/` منتشر نمی‌کند (Consumer-only).")
+        lines.append("این ماژول `contracts/` منتشر نمی‌کند (Consumer-only).")
 
     lines.extend([
         "",
         "## ۸. وابستگی‌های مجاز این ماژول (به‌عنوان `Consumer`)",
         "",
-        "| Producer (لایه) | نوع | Delivery | الگوی Context Map | عضو `Contracts/` | ترجمه / ACL | دلیل |",
+        "| Producer (لایه) | نوع | Delivery | الگوی Context Map | عضو `contracts/` | ترجمه / ACL | دلیل |",
         "| :--- | :---: | :---: | :---: | :--- | :--- | :--- |",
         "| `SharedKernel` | فنی | — | — | `Result`, `Error`, `IClock`, `CorrelationId` | — | primitive فنی |",
     ])
@@ -1441,7 +1474,7 @@ def _render_readme(model: dict[str, Any], profile: dict[str, Any]) -> str:
         "",
         f"> **تولید خودکار (Zero-Drift):** این فهرست مستقیماً از `{out_files['model']}` توسط `validate_model.py --render` ساخته شده است.",
         "",
-        f"- **پروفایل:** `{meta.get('profile', profile.get('id', ''))}`",
+        f"- **پروفایل:** `{profile.get('id', '')}`",
         f"- **حالت طراحی:** `{meta.get('mode', 'macro-foundation')}`",
         f"- **خلاصه:** {len(modules)} ماژول · {total_slices} Slice · {total_tables} جدول · {total_sms} ماشین وضعیت · {total_hosts} هاست · {len(adrs)} ADR",
         "",
@@ -1451,7 +1484,7 @@ def _render_readme(model: dict[str, Any], profile: dict[str, Any]) -> str:
         "| :--- | :--- |",
         f"| [`{out_files['model']}`]({out_files['model']}) | مدل ساختاری واحد و ماشین‌خوان (SSOT) |",
         f"| [`{out_files['contextMap']}`]({out_files['contextMap']}) | نمای زمینه (C4 L1/L2)، امنیت/مرز اعتماد، NFRها و واژه‌نامه |",
-        f"| [`{out_files['moduleCatalog']}`]({out_files['moduleCatalog']}) | کاتالوگ ماژول‌ها، لایه‌ها (مرجع `Architecture.Tests`)، مرزها و نقشهٔ وابستگی |",
+        f"| [`{out_files['moduleCatalog']}`]({out_files['moduleCatalog']}) | کاتالوگ ماژول‌ها، لایه‌ها (مرجع تست‌های معماری)، مرزها و نقشهٔ وابستگی |",
         f"| [`{out_files['entityOwnership']}`]({out_files['entityOwnership']}) | مالکیت یکتای موجودیت/جدول، Schema، ترتیب Migration و FKهای `RESTRICT` |",
         f"| [`{out_files['stateMachines']}`]({out_files['stateMachines']}) | نمودار و جدول گذار تمام ماشین‌های وضعیت + رفتار خطا و تکرارپذیری |",
         f"| [`{out_files['deploymentInfrastructure']}`]({out_files['deploymentInfrastructure']}) | پیشنهاد زیرساخت و استقرار از روی Inventory سازمان برای تأیید اپراتور/دواپس |",
@@ -1461,8 +1494,8 @@ def _render_readme(model: dict[str, Any], profile: dict[str, Any]) -> str:
         "",
         "| فایل | نقش |",
         "| :--- | :--- |",
-        f"| [`{out_files['srcTree']}`]({out_files['srcTree']}) | درخت فیزیکی Solution و ماژول‌ها (مطابق مدل تأییدشده) |",
-        f"| [`{out_files['scaffoldCommands']}`]({out_files['scaffoldCommands']}) | دستورات `dotnet new modarch-*` به ترتیب لایهٔ توپولوژیک |",
+        f"| [`{out_files['srcTree']}`]({out_files['srcTree']}) | درخت فیزیکی پروژه و ماژول‌ها (مطابق مدل تأییدشده) |",
+        f"| [`{out_files['scaffoldCommands']}`]({out_files['scaffoldCommands']}) | دستورات و مراحل راه‌اندازی Python به ترتیب لایهٔ توپولوژیک |",
         f"| `{out_files['featuresDir']}/` | مشخصات خودکار تک‌تک ماژول‌ها |",
         "",
         "### مشخصات ماژول‌ها",
@@ -1496,7 +1529,7 @@ def render_outputs(model: dict[str, Any], profile: dict[str, Any], out_dir: Path
         "# درخت پوشه‌های ساختار فیزیکی (Source Tree)",
         "",
         f"> **تولید خودکار (Zero-Drift):** این فایل مستقیماً از `{out_files['model']}` توسط `validate_model.py --render` ساخته شده است. دستی ویرایش نکنید.",
-        "> پوشه‌های خالی عمدی (مانند زیرپوشه‌های `Domain/`) باید یک فایل `.gitkeep` داشته باشند.",
+        "> پوشه‌های خالی عمدی (مانند زیرپوشه‌های `domain/`) باید یک فایل `.gitkeep` داشته باشند.",
         "",
         generate_tree(model, profile),
         "",
@@ -1541,7 +1574,7 @@ def main() -> int:
     parser.add_argument("--inventory", type=str, default=None, help="Override path to infrastructure-inventory.yaml")
     parser.add_argument("--allow-draft", action="store_true", help="Allow Provisional modules/slices during work-in-progress validation")
     parser.add_argument("--render", type=Path, default=None, help="Render zero-drift src-tree.md, scaffold-commands.md, features/*.md, and README.md into this directory")
-    parser.add_argument("--scaffold", action="store_true", help="Print dotnet new scaffold commands for Confirmed items")
+    parser.add_argument("--scaffold", action="store_true", help="Print Python scaffold commands for Confirmed items")
     parser.add_argument("--mermaid", action="store_true", help="Print Mermaid dependency diagram")
     parser.add_argument("--tree", action="store_true", help="Print generated src-tree for Confirmed modules")
     parser.add_argument("--states", action="store_true", help="Print Mermaid stateDiagram-v2 diagrams for all stateMachines")

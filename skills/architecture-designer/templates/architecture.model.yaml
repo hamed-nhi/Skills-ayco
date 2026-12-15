@@ -14,29 +14,29 @@
 # ==============================================================================
 
 meta:
-  solution: ExampleSolution              # نام Solution (PascalCase) — برای host/{Solution}.*
+  solution: ExampleSolution              # شناسهٔ منطقی پروژه (PascalCase)؛ مسیر پکیج در Python به‌شکل snake_case
   projectSlug: example-solution          # نام پوشه زیر output/<projectSlug>/
-  profile: dotnet-modular-vsa            # شناسهٔ پروفایل سبک در پوشهٔ profiles/
+  profile: python-fastapi-modular-vsa            # شناسهٔ پروفایل سبک در پوشهٔ profiles/
   mode: macro-foundation                 # طراحی کلان یک‌باره در ابتدای پروژه
   version: "1.0.0"
   updated: "2026-01-01"
   outputPath: "output/example-solution/docs/architecture/"
 
 hosts:
-  - name: ExampleSolution.Api
+  - name: api
     kind: api                            # api | edge | worker | migrator
     description: "هاست اصلی API برای پنل کاربران"
     modules: [Catalog, Orders]
-  - name: ExampleSolution.EdgeApi
+  - name: edge_api
     kind: edge
     description: "هاست لبه برای دریافت درخواست‌های سامانه‌های شریک بیرونی"
     modules: [PartnerGateway]
     inProcessModules: [Catalog, Orders]  # ماژول‌های دامنه‌ای که ماژول Edge به‌صورت sync در همین فرایند صدا می‌زند
-  - name: ExampleSolution.Worker
+  - name: worker
     kind: worker
     description: "پردازش پس‌زمینه و توزیع Outbox"
     modules: [Orders]
-  - name: ExampleSolution.DbMigrator
+  - name: migrator
     kind: migrator
     description: "اجرای ترتیبی migrationها طبق لایهٔ توپولوژیک"
     modules: [Catalog, Orders]
@@ -58,19 +58,19 @@ modules:
       invariants:
         - "کد هر قلم کاتالوگ در کل سامانه یکتا است"
       allowedCallers:
-        - "ExampleSolution.Api (کاربر پنل)"
-        - "Orders (از طریق ICatalogApi)"
-        - "PartnerGateway (از طریق ICatalogApi)"
+        - "api (کاربر پنل)"
+        - "Orders (از طریق CatalogQueries)"
+        - "PartnerGateway (از طریق CatalogQueries)"
     dataOwning: true
     schema: catalog                      # اجباری برای dataOwning=true؛ باید snake_case نام ماژول باشد
     isEdge: false
     exposesContracts: true               # فقط اگر مصرف‌کننده دارد (Consumer-driven)
     blockingQuestions: []                # شناسه‌های Q-XXX باز Blocking (اگر پر باشد، Confirmed خطا می‌دهد)
     contracts:
-      facade: ICatalogApi
+      facade: CatalogQueries
       commands: []
       queries:
-        - "GetItemByIdAsync(Guid catalogItemId)"
+        - "get_item_by_id(catalog_item_id: UUID)"
       events:
         - "CatalogItemRegisteredEvent"
     entities:
@@ -112,18 +112,18 @@ modules:
         - "سفارش فقط برای قلم معتبر و فعال کاتالوگ ثبت می‌شود"
         - "گذار وضعیت سفارش صرفاً مطابق جدول گذار OrderLifecycle مجاز است"
       allowedCallers:
-        - "ExampleSolution.Api (کاربر پنل)"
-        - "ExampleSolution.Worker (توزیع Outbox)"
-        - "PartnerGateway (از طریق IOrdersApi)"
+        - "api (کاربر پنل)"
+        - "worker (توزیع Outbox)"
+        - "PartnerGateway (از طریق OrderCommands)"
     dataOwning: true
     schema: orders
     isEdge: false
     exposesContracts: true
     blockingQuestions: []
     contracts:
-      facade: IOrdersApi
+      facade: OrderCommands
       commands:
-        - "SubmitPartnerOrder(SubmitPartnerOrderRequest request)"
+        - "submit_partner_order(request: SubmitPartnerOrderRequest)"
       queries: []
       events: []
     outboundIntegrations:
@@ -151,7 +151,7 @@ modules:
         status: Confirmed
         traces: [Brief#3, PITCH-001]
       - name: SubmitPartnerOrder
-        type: edge                       # بدون Delivery/؛ فقط از طریق IOrdersApi توسط ماژول Edge صدا زده می‌شود
+        type: edge                       # بدون delivery/؛ فقط از طریق OrderCommands توسط ماژول Edge صدا زده می‌شود
         actor: "PartnerGateway"
         summary: "ثبت سفارش دریافتی از شریک بیرونی پس از ترجمهٔ ACL"
         status: Confirmed
@@ -177,7 +177,7 @@ modules:
       - name: DispatchOrderOutbox
         type: command
         workerOnly: true                 # فقط از Worker اجرا می‌شود؛ روی Api عمومی باز نمی‌شود
-        actor: "ExampleSolution.Worker"
+        actor: "worker"
         summary: "ارسال پایدار رویدادهای صف Outbox سفارش‌ها در پس‌زمینه"
         status: Confirmed
         traces: [ADR-0001]
@@ -200,7 +200,7 @@ modules:
         - "قرارداد نسخه‌دار بیرونی بدون شکستن نسخه‌های قبلی حفظ می‌شود"
         - "هیچ توکن، امضا یا دادهٔ حساس شریک در لاگ خام ثبت نمی‌شود"
       allowedCallers:
-        - "ExampleSolution.EdgeApi (سامانه‌های شریک بیرونی)"
+        - "edge_api (سامانه‌های شریک بیرونی)"
     dataOwning: false
     dataLessJustification: "ماژول لبهٔ یکپارچگی بیرونی؛ هیچ دادهٔ دامنه‌ای نگهداری نمی‌کند و صرفاً از Contracts داخلی مصرف می‌کند."
     isEdge: true
@@ -217,7 +217,7 @@ modules:
       - name: ReceivePartnerOrderSubmission
         type: command
         actor: "سامانهٔ شریک بیرونی"
-        summary: "پذیرش، اعتبارسنجی اعتماد و ترجمهٔ سفارش بیرونی به IOrdersApi"
+        summary: "پذیرش، اعتبارسنجی اعتماد و ترجمهٔ سفارش بیرونی به OrderCommands"
         status: Confirmed
         traces: [Discovery#3.2, PITCH-001]
     sources: [Discovery#3.2, ADR-0002]
@@ -293,8 +293,8 @@ dependencies:
     kind: query                          # command | query | event
     delivery: sync                       # sync | async-outbox
     pattern: OHS-PL                      # OHS-PL | Customer-Supplier | ACL | Conformist
-    member: "ICatalogApi.GetItemByIdAsync"
-    translation: "Orders DTO را مستقیماً مصرف و فقط Guid و مقادیر لازم را نگه می‌دارد."
+    member: "CatalogQueries.get_item_by_id"
+    translation: "Orders DTO را مستقیماً مصرف و فقط UUID و مقادیر لازم را نگه می‌دارد."
     reason: "بررسی وجود و وضعیت قلم پیش از ثبت سفارش"
     sources: [Brief#3, PITCH-001]
   - consumer: PartnerGateway
@@ -302,8 +302,8 @@ dependencies:
     kind: query
     delivery: sync
     pattern: ACL
-    member: "ICatalogApi.GetItemByIdAsync"
-    translation: "PartnerGateway مبدل نسخه‌دار قرارداد منجمد شریک را به ICatalogApi ترجمه می‌کند."
+    member: "CatalogQueries.get_item_by_id"
+    translation: "PartnerGateway مبدل نسخه‌دار قرارداد منجمد شریک را به CatalogQueries ترجمه می‌کند."
     reason: "استعلام قلم کاتالوگ برای شریک بیرونی بدون نشت قرارداد بیرونی به دامنه"
     sources: [Discovery#3.2]
   - consumer: PartnerGateway
@@ -311,7 +311,7 @@ dependencies:
     kind: command
     delivery: sync
     pattern: ACL
-    member: "IOrdersApi.SubmitPartnerOrder"
+    member: "OrderCommands.submit_partner_order"
     translation: "PartnerGateway پیام سفارش شریک را به درخواست داخلی Orders ترجمه می‌کند."
     reason: "ثبت سفارش بیرونی بدون درگیر کردن دامنه با قرارداد نسخه‌دار شریک"
     sources: [Discovery#3.2, PITCH-001]
@@ -331,25 +331,25 @@ foreignKeys:
 # ------------------------------------------------------------------------------
 security:
   humanAccess:
-    host: ExampleSolution.Api
+    host: api
     identityProvider: "OIDC / SSO سازمانی (تعیین جزئیات با تیم دواپس)"
     policy: "دسترسی کاربران انسانی مبتنی بر نقش (RBAC) در هاست Api؛ رد درخواست بدون نشست یا نقش معتبر."
     sources: [Discovery#5]
   partnerTrust:
     owner: PartnerGateway
-    host: ExampleSolution.EdgeApi
+    host: edge_api
     policy: "اعتبارسنجی گواهی/امضا و تازگی پیام شریک پیش از ورود به دامنه؛ رد و ثبت علت بدون افشای اعتبارنامه در لاگ."
     rejectionAudit: "ثبت رویداد رد امنیتی لبه در دفتر ممیزی امنیتی (Admin Only) پیش از ورود به ماژول‌های دامنه"
     sources: [Discovery#3.2]
   audit:
-    owner: ExampleSolution.Api
+    owner: api
     policy: "تفکیک رویدادهای امنیتی خام از نمای عملیاتی؛ دسترسی به گزارش ممیزی امنیتی محدود به نقش مدیر مجاز."
     sources: [Discovery#5]
 
 # ------------------------------------------------------------------------------
 # Feasible Infrastructure & Deployment Proposal (G7-INFRA)
 # ------------------------------------------------------------------------------
-# اقلام approved فعلی Inventory: dotnet-10 | postgresql | clickhouse
+# اقلام approved فعلی Inventory: python | postgresql | clickhouse
 # هر سرویس خارج از Inventory باید با `status: NeedsOperatorApproval` و `questionId: Q-XXX` ثبت شود.
 # ------------------------------------------------------------------------------
 infrastructure:
@@ -358,15 +358,15 @@ infrastructure:
   airGapped: true
   scaleProfile: "حجم تراکنش متوسط؛ گزارش‌گیری سبک بدون نیاز OLAP در فاز اول"
   components:
-    - inventoryId: dotnet-10
+    - inventoryId: python
       role: "پلتفرم اجرایی استاندارد همهٔ هاست‌ها"
       status: Approved                   # Proposed | Approved | NeedsOperatorApproval
-      rationale: "استاندارد پایهٔ پروفایل dotnet-modular-vsa"
+      rationale: "استاندارد پایهٔ پروفایل Python انتخاب‌شده"
       sources: [Discovery#5, ADR-0002]
     - inventoryId: postgresql
       role: "پایگاه دادهٔ اصلی ماژول‌ها (Schema-per-Module)"
       status: Approved
-      rationale: "استاندارد پایهٔ پروفایل dotnet-modular-vsa برای کل ماژول‌های data-owning"
+      rationale: "استاندارد پایهٔ پروفایل Python انتخاب‌شده برای کل ماژول‌های data-owning"
       sources: [Discovery#5, ADR-0002]
     # نمونهٔ پیشنهاد سرویس خارج از Inventory فعلی (در انتظار تأیید اپراتور/دواپس):
     # - inventoryId: distributed-cache

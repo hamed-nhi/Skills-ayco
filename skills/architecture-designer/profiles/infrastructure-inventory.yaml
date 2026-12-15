@@ -6,7 +6,7 @@
 # مجاز است سرویس‌های با وضعیت `approved` را به‌صورت قطعی/پیشنهادی (`Proposed`
 # یا `Approved`) ثبت کند.
 #
-# وضعیت فعلی: تکمیل‌شده (`approved-complete` — نسخه `0.3.0`)
+# وضعیت فعلی: تکمیل‌شده (`approved-complete` — نسخه `0.4.0`)
 #   فهرست رسمی فناوری‌ها و ابزارهای مجاز سازمان ثبت شده است (۱۰ قلم `approved`).
 #   برای هر سرویس دیگری که خارج از این فهرست باشد، ایجنت موظف است آن را با
 #   وضعیت `NeedsOperatorApproval` و یک `questionId` معتبر (`Q-XXX`) برای تأیید
@@ -15,7 +15,7 @@
 # راهنمای کامل افزودن سرویس‌های بعدی و به‌روزرسانی این فایل در `README.md` آمده است.
 # ==============================================================================
 
-inventoryVersion: "0.3.0"
+inventoryVersion: "0.4.0"
 inventoryStatus: approved-complete   # partial-awaiting-devops | approved-complete
 owner: "تیم دواپس و اپراتور معماری"
 notes: >
@@ -33,13 +33,13 @@ allowedPostgresModes:
   - external          # PostgreSQL مدیریت‌شده توسط تیم دواپس/سازمان (محیط تولیدی)
 
 items:
-  - id: dotnet-10
-    name: ".NET 10"
+  - id: python
+    name: "Python"
     category: application-runtime
     approvalStatus: approved
     defaultRequired: true
-    whenToUse: "پلتفرم اجرایی استاندارد برای همهٔ هاست‌ها (Api، EdgeApi، Worker، DbMigrator) در پروفایل dotnet-modular-vsa."
-    constraints: "نسخهٔ هدف قالب شرکت (.NET 10)؛ بدون وابستگی خارجی در لایهٔ Domain."
+    whenToUse: "اجرای برنامه، API، پردازش پس‌زمینه و مهاجرت در پروفایل پایتون انتخاب‌شده."
+    constraints: "نسخهٔ Python را با نسخهٔ فریم‌ورک در pyproject.toml سازگار و ثبت کن. دامنه مستقل از فریم‌ورک است."
 
   - id: postgresql
     name: "PostgreSQL"
@@ -111,4 +111,4 @@ items:
     approvalStatus: approved
     defaultRequired: false
     whenToUse: "توسعهٔ رابط کاربری وب و پنل‌های فرانت‌اند در پروژه‌های جدید."
-    constraints: "ارتباط با بک‌اند از طریق API قراردادی (REST/OpenAPI یا EdgeApi) و بدون دسترسی مستقیم به دیتابیس یا منطق دامنه."
+    constraints: "ارتباط با بک‌اند از طریق API قراردادی (REST/OpenAPI یا API لبه) و بدون دسترسی مستقیم به دیتابیس یا منطق دامنه."

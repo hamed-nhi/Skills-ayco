@@ -32,10 +32,10 @@ flowchart LR
 ```mermaid
 flowchart TB
     subgraph Hosts["هاست‌ها (Composition Roots)"]
-        API["{SolutionName}.Api<br/>(Primary API)"]
-        EDGE["{SolutionName}.EdgeApi<br/>(External Edge)"]
-        WRK["{SolutionName}.Worker<br/>(Outbox & Jobs)"]
-        MIG["{SolutionName}.DbMigrator<br/>(Topological Migrator)"]
+        API["api<br/>(Primary API)"]
+        EDGE["edge_api<br/>(External Edge)"]
+        WRK["worker<br/>(Outbox & Jobs)"]
+        MIG["migrator<br/>(Topological Migrator)"]
     end
     DB[("PostgreSQL<br/>(Schema-per-Module)")]
     API --> DB
@@ -46,10 +46,10 @@ flowchart TB
 
 | هاست | نوع | نقش | ماژول‌های ورودی (`modules`) | ماژول‌های درون‌پردازه‌ای (`inProcessModules`) |
 | :--- | :--- | :--- | :--- | :--- |
-| `{SolutionName}.Api` | `api` | `{هاست اصلی پنل کاربران}` | `{Catalog, Orders}` | `—` |
-| `{SolutionName}.EdgeApi` | `edge` | `{هاست لبه برای شرکای بیرونی}` | `{PartnerGateway}` | `{Catalog, Orders}` |
-| `{SolutionName}.Worker` | `worker` | `{توزیع Outbox و کارهای پس‌زمینه}` | `{Orders}` | `—` |
-| `{SolutionName}.DbMigrator` | `migrator` | `{اجرای ترتیبی migrationها}` | `{Catalog, Orders}` | `—` |
+| `api` | `api` | `{هاست اصلی پنل کاربران}` | `{Catalog, Orders}` | `—` |
+| `edge_api` | `edge` | `{هاست لبه برای شرکای بیرونی}` | `{PartnerGateway}` | `{Catalog, Orders}` |
+| `worker` | `worker` | `{توزیع Outbox و کارهای پس‌زمینه}` | `{Orders}` | `—` |
+| `migrator` | `migrator` | `{اجرای ترتیبی migrationها}` | `{Catalog, Orders}` | `—` |
 
 ---
 
@@ -71,8 +71,8 @@ flowchart TB
 
 | Consumer (لایهٔ بالا) | Producer / Upstream (لایهٔ پایین) | نوع | Delivery | الگوی DDD | مسئول ترجمه (Translation / ACL) | شکست / Dead-letter |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
-| `{Orders}` | `{Catalog}` | `query` | `sync` | `OHS-PL` | `Orders DTO را مصرف و فقط Guid/مقادیر لازم را نگه می‌دارد` | خطای typed به caller |
-| `{PartnerGateway}` | `{Catalog}` | `query` | `sync` | `ACL` | `PartnerGateway قرارداد منجمد شریک را به ICatalogApi ترجمه می‌کند` | خطا در قالب منجمد شریک |
+| `{Orders}` | `{Catalog}` | `query` | `sync` | `OHS-PL` | `Orders DTO را مصرف و فقط UUID/مقادیر لازم را نگه می‌دارد` | خطای typed به caller |
+| `{PartnerGateway}` | `{Catalog}` | `query` | `sync` | `ACL` | `PartnerGateway قرارداد منجمد شریک را به CatalogQueries ترجمه می‌کند` | خطا در قالب منجمد شریک |
 
 ---
 
@@ -80,9 +80,9 @@ flowchart TB
 
 | محور امنیتی | مالک (ماژول / هاست) | سیاست کلان | منبع |
 | :--- | :--- | :--- | :--- |
-| **ورود و دسترسی انسانی (`humanAccess`)** | `{SolutionName}.Api` | `{احراز هویت سازمانی + RBAC؛ رد درخواست بدون نقش معتبر}` | `{Discovery#5}` |
-| **مرز اعتماد شرکای بیرونی (`partnerTrust`)** | `{PartnerGateway / EdgeApi}` | `{اعتبارسنجی گواهی/امضا و تازگی پیام پیش از ورود به دامنه؛ رد و ثبت علت}` | `{Discovery#3.2}` |
-| **ممیزی امنیتی (`audit`)** | `{SolutionName}.Api}` | `{تفکیک رویداد امنیتی خام از نمای عملیاتی؛ دسترسی محدود به مدیر مجاز}` | `{Discovery#5}` |
+| **ورود و دسترسی انسانی (`humanAccess`)** | `api` | `{احراز هویت سازمانی + RBAC؛ رد درخواست بدون نقش معتبر}` | `{Discovery#5}` |
+| **مرز اعتماد شرکای بیرونی (`partnerTrust`)** | `{PartnerGateway / edge_api}` | `{اعتبارسنجی گواهی/امضا و تازگی پیام پیش از ورود به دامنه؛ رد و ثبت علت}` | `{Discovery#3.2}` |
+| **ممیزی امنیتی (`audit`)** | `api}` | `{تفکیک رویداد امنیتی خام از نمای عملیاتی؛ دسترسی محدود به مدیر مجاز}` | `{Discovery#5}` |
 
 ---
 
@@ -90,7 +90,7 @@ flowchart TB
 
 | موضوع / ویژگی کیفی | شرح و هدف کلان | اثر روی معماری | منبع |
 | :--- | :--- | :--- | :--- |
-| **محدودیت استقرار** | `{مثلاً: محیط air-gapped، .NET 10، PostgreSQL}` | `{انتشار آفلاین و migration با DbMigrator}` | `{Discovery#5}` |
+| **محدودیت استقرار** | `{مثلاً: محیط air-gapped، Python، PostgreSQL}` | `{انتشار آفلاین و migration با migration job}` | `{Discovery#5}` |
 | **کارایی (Performance)** | `{هدف تقریبی زمان پاسخ یا توان عملیاتی}` | `{Read Contract بدون قفل نوشتن؛ در صورت نیاز ClickHouse/پیشنهاد Replica}` | `{Brief#5}` |
 | **قابلیت اطمینان (Reliability)** | `{عدم از دست رفتن رخدادها در قطعی شبکه}` | `{Outbox تراکنشی در schema ماژول مبدأ}` | `{ADR-0001}` |
 | **دادهٔ حساس و امنیت** | `{داده‌های شخصی/مالی/اعتبارنامه}` | `{عدم افشا در لاگ و خطای عمومی؛ مالک: ...}` | `{Discovery#6}` |

@@ -1,9 +1,10 @@
-# Machine-readable settings for the dotnet-modular-vsa style profile.
+# Machine-readable settings for the python-fastapi-modular-vsa style profile.
 # Read by scripts/validate_model.py. Keep stack-agnostic rules in the validator; put stack-specific knobs here.
-id: dotnet-modular-vsa
-displayName: ".NET 10 + PostgreSQL — Screaming + Vertical Slice + Pure Domain State Machine"
+id: python-fastapi-modular-vsa
+framework: fastapi
+displayName: "Python + FastAPI + PostgreSQL — Screaming + Vertical Slice + Pure Domain State Machine"
 
-infrastructureInventory: "infrastructure-inventory.yaml"
+infrastructureInventory: "../infrastructure-inventory.yaml"
 
 outputFiles:
   model: "architecture.model.yaml"
@@ -35,13 +36,13 @@ schema:
   crossSchemaOnDelete: [RESTRICT]
 
 # Slice type semantics:
-#   command: state-changing use-case with direct host endpoint (Delivery/). Used in domain modules AND inside isEdge: true gateway modules.
-#   read:    side-effect-free query with direct host endpoint (Delivery/ only).
-#   edge:    domain-module operation invoked ONLY via Contracts/ by an isEdge: true module (NO Delivery/ folder of its own; requiresContracts: true).
+#   command: state-changing use-case with direct host endpoint (delivery/). Used in domain modules AND inside isEdge: true gateway modules.
+#   read:    side-effect-free query with direct host endpoint (delivery/ only).
+#   edge:    domain-module operation invoked ONLY via contracts/ by an isEdge: true module (NO delivery/ folder of its own; requiresContracts: true).
 sliceTypes:
-  command: { folders: [Delivery, Workflow, BusinessActions, Domain/ValueObjects], scaffoldFlags: "" }
-  read:    { folders: [Delivery], scaffoldFlags: "--ReadOnly true" }
-  edge:    { folders: [Workflow, BusinessActions, Domain/ValueObjects], scaffoldFlags: "--EdgeTriggered true", requiresContracts: true }
+  command: { folders: [delivery, workflow, business_actions, domain/value_objects] }
+  read:    { folders: [delivery] }
+  edge:    { folders: [workflow, business_actions, domain/value_objects], requiresContracts: true }
 
 stateMachine:
   forbiddenTransitionSliceTypes: [read]
@@ -51,11 +52,3 @@ subdomainTypes: [core, supporting, generic]
 contextMapPatterns: [OHS-PL, Customer-Supplier, ACL, Conformist]
 deliveryModes: [sync, async-outbox]
 hostKinds: [api, edge, worker, migrator]
-
-scaffold:
-  postgresVersion: "18.3"
-  includeRelease: true
-  includeDatabase: true
-  solution: "dotnet new modarch-sln -n {solution} --IncludeEdge {includeEdge} --IncludeRelease {includeRelease} --IncludeDatabase {includeDatabase} --PostgresVersion {postgresVersion}"
-  module:   "dotnet new modarch-module -n {module} --ExposeContracts {exposesContracts} --HasPersistence {dataOwning} --Layer {layer}"
-  slice:    "dotnet new modarch-slice -n {slice} --ModuleName {module} -o src/{module} {flags}"

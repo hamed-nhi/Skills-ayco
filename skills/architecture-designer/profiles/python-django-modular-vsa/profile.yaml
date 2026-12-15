@@ -1,0 +1,54 @@
+# Machine-readable settings for the python-django-modular-vsa style profile.
+# Read by scripts/validate_model.py. Keep stack-agnostic rules in the validator; put stack-specific knobs here.
+id: python-django-modular-vsa
+framework: django
+displayName: "Python + Django + PostgreSQL — Screaming + Vertical Slice + Pure Domain State Machine"
+
+infrastructureInventory: "../infrastructure-inventory.yaml"
+
+outputFiles:
+  model: "architecture.model.yaml"
+  contextMap: "context-map.md"
+  moduleCatalog: "module-catalog.md"
+  entityOwnership: "entity-ownership.md"
+  stateMachines: "state-machines.md"
+  deploymentInfrastructure: "deployment-infrastructure.md"
+  openQuestions: "open-questions.md"
+  srcTree: "src-tree.md"
+  scaffoldCommands: "scaffold-commands.md"
+  featuresDir: "features"
+  decisionsDir: "decisions"
+
+naming:
+  modulePattern: "^[A-Z][A-Za-z0-9]+$"        # PascalCase, no dots
+  slicePattern: "^[A-Z][A-Za-z0-9]+$"
+  statePattern: "^[A-Z][A-Za-z0-9]+$"
+  triggerPattern: "^[A-Z][A-Za-z0-9]+$"
+  forbiddenModuleNames: [Common, Utils, Utilities, Helpers, Shared, Core, Services, Service, Management,
+                         Manager, General, Base, Infrastructure, Application, Domain, Api, Commands, Queries,
+                         SharedKernel, WorkflowEngine, StateManager, Scheduler, Jobs, Logging, Auth, Security]
+  forbiddenNameTokens: [Manager, Helper, Processor, Handler, Utils, Common]
+  genericSliceVerbs: [Create, Update, Delete, Manage, Handle, Process, Do, Login, Save, Edit, Set]
+  reservedModuleNames: [SharedKernel]
+
+schema:
+  case: snake_case          # schema name must equal snake_case(module name)
+  crossSchemaOnDelete: [RESTRICT]
+
+# Slice type semantics:
+#   command: state-changing use-case with direct host endpoint (delivery/). Used in domain modules AND inside isEdge: true gateway modules.
+#   read:    side-effect-free query with direct host endpoint (delivery/ only).
+#   edge:    domain-module operation invoked ONLY via contracts/ by an isEdge: true module (NO delivery/ folder of its own; requiresContracts: true).
+sliceTypes:
+  command: { folders: [delivery, workflow, business_actions, domain/value_objects] }
+  read:    { folders: [delivery] }
+  edge:    { folders: [workflow, business_actions, domain/value_objects], requiresContracts: true }
+
+stateMachine:
+  forbiddenTransitionSliceTypes: [read]
+
+dependencyKinds: [command, query, event]
+subdomainTypes: [core, supporting, generic]
+contextMapPatterns: [OHS-PL, Customer-Supplier, ACL, Conformist]
+deliveryModes: [sync, async-outbox]
+hostKinds: [api, edge, worker, migrator]

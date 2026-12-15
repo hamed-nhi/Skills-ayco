@@ -1,6 +1,6 @@
 # منطق تعیین مرز ماژول، Edge Caseهای Screaming/VSA، Context Map و Slice
 
-> مبتنی بر DDD Strategic Design (Evans، Vernon)، EventStorming (Brandolini)، اصول طراحی کلان سازمانی و قالب ریفکتور (`dotnet-modular-vsa`).
+> مبتنی بر DDD Strategic Design (Evans، Vernon)، EventStorming (Brandolini)، اصول طراحی کلان سازمانی و قالب ریفکتور (`python-fastapi-modular-vsa`).
 > هر جا دو معیار نتیجهٔ متفاوت دادند ← سؤال شفاف از اپراتور معماری (`Q-XXX`).
 
 ---
@@ -8,7 +8,7 @@
 ## ۱. چهار سؤال اصلی برای هر قابلیت/موجودیت (Bounded Context)
 
 1. **زبان دامنه (Ubiquitous Language):** آیا این اصطلاح در دو بخش کسب‌وکار دو معنای متفاوت دارد؟
-   - بله ← نشانهٔ قوی دو Bounded Context مجزا. ارتباط فقط با `Guid` و `Contracts/`.
+   - بله ← نشانهٔ قوی دو Bounded Context مجزا. ارتباط فقط با `UUID` و `contracts/`.
 2. **مالک داده (Who writes?):** چه کسی آن را *ایجاد* و *تغییر* می‌دهد؟
    - مالک = ماژولی که می‌نویسد. **خواندن، مالکیت نمی‌آورد.**
 3. **Invariant و تراکنش:** کدام داده‌ها باید **با هم و اتمیک** درست بمانند؟
@@ -31,18 +31,18 @@
 | **`Reporting` / `Analytics` / `Dashboard`** | اگر صرفاً چند صفحهٔ گزارش روی جداول ماژول‌های دیگر است (بدون Read Model مستقل) | وقتی Read Model اختصاصی از طریق `async-outbox` نگه می‌دارد یا پایش/Audit مستقل است | گزارش‌های کوچک ← `read` Slice داخل ماژول مالک؛ تحلیل سنگین ← ClickHouse در لایهٔ زیرساخت؛ پایش عملیاتی مستقل ← ماژول با نام دامنه‌ای |
 | **`Logging` / `Audit`** | لاگ فنی اپلیکیشن (Serilog/OTel) هرگز ماژول کسب‌وکار نیست | فقط دفتر ممیزی کسب‌وکار/امنیتی که ممیز از آن گزارش می‌گیرد | لاگ فنی ← `host/` (Observability)؛ ممیزی کسب‌وکار ← داخل ماژول مالک یا ماژول پایش با Event |
 | **`FileStorage` / `Documents`** | صرفاً آپلود فایل روی دیسک/S3 بدون مفهوم دامنه‌ای | وقتی چرخهٔ عمر مدرک (تأیید/انقضا/امضا/نسخه‌بندی) یک قابلیت مستقل است | آپلود ساده ← کلاینت زیرساختی؛ مدیریت مدارک ← `CaseDocuments` / `DocumentVerification` |
-| **`Scheduler` / `Jobs` / `Background`** | ساخت ماژول فقط چون یک کار زمان‌بندی‌شده است | هرگز ماژول بیزینسی نیست! | زمان‌بند فنی در `{Solution}.Worker` زندگی می‌کند و Slice ماژول بیزینسی مالک را صدا می‌زند |
-| **`WorkflowEngine` / `StateManager`** | ساخت یک ماژول عمومی برای مدیریت وضعیت همهٔ موجودیت‌ها | هرگز در این معماری! | هر موجودیت جریان‌محور **State Machine خودش** را داخل `Domain/` ماژول مالک دارد |
-| **`Integration` / `ExternalServices`** | قاطی کردن همهٔ کلاینت‌های بیرونی بدون تفکیک قرارداد | فقط یک **ماژول Edge** منضبط روی `EdgeApi` برای قراردادهای ورودی منجمد | ماژول Edge با نام دامنه‌ای (مثلاً `PartnerGateway`) + آداپتورهای خروجی در `outboundIntegrations` ماژول مالک |
+| **`Scheduler` / `Jobs` / `Background`** | ساخت ماژول فقط چون یک کار زمان‌بندی‌شده است | هرگز ماژول بیزینسی نیست! | زمان‌بند فنی در `worker` زندگی می‌کند و Slice ماژول بیزینسی مالک را صدا می‌زند |
+| **`WorkflowEngine` / `StateManager`** | ساخت یک ماژول عمومی برای مدیریت وضعیت همهٔ موجودیت‌ها | هرگز در این معماری! | هر موجودیت جریان‌محور **State Machine خودش** را داخل `domain/` ماژول مالک دارد |
+| **`Integration` / `ExternalServices`** | قاطی کردن همهٔ کلاینت‌های بیرونی بدون تفکیک قرارداد | فقط یک **ماژول Edge** منضبط روی `edge_api` برای قراردادهای ورودی منجمد | ماژول Edge با نام دامنه‌ای (مثلاً `PartnerGateway`) + آداپتورهای خروجی در `outboundIntegrations` ماژول مالک |
 
 ### ۸ قاعدهٔ Edge Case در مرز ماژول در برابر Slice
 
 1. **ماژول مستقل یا Slice؟** اگر قابلیت جدید جدول مستقلی ندارد و فقط وضعیت یا دادهٔ یک ماژول موجود را می‌خواند یا عوض می‌کند ← **Slice داخل همان ماژول مالک** است، نه ماژول جدا.
-2. **استثنای ماژول Data-Less مجاز:** فقط وقتی یک قابلیت مستقل بدون مالکیت داده وجود دارد (مثل ماژول `Edge`، نمای تجمیعی خواندنی، یا تصدیق عمومی) و صرفاً از طریق `Contracts/` کار می‌کند ← مجاز با `dataLessJustification` روشن.
+2. **استثنای ماژول Data-Less مجاز:** فقط وقتی یک قابلیت مستقل بدون مالکیت داده وجود دارد (مثل ماژول `Edge`، نمای تجمیعی خواندنی، یا تصدیق عمومی) و صرفاً از طریق `contracts/` کار می‌کند ← مجاز با `dataLessJustification` روشن.
 3. **ممنوعیت وضعیت و `Idempotency` پایدار در ماژول `Data-Less`:** یک ماژول بدون دیتابیس (مثل ماژول `Edge`) هرگز مالک ذخیرهٔ پایدار کلید جلوگیری از تکرار (`IdempotencyKey`) نیست. ماژول لبه فقط کلید را استخراج و عبور می‌دهد؛ بررسی و ذخیرهٔ پایدار آن درون تراکنش دیتابیس ماژول `dataOwning` مالک انجام می‌شود.
 4. **مسیر ثبت ردهای امنیتی لبه (بدون چرخه):** هر زمان ماژول `isEdge: true` وجود دارد، از همان دور اول مشخص کن درخواست‌های ردشده **در خود لبه** (گواهی/امضا/زمان نامعتبر پیش از رسیدن به دامنه) از چه مسیری در دفتر ممیزی امنیتی ثبت می‌شوند (با رعایت لایهٔ توپولوژیک بدون چرخه — مثلاً ماژول Edge در لایهٔ بالاتر از قرارداد ثبت ممیزی مصرف کند)، و جدول/دسترسی ممیزی امنیتی خام (`Admin Only`) را از نمای عملیاتی جدا نگه دار.
-5. **اسلایس‌های فقط-پس‌زمینه (`workerOnly: true`):** عملیاتی که منحصراً توسط `{Solution}.Worker` اجرا می‌شوند (ارسال Outbox/Callback، کارهای زمان‌بندی‌شده، بررسی Timeout) با `type: command` تعریف می‌شوند و فیلد `workerOnly: true` می‌گیرند تا ایجنت کدنویس آن‌ها را به‌عنوان Endpoint عمومی HTTP روی هاست `Api` باز نکند.
-6. **استقلال Sliceها در VSA:** فراخوانی مستقیم یک Slice از درون Slice دیگر در همان ماژول **ممنوع** است. منطق یا گذار مشترک را روی متد دامنه‌ای Aggregate (یا `Domain/Services/`) قرار بده تا هر دو Slice همان را صدا بزنند.
+5. **اسلایس‌های فقط-پس‌زمینه (`workerOnly: true`):** عملیاتی که منحصراً توسط `worker` اجرا می‌شوند (ارسال Outbox/Callback، کارهای زمان‌بندی‌شده، بررسی Timeout) با `type: command` تعریف می‌شوند و فیلد `workerOnly: true` می‌گیرند تا ایجنت کدنویس آن‌ها را به‌عنوان Endpoint عمومی HTTP روی هاست `Api` باز نکند.
+6. **استقلال Sliceها در VSA:** فراخوانی مستقیم یک Slice از درون Slice دیگر در همان ماژول **ممنوع** است. منطق یا گذار مشترک را روی متد دامنه‌ای Aggregate (یا `domain/Services/`) قرار بده تا هر دو Slice همان را صدا بزنند.
 7. **مرز Read Model در برابر Write Model:** هرگز `JOIN` بین‌schema نزن. یا از `Read Contract` (`query` همگام) استفاده کن، یا یک `ReadModel` مستقل از طریق `event` (`async-outbox`) بساز (یا در بار تحلیلی سنگین از `ClickHouse`).
 8. **چسبندگی در برابر خردکردن زودرس:** در شک بین «یک ماژول منسجم» و «دو ماژول کوچک وابسته»، در Modular Monolith **یک ماژول منسجم** امن‌تر است.
 
@@ -64,8 +64,8 @@ boundaries:
     - "سفارش بدون قلم معتبر کاتالوگ ثبت نمی‌شود"
     - "سفارش پس از Shipped یا Cancelled قابل تغییر وضعیت نیست"
   allowedCallers:
-    - "ExampleSolution.Api (کاربران پنل)"
-    - "PartnerGateway (از طریق IOrdersApi)"
+    - "api (کاربران پنل)"
+    - "PartnerGateway (از طریق OrderCommands)"
 ```
 
 ---
@@ -87,8 +87,8 @@ boundaries:
   - برای `command` و `query`: جهت فراخوانی = `consumer` → `producer`.
   - برای `event`: جهت انتشار رخداد برعکس است = `producer` → `consumer` با `delivery: async-outbox`.
 - **`pattern`:** `OHS-PL` · `Customer-Supplier` · `ACL` · `Conformist`.
-- **یکپارچگی ورودی (`isEdge: true` روی `EdgeApi`):** ماژول Edge ورودی‌های بیرونی منجمد را می‌پذیرد، اعتبار اعتماد شریک را چک می‌کند (`security.partnerTrust`) و پس از ترجمهٔ ACL قرارداد `I{Module}Api` را صدا می‌زند. ماژول‌های دامنه‌ای طرف فراخوانی همگام (`sync`) در `inProcessModules` هاست `EdgeApi` فهرست می‌شوند.
-- **یکپارچگی خروجی (`outboundIntegrations`):** اگر یک ماژول دامنه به سامانهٔ بیرونی درخواست خروجی می‌زند (مثل تماس با API شریک/پیک/درگاه بیرونی)، آن را در فیلد `outboundIntegrations` همان ماژول اعلام کن تا آداپتورهای نازک در `Infrastructure/Clients/` و `Infrastructure/Options/` همان ماژول قرار گیرند.
+- **یکپارچگی ورودی (`isEdge: true` روی `edge_api`):** ماژول Edge ورودی‌های بیرونی منجمد را می‌پذیرد، اعتبار اعتماد شریک را چک می‌کند (`security.partnerTrust`) و پس از ترجمهٔ ACL قرارداد `I{Module}Api` را صدا می‌زند. ماژول‌های دامنه‌ای طرف فراخوانی همگام (`sync`) در `inProcessModules` هاست `edge_api` فهرست می‌شوند.
+- **یکپارچگی خروجی (`outboundIntegrations`):** اگر یک ماژول دامنه به سامانهٔ بیرونی درخواست خروجی می‌زند (مثل تماس با API شریک/پیک/درگاه بیرونی)، آن را در فیلد `outboundIntegrations` همان ماژول اعلام کن تا آداپتورهای نازک در `infrastructure/clients/` و `infrastructure/options/` همان ماژول قرار گیرند.
 
 ---
 
@@ -96,9 +96,9 @@ boundaries:
 
 | سؤال | نوع Slice | محل مجاز | پوشه‌ها |
 | :--- | :---: | :--- | :--- |
-| وضعیت یا داده را تغییر می‌دهد و endpoint مستقیم دارد (چه روی `Api` و چه روی ماژول `isEdge: true` در `EdgeApi`)؟ | `command` | ماژول دامنه **یا** ماژول `isEdge: true` | `Delivery/`, `Workflow/`, `BusinessActions/`, `Domain/ValueObjects/` |
-| فقط می‌خواند، بدون side effect و بدون گذار وضعیت؟ | `read` | ماژول دامنه یا ماژول `isEdge: true` | `Delivery/` |
-| عملیات **ماژول دامنه** است که **فقط** از طریق `Contracts/` توسط ماژول `isEdge: true` فراخوانی می‌شود (بدون endpoint HTTP خودش)؟ | `edge` | **فقط ماژول دامنه** با `exposesContracts: true` | `Workflow/`, `BusinessActions/`, `Domain/ValueObjects/` (`--EdgeTriggered true`) |
+| وضعیت یا داده را تغییر می‌دهد و endpoint مستقیم دارد (چه روی `Api` و چه روی ماژول `isEdge: true` در `edge_api`)؟ | `command` | ماژول دامنه **یا** ماژول `isEdge: true` | `delivery/`, `workflow/`, `business_actions/`, `domain/value_objects/` |
+| فقط می‌خواند، بدون side effect و بدون گذار وضعیت؟ | `read` | ماژول دامنه یا ماژول `isEdge: true` | `delivery/` |
+| عملیات **ماژول دامنه** است که **فقط** از طریق `contracts/` توسط ماژول `isEdge: true` فراخوانی می‌شود (بدون endpoint HTTP خودش)؟ | `edge` | **فقط ماژول دامنه** با `exposesContracts: true` | `workflow/`, `business_actions/`, `domain/value_objects/` |
 
 - **نام Slice:** فعل دامنه‌ای + مفعول (`SubmitOrder`، نه `CreateOrder`).
 - **محاسبهٔ لایه:** ماژول بدون وابستگی ← لایه ۱؛ بقیه = ۱ + بیشترین لایهٔ `producer`هایی که به آن‌ها وابسته‌اند.

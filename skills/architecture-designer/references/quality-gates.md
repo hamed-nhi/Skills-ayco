@@ -53,7 +53,7 @@
 
 ## G6. پایگاه داده (`entity-ownership.md`)
 - [ ] FK بین schema: مبدأ لایهٔ بالاتر، `onDelete: RESTRICT` ⚙️
-- [ ] ترتیب migration = ترتیب لایه‌ها و کلید `ConnectionStrings:{ModuleName}` مستند شده است
+- [ ] ترتیب migration = ترتیب لایه‌ها و کلید `اتصال PostgreSQL و نگاشت schema` مستند شده است
 
 ## G7. هاست‌ها، امنیت (`G7-SEC`) و زیرساخت مجاز (`G7-INFRA`)
 - [ ] هر ماژول `Confirmed` حداقل در یک هاست میزبانی می‌شود ⚙️
@@ -65,7 +65,7 @@
 - [ ] **G7-INFRA:** `topology` و `postgresMode` مشخص یا با `topologyQuestionId`/`postgresModeQuestionId` لینک شده‌اند ⚙️ (هشدار)
 
 ## G8. اسناد، هم‌ترازی و Zero-Drift
-- [ ] `module-catalog.md` (هم‌تراز با `Architecture.Tests`) و `entity-ownership.md` دقیقاً با `architecture.model.yaml` همخوان‌اند
+- [ ] `module-catalog.md` (هم‌تراز با `tests/architecture/`) و `entity-ownership.md` دقیقاً با `architecture.model.yaml` همخوان‌اند
 - [ ] فایل‌های `src-tree.md`، `scaffold-commands.md`، `features/*.md` و `README.md` با `validate_model.py --strict --render` تولید شده‌اند (بدون دست‌نویس)
 - [ ] فایل‌های زائد قدیمی (`state-diagrams.md`، `module-dependencies.md`، `screaming-architecture.md`، `entity-coverage.md`، `database-isolation.md`) تولید نشده‌اند
 - [ ] هر تصمیم ساختاری و زیرساختی مهم ADR دارد، با گزینه‌های ردشده و پیامدها

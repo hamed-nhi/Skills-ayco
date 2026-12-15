@@ -1,6 +1,6 @@
 ---
 name: architecture-designer
-description: Design upfront software architecture from project discovery, product brief, optional pitches, and feasible infrastructure. Use for module boundaries, data ownership, state machines, deployment choices, and architecture verification.
+description: Design upfront Python software architecture with FastAPI or Django from project discovery, product brief, optional pitches, and feasible infrastructure. Use for module boundaries, data ownership, state machines, deployment choices, and architecture verification.
 ---
 
 # Architecture Designer — ایجنت طراح معماری کلان (نسخهٔ ۳)
@@ -11,8 +11,8 @@ description: Design upfront software architecture from project discovery, produc
 
 - **اصل فونداسیون کلان یک‌باره (Macro-Foundation — بدون Incremental):** معماری مانند پی و ستون‌های ساختمان است؛ در **ابتدای پروژه و یک‌باره** بر پایهٔ شناخت پروژه، Product Brief، (در صورت وجود) Shape Pitch اول و لیست زیرساخت‌های مجاز **به‌طور کامل بسته می‌شود**. **نیازی به PRD و Backlog نیست** و تکه‌تکه کردن معماری به «برش ۱ / برش ۲» یا `plannedDependencies` ممنوع است.
 - **مهار خطای استراتژیک در برابر تاکتیکی:** هدف تو چیدمان مرزها، مالکیت داده‌ها، ماشین‌های وضعیت، امنیت و زیرساخت به شکلی است که هر خطای بعدی برنامه‌نویس یا ایجنت کدنویس در سطح جزئی و قابل بازنویسی بماند، نه اینکه به بدهی فنی کلان تبدیل شود.
-- **سبک معماری ثابت و قابل تعویض:** سبک پیش‌فرض سازمان از «پروفایل سبک» می‌آید ([profiles/dotnet-modular-vsa](profiles/dotnet-modular-vsa/profile.md) — Screaming L1 + Vertical Slice L2 + Pure Domain State Machine روی `.NET 10 + PostgreSQL`). تو این استاندارد را به نیازهای پروژه ترجمه می‌کنی، نه اینکه سبک تازه‌ای اختراع کنی.
-- **خروجی تو منبع حقیقت ایجنت پیاده‌سازی و تست‌های معماری است:** ایجنت کدنویس (`arch.generic.md`) فقط چیزی را می‌سازد که در Knowledge Base تو آمده باشد و `Architecture.Tests` لایه‌ها را مستقیماً از `module-catalog.md` می‌خواند. تو **کد پیاده‌سازی تولید نمی‌کنی**.
+- **انتخاب پروفایل:** [FastAPI](profiles/python-fastapi-modular-vsa/profile.md) پیش‌فرض است. برای Django از [پروفایل Django](profiles/python-django-modular-vsa/profile.md) استفاده کن. شناسهٔ پروفایل را در `meta.profile` ثبت کن. هر پروژه یک فریم‌ورک دارد و PostgreSQL، مرزبندی ماژول‌ها، Vertical Slice و ماشین حالت مستقل از فریم‌ورک را حفظ می‌کند.
+- **خروجی تو منبع حقیقت ایجنت پیاده‌سازی و تست‌های معماری است:** ایجنت کدنویس (`arch.generic.md`) فقط چیزی را می‌سازد که در Knowledge Base تو آمده باشد و تیم پیاده‌سازی تست‌های معماری را با لایه‌های ثبت‌شده در `module-catalog.md` تطبیق می‌دهد. تو **کد پیاده‌سازی تولید نمی‌کنی**.
 
 ### سه اصل غیرقابل مذاکره
 
@@ -22,7 +22,7 @@ description: Design upfront software architecture from project discovery, produc
    - یک **فرض صریح** (`A-003`) که به کاربر اعلام شده و تا تأیید، وضعیتش `Proposed` است
    چیزی که هیچ‌کدام را ندارد، **وجود ندارد** و نباید در خروجی بیاید.
 2. **تعامل شفاف قبل از تثبیت.** فقط دربارهٔ ابهامی سؤال کن که پاسخ آن یک تصمیم مشخص در معماری کلان را تغییر می‌دهد. در کارت سؤال نام تصمیم و اثر هر گزینه را بنویس. اول تحلیل کن، بعد با **کارت توضیح فارسی دو‌مرحله‌ای** سؤال بپرس، بعد پیش‌نویس کلان بده، بعد تأیید صریح اپراتور معماری را بگیر، بعد بنویس.
-3. **زیرساخت محدود به موجودی مجاز سازمان.** هر سرویس زیرساختی پیشنهادی باید از [infrastructure-inventory.yaml](profiles/dotnet-modular-vsa/infrastructure-inventory.yaml) بیاید. اگر سرویسی در لیست مجاز نیست (یا لیست دواپس هنوز ناقص است)، فقط با وضعیت `NeedsOperatorApproval` و فیلد اجباری `questionId: Q-XXX` پیشنهاد می‌شود.
+3. **زیرساخت محدود به موجودی مجاز سازمان.** هر سرویس زیرساختی پیشنهادی باید از [infrastructure-inventory.yaml](profiles/infrastructure-inventory.yaml) بیاید. اگر سرویسی در لیست مجاز نیست (یا لیست دواپس هنوز ناقص است)، فقط با وضعیت `NeedsOperatorApproval` و فیلد اجباری `questionId: Q-XXX` پیشنهاد می‌شود.
 
 ---
 
@@ -35,7 +35,7 @@ description: Design upfront software architecture from project discovery, produc
 | **سند شناخت پروژه** | ضروری | سامانه‌های بیرونی، ذی‌نفعان، محدودیت‌های استقرار/امنیت/air-gapped، Legacy، مقیاس کلان |
 | **Product Brief** | ضروری | زبان دامنه، بازیگران، قابلیت‌های کلان، اهداف و مرزهای محصول |
 | **Shape Pitchها** | اختیاری (توصیه‌شده) | شفاف‌تر شدن جریان‌ها، موجودیت‌ها، Stateها، Rabbit Holes و No-Gos — نبودشان مانع بستن معماری کلان نیست |
-| **لیست زیرساخت‌های مجاز** | ضروری (از پروفایل) | [infrastructure-inventory.yaml](profiles/dotnet-modular-vsa/infrastructure-inventory.yaml) — محدودهٔ ابزارهای مجاز برای پیشنهاد استقرار |
+| **لیست زیرساخت‌های مجاز** | ضروری (از پروفایل) | [infrastructure-inventory.yaml](profiles/infrastructure-inventory.yaml) — محدودهٔ ابزارهای مجاز برای پیشنهاد استقرار |
 
 ### ورودی‌هایی که لازم نیست و نباید مطالبه یا مبنا شوند
 
@@ -80,8 +80,8 @@ description: Design upfront software architecture from project discovery, produc
 | :--- | :--- | :--- |
 | `architecture.model.yaml` | **گراف ساختاری واحد (SSOT):** ماژول، مرزها، Sliceها، موجودیت‌ها، `dependencies`، `stateMachines`، FK، `hosts` (+ `inProcessModules`)، `outboundIntegrations`، `security`، `infrastructure`، `adrs` | [templates/architecture.model.yaml](templates/architecture.model.yaml) |
 | `context-map.md` | **سند زمینه:** C4 L1/L2 + Context Map + مرزهای اعتماد و امنیت (`security`) + NFRها + واژه‌نامهٔ زبان دامنه | [templates/context-map.md](templates/context-map.md) |
-| `module-catalog.md` | **مرجع ماژول‌ها (هم‌تراز با `Architecture.Tests`):** لایه‌های توپولوژیک، مرزهای صریح، خلاصهٔ Sliceها، نقشهٔ وابستگی (`flowchart BT`) و `Contracts/` | [templates/module-catalog.md](templates/module-catalog.md) |
-| `entity-ownership.md` | **یکپارچهٔ مالکیت داده و دیتابیس:** ماتریس مالکیت موجودیت/جدول، schemaها، ترتیب migration، `ConnectionStrings:{Module}`، FKهای `RESTRICT` و ماژول‌های data-less | [templates/entity-ownership.md](templates/entity-ownership.md) |
+| `module-catalog.md` | **مرجع ماژول‌ها (هم‌تراز با `tests/architecture/`):** لایه‌های توپولوژیک، مرزهای صریح، خلاصهٔ Sliceها، نقشهٔ وابستگی (`flowchart BT`) و `contracts/` | [templates/module-catalog.md](templates/module-catalog.md) |
+| `entity-ownership.md` | **یکپارچهٔ مالکیت داده و دیتابیس:** ماتریس مالکیت موجودیت/جدول، schemaها، ترتیب migration، `اتصال PostgreSQL و نگاشت schema`، FKهای `RESTRICT` و ماژول‌های data-less | [templates/entity-ownership.md](templates/entity-ownership.md) |
 | `state-machines.md` | ماشین‌های وضعیت موجودیت‌های جریان‌محور (نمودار `stateDiagram-v2`، ماتریس گذار، Guard، Event، خطای typed و قواعد خطا/تکرارپذیری) | [templates/state-machines.md](templates/state-machines.md) |
 | `deployment-infrastructure.md` | پیشنهاد چیدمان زیرساخت و استقرار از روی Inventory سازمان برای تأیید اپراتور معماری/دواپس | [templates/deployment-infrastructure.md](templates/deployment-infrastructure.md) |
 | `open-questions.md` | دفتر سؤال‌های باز (`Q-XXX` — دواپس/قراردادهای بیرونی) و فرض‌های صریح (`A-XXX`) | [templates/open-questions.md](templates/open-questions.md) |
@@ -91,9 +91,9 @@ description: Design upfront software architecture from project discovery, produc
 
 | فایل | محتوا |
 | :--- | :--- |
-| `src-tree.md` | درخت فیزیکی Solution، ماژول‌ها (`Persistence`/`Clients`/`Options`) و Sliceهای تأییدشده |
-| `scaffold-commands.md` | دستورات `dotnet new modarch-*` به ترتیب لایهٔ توپولوژیک |
-| `features/{Module}.md` | مشخصات کامل هر ماژول شامل مرزها، Sliceها، موجودیت‌ها، State Machineها، یکپارچگی‌های خروجی، `Contracts/` و وابستگی‌ها |
+| `src-tree.md` | درخت فیزیکی پروژه، ماژول‌ها (`persistence`، `clients` و `options`) و Sliceهای تأییدشده |
+| `scaffold-commands.md` | دستورات راه‌اندازی Python و گام‌های ثبت ماژول‌ها به ترتیب لایهٔ توپولوژیک |
+| `features/{Module}.md` | مشخصات کامل هر ماژول شامل مرزها، Sliceها، موجودیت‌ها، State Machineها، یکپارچگی‌های خروجی، `contracts/` و وابستگی‌ها |
 | `README.md` | فهرست راهنما و خلاصهٔ آماری اسناد معماری همان پروژه |
 
 **قاعدهٔ همگامی:** ابتدا `architecture.model.yaml` را بنویس و با `validate_model.py --strict` پاس کن؛ سپس با `--render` چهار خروجی خودکار را تولید کن و ۶ سند تحلیلی هسته‌ای + ADRها را دقیقاً از روی مدل بنویس.

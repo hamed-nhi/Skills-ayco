@@ -14,7 +14,7 @@
 | **EventStorming (سبک)** | رویداد گذشته ← دستور (`command`/`edge` Slice) ← Aggregate / State Machine ← Bounded Context | `references/input-analysis.md` |
 | **Security & Trust Boundaries** | تفکیک دسترسی انسانی (`humanAccess`)، مرز اعتماد شرکا (`partnerTrust`) و ممیزی امنیتی (`audit`) | `context-map.md` (بخش ۴)، `architecture.model.yaml` (`security`)، `validate_model.py` (`G7-SEC`) |
 | **ISO/IEC 25010:2023** | ویژگی‌های کیفی کلیدی (Performance، Reliability، Security، Maintainability) به‌صورت فشرده | `context-map.md` (بخش ۵) و `deployment-infrastructure.md` |
-| **Fitness Functions** (Evolutionary Architectures) | قواعد معماری قابل اجرا به‌صورت خودکار پیش از کد و پس از کد + تولید بدون Drift | `scripts/validate_model.py` (`--strict --render`) + `tests/Architecture.Tests` در قالب شرکت |
+| **Fitness Functions** (Evolutionary Architectures) | قواعد معماری قابل اجرا به‌صورت خودکار پیش از کد و پس از کد + تولید بدون Drift | `scripts/validate_model.py` (`--strict --render`) + `tests/tests/architecture/` در قالب شرکت |
 | **Feasible Infrastructure Governance** | محدود کردن پیشنهاد استقرار به موجودی تأییدشدهٔ سازمان با تأیید اپراتور معماری/دواپس | `profiles/*/infrastructure-inventory.yaml`، `deployment-infrastructure.md`، `validate_model.py` (`G7-INFRA`) |
 | **Shape Up (ورودی اختیاری)** | استفاده از Appetite، Solution، Rabbit Holes و No-Gos برای دقیق‌تر کردن فونداسیون کلان | `references/input-analysis.md` §3 |
 
@@ -22,4 +22,4 @@
 - طراحی تکه‌تکه (`Incremental`)، `plannedDependencies` و مطالبهٔ `PRD`/`Backlog` در فاز معماری.
 - نمودارهای سنگین UML یا ۴+۱ و کارگاه کامل ATAM.
 - فایل‌های تکراری یا دست‌نویس برای نمای مشتق‌شده (مثل `state-diagrams.md` یا `module-dependencies.md`).
-- کتابخانه‌های بیرونی State Machine در لایهٔ `Domain/` (به نفع Pure Domain Transition Table سازگار با `ARCH_SLC_001`).
+- کتابخانه‌های بیرونی State Machine در لایهٔ `domain/` (به نفع Pure Domain Transition Table سازگار با `ARCH_SLC_001`).

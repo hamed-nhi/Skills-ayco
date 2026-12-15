@@ -2,17 +2,17 @@
 
 > **منبع حقیقت:** `docs/architecture/architecture.model.yaml`
 > این سند مرجع رسمی نام ماژول‌های بیزینسی، مرزهای صریح (`owns`/`excludes`/`invariants`)، زیردامنه، لایه‌بندی توپولوژیک، خلاصهٔ Sliceها و نقشهٔ وابستگی است.
-> **هم‌ترازی با تست قالب شرکت:** `tests/Architecture.Tests/ArchitectureRulesTests.cs` (`LoadTopologicalLayers`) جدول لایه‌ها را مستقیماً از همین فایل (`module-catalog.md`) می‌خواند.
+> **تست معماری:** لایه‌ها و وابستگی‌های مجاز در این فایل، مبنای تست مرز import پکیج‌های Python هستند.
 
 ---
 
 ## ۱. لایه‌بندی توپولوژیک و فهرست ماژول‌ها
 
-| لایه | ماژول | عنوان فارسی | وضعیت | زیردامنه (`Subdomain`) | دارای داده (`schema`) | `Contracts/` | هاست‌ها | مسئولیت یک‌جمله‌ای (SRP) |
+| لایه | ماژول | عنوان فارسی | وضعیت | زیردامنه (`Subdomain`) | دارای داده (`schema`) | `contracts/` | هاست‌ها | مسئولیت یک‌جمله‌ای (SRP) |
 | ---: | :--- | :--- | :--- | :---: | :--- | :---: | :--- | :--- |
-| 1 | `Catalog` | کاتالوگ اقلام | `Confirmed` | `supporting` | بله (`catalog`) | بله (`ICatalogApi`) | `Api`, `EdgeApi (in-process)` | تعریف، نگهداری و ارائهٔ اقلام کاتالوگ |
-| 2 | `Orders` | سفارش‌ها | `Confirmed` | `core` | بله (`orders`) | بله (`IOrdersApi`) | `Api`, `Worker`, `EdgeApi (in-process)` | ثبت و مدیریت چرخهٔ عمر سفارش کاربران و شرکا |
-| 3 | `PartnerGateway` | درگاه شرکا | `Confirmed` | `generic` | خیر (Data-less) | خیر | `EdgeApi` | تبدیل قرارداد نسخه‌دار شرکای بیرونی به قرارداد داخلی سامانه |
+| 1 | `Catalog` | کاتالوگ اقلام | `Confirmed` | `supporting` | بله (`catalog`) | بله (`CatalogQueries`) | `Api`, `edge_api (in-process)` | تعریف، نگهداری و ارائهٔ اقلام کاتالوگ |
+| 2 | `Orders` | سفارش‌ها | `Confirmed` | `core` | بله (`orders`) | بله (`OrderCommands`) | `Api`, `Worker`, `edge_api (in-process)` | ثبت و مدیریت چرخهٔ عمر سفارش کاربران و شرکا |
+| 3 | `PartnerGateway` | درگاه شرکا | `Confirmed` | `generic` | خیر (Data-less) | خیر | `edge_api` | تبدیل قرارداد نسخه‌دار شرکای بیرونی به قرارداد داخلی سامانه |
 
 > **قاعدهٔ فونداسیون کلان:** تمام ماژول‌های اصلی محصول باید در طراحی اولیه به وضعیت `Confirmed` برسند (طراحی Incremental ممنوع است).
 
@@ -24,7 +24,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | `Catalog` | `{ثبت و نگهداری اقلام کاتالوگ}` | `{ثبت سفارش یا قرارداد بیرونی شریک}` | `{کد قلم یکتا است}` | `{Api, Orders, PartnerGateway}` |
 | `Orders` | `{چرخهٔ عمر و State Machine سفارش}` | `{ویرایش اقلام کاتالوگ؛ قرارداد بیرونی شریک}` | `{گذار فقط طبق OrderLifecycle}` | `{Api, Worker, PartnerGateway}` |
-| `PartnerGateway` | `{ترجمهٔ قرارداد نسخه‌دار شرکا (ACL) و احراز اعتماد شریک}` | `{نگهداری داده یا منطق کسب‌وکار}` | `{عدم نشت قرارداد بیرونی و اعتبارنامه}` | `{EdgeApi}` |
+| `PartnerGateway` | `{ترجمهٔ قرارداد نسخه‌دار شرکا (ACL) و احراز اعتماد شریک}` | `{نگهداری داده یا منطق کسب‌وکار}` | `{عدم نشت قرارداد بیرونی و اعتبارنامه}` | `{edge_api}` |
 
 ---
 
@@ -48,25 +48,25 @@ flowchart BT
     Catalog["Catalog (L1 · supporting)"]
     Orders["Orders (L2 · core)"]
     PartnerGateway["PartnerGateway (L3 · generic)"]
-    Orders -->|query [sync, OHS-PL]: ICatalogApi.GetItemByIdAsync| Catalog
-    PartnerGateway -->|query [sync, ACL]: ICatalogApi.GetItemByIdAsync| Catalog
-    PartnerGateway -->|command [sync, ACL]: IOrdersApi.SubmitPartnerOrder| Orders
+    Orders -->|query [sync, OHS-PL]: CatalogQueries.get_item_by_id| Catalog
+    PartnerGateway -->|query [sync, ACL]: CatalogQueries.get_item_by_id| Catalog
+    PartnerGateway -->|command [sync, ACL]: OrderCommands.submit_partner_order| Orders
     Orders -.->|FK RESTRICT: orders.catalog_item_id| Catalog
 ```
 
-| Consumer (لایه) | Producer (لایه) | نوع | Delivery | الگوی Context Map | عضو `Contracts/` | دلیل | منبع |
+| Consumer (لایه) | Producer (لایه) | نوع | Delivery | الگوی Context Map | عضو `contracts/` | دلیل | منبع |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- | :--- |
-| `Orders` (2) | `Catalog` (1) | `query` | `sync` | `OHS-PL` | `ICatalogApi.GetItemByIdAsync` | `{دلیل}` | `{Brief#3}` |
-| `PartnerGateway` (3) | `Catalog` (1) | `query` | `sync` | `ACL` | `ICatalogApi.GetItemByIdAsync` | `{دلیل}` | `{Discovery#3.2}` |
-| `PartnerGateway` (3) | `Orders` (2) | `command` | `sync` | `ACL` | `IOrdersApi.SubmitPartnerOrder` | `{دلیل}` | `{Discovery#3.2}` |
+| `Orders` (2) | `Catalog` (1) | `query` | `sync` | `OHS-PL` | `CatalogQueries.get_item_by_id` | `{دلیل}` | `{Brief#3}` |
+| `PartnerGateway` (3) | `Catalog` (1) | `query` | `sync` | `ACL` | `CatalogQueries.get_item_by_id` | `{دلیل}` | `{Discovery#3.2}` |
+| `PartnerGateway` (3) | `Orders` (2) | `command` | `sync` | `ACL` | `OrderCommands.submit_partner_order` | `{دلیل}` | `{Discovery#3.2}` |
 
 ---
 
-## ۵. ماژول‌های دارای `Contracts/` (Consumer-Driven)
+## ۵. ماژول‌های دارای `contracts/` (Consumer-Driven)
 
-فقط ماژول‌هایی که در جدول بخش ۴ به‌عنوان `Producer` مصرف‌کننده دارند مجاز به داشتن پوشهٔ `Contracts/` هستند:
+فقط ماژول‌هایی که در جدول بخش ۴ به‌عنوان `Producer` مصرف‌کننده دارند مجاز به داشتن پوشهٔ `contracts/` هستند:
 
-- `Catalog` ← `ICatalogApi` (مصرف‌کنندگان: `Orders`, `PartnerGateway`)
-- `Orders` ← `IOrdersApi` (مصرف‌کنندگان: `PartnerGateway`)
+- `Catalog` ← `CatalogQueries` (مصرف‌کنندگان: `Orders`, `PartnerGateway`)
+- `Orders` ← `OrderCommands` (مصرف‌کنندگان: `PartnerGateway`)
 
-سایر ماژول‌ها **نباید** پوشهٔ `Contracts/` داشته باشند (حتی خالی).
+سایر ماژول‌ها **نباید** پوشهٔ `contracts/` داشته باشند (حتی خالی).

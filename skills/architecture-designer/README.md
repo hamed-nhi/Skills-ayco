@@ -1,12 +1,12 @@
 # Software Architecture Design Skill (`architecture-designer` — v3.1)
 
-`architecture-designer` is an organization-wide skill for designing a project's **upfront Macro-Foundation Architecture** before implementation starts. It is built to align directly with the company's `vertical-slice-template` across all teams.
+`architecture-designer` is an organization-wide skill for designing a project's **upfront Macro-Foundation Architecture** before implementation starts. It supports two independent Python profiles.
 
 - **Upfront Macro-Foundation (No Incremental Splitting):** Architecture is the foundation and columns of a building. The complete macro structure is designed **once upfront** from the **Project Discovery document**, **Product Brief**, and optional **Shape Pitch(es)**. No `PRD` or `Backlog` is required, and splitting architecture incrementally (`plannedDependencies` or Phase 1/2 modules) is forbidden.
 - **Plain-Language First Interaction:** Interactive sessions use concise, plain Persian tailored for non-architects, AI Engineers, and product owners — short 6–8 line decision cards, clean one-line widget choices, and a 2-minute Review brief without jargon walls or inline arrow paragraphs.
-- **Default Style Profile:** **Modular Monolith** on **.NET 10 & PostgreSQL** using **Screaming Architecture (L1)**, **Vertical Slice Architecture (L2)**, `workerOnly: true` background slices, and **Pure Domain State Machines** (domain lifecycle strictly separated from outbound delivery/retry lifecycles).
+- **Default Style Profile:** **Modular Monolith** on **FastAPI, SQLAlchemy, Alembic & PostgreSQL** using **Screaming Architecture (L1)**, **Vertical Slice Architecture (L2)**, `workerOnly: true` background slices, and **Pure Domain State Machines** (domain lifecycle strictly separated from outbound delivery/retry lifecycles).
 - **Lean, Zero-Drift Output & Bounded Verification:** Produces **7 core documents + `decisions/`** plus **4 deterministically auto-rendered outputs (`--render`)**, audited by up to **2 rounds** of blind multi-subagent verification respecting ADR-documented operator trade-offs.
-- **Output Language:** While this repository README is written in English for clean readability, the agent's **interactive design sessions and generated architecture documents remain in Persian** (with English PascalCase identifiers for modules, slices, tables, states, triggers, and code).
+- **Output Language:** While this repository README is written in English for clean readability, the agent's **interactive design sessions and generated architecture documents remain in Persian** (with English PascalCase identifiers for logical modules, slices, states, and triggers; Python paths and tables use snake_case).
 
 ---
 
@@ -26,16 +26,27 @@ See the [collection README](../../README.md) for cloning instructions.
 
 All internal links inside [SKILL.md](SKILL.md) use relative paths to profiles, references, templates, scripts, and verifiers.
 
-### 1.2 Prepare Inputs
+### 1.2 Select a Python profile
+
+| Profile | API and composition | Persistence and migrations |
+| --- | --- | --- |
+| [FastAPI](profiles/python-fastapi-modular-vsa/profile.md), default | APIRouter and Pydantic | SQLAlchemy and Alembic |
+| [Django](profiles/python-django-modular-vsa/profile.md) | Django apps and URL routing, Django REST Framework | Django ORM and Django migrations |
+
+Set `meta.profile` to `python-fastapi-modular-vsa` or `python-django-modular-vsa`. To preview the bundled example with Django, pass `--profile python-django-modular-vsa` to the validator. Rendered documents report the effective profile.
+
+For an existing .NET model, update `meta.profile`, replace its old runtime inventory ID with `python`, and review the host assignments and contract signatures using the bundled YAML example. Revalidate and re-render after updating the model. This migrates the architecture specification. Application code and existing database data require a separate migration.
+
+### 1.3 Prepare Inputs
 
 | Input | Required | Purpose |
 | :--- | :---: | :--- |
 | Project Discovery doc | Yes | External systems, stakeholders, trust/security boundaries, existing context, and deployment constraints. |
 | Product Brief | Yes | Product goals, actors, macro capabilities, out-of-scope items, and domain language. |
 | Shape Pitch(es) (e.g., Pitch 1) | Optional | Clarifies flows, states, rabbit holes, and no-gos. Not required to close the macro-foundation. |
-| Feasible Infrastructure Inventory | Bundled | Located at [profiles/dotnet-modular-vsa/infrastructure-inventory.yaml](profiles/dotnet-modular-vsa/infrastructure-inventory.yaml). Currently `v0.3.0` (`approved-complete`) with 10 approved technologies (`dotnet-10`, `postgresql`, `clickhouse`, `sql-server`, `power-bi`, `redis`, `rabbitmq`, `silo`, `keycloak`, `nextjs-typescript`). |
+| Feasible Infrastructure Inventory | Bundled | Located at [profiles/infrastructure-inventory.yaml](profiles/infrastructure-inventory.yaml). Currently `v0.4.0` (`approved-complete`) with 10 approved technologies (`python`, `postgresql`, `clickhouse`, `sql-server`, `power-bi`, `redis`, `rabbitmq`, `silo`, `keycloak`, `nextjs-typescript`). |
 
-### 1.3 Sample Prompt
+### 1.4 Sample Prompt
 
 ```text
 Use $architecture-designer to design the upfront macro-foundation architecture for the order management project.
@@ -82,8 +93,8 @@ Default output location: `output/<project-slug>/docs/architecture/` (overridable
 | :--- | :--- | :--- | :--- |
 | `architecture.model.yaml` | Single Source of Truth (SSOT): modules, boundaries, slices, entities, `dependencies`, `stateMachines`, FKs, `hosts` (incl. `inProcessModules`), `outboundIntegrations`, `security`, `infrastructure`, `adrs`. | `validate_model.py`, `--render`, blind verifiers | Enables deterministic checks for cycles, layer violations, state-machine integrity, security boundaries, and inventory compliance. |
 | `context-map.md` | C4 L1/L2 views, external systems, Context Map, **security & trust boundaries (`security`)**, NFRs, and Ubiquitous Language glossary. | Architecture Operator, analysts, security team | Only document showing the full system in its external environment, actor channels, frozen contracts, trust boundaries, and locked domain terms. |
-| `module-catalog.md` | Business module catalog, topological layers, explicit boundaries (`owns`/`excludes`/`invariants`), slice summaries, **dependency diagram (`flowchart BT`)**, and `Contracts/`. | **`Architecture.Tests`**, operator, coding agent | Satisfies Screaming Architecture and matches the exact filename read by `ArchitectureRulesTests.cs` (`LoadTopologicalLayers`) in the company template. |
-| `entity-ownership.md` | Single-writer entity/table matrix + `snake_case` schema map, `DbContext`, `ConnectionStrings:{Module}`, migration order, `RESTRICT` cross-schema FKs, and intentional data-less modules. | Implementation team, DBA, coding agent | Prevents shared-table writes, cross-schema `JOIN`s, and out-of-order migrations in `DbMigrator`. |
+| `module-catalog.md` | Business module catalog, topological layers, explicit boundaries (`owns`/`excludes`/`invariants`), slice summaries, **dependency diagram (`flowchart BT`)**, and `contracts/`. | Architecture tests, operator, coding agent | Records the source for Python import-boundary tests. |
+| `entity-ownership.md` | Single-writer entity/table matrix + `snake_case` schema map, ORM mappings and PostgreSQL connection configuration, migration order, `RESTRICT` cross-schema FKs, and intentional data-less modules. | Implementation team, DBA, coding agent | Prevents shared-table writes, cross-schema `JOIN`s, and out-of-order migrations in the migration job. |
 | `state-machines.md` | `stateDiagram-v2` diagrams, transition matrices (guards, slices, emitted events, typed errors), plus error/idempotency/out-of-order behavior rules. | Implementation team, QA, coding agent | Closes the state-machine gap in the base template and prevents scattered `if/else` bugs or dead-end states before coding starts. |
 | `deployment-infrastructure.md` | Organization inventory status, lightweight scale/deployment summary, approved service proposals (from the 10 approved items in `infrastructure-inventory.yaml`), `NeedsOperatorApproval` items, and deployment diagram. | Architecture Operator, DevOps team | Provides an evidence-based deployment proposal (`single-server`/`multi-server`, `bundled`/`external`) without introducing unapproved tools. |
 | `open-questions.md` | Log of open questions (`Q-XXX` — DevOps/external contracts) and explicit assumptions (`A-XXX`) with risks and approval status. | Architecture Operator, DevOps, product owner | Eliminates silent guessing and tracks every item awaiting DevOps or external-contract confirmation. |
@@ -93,16 +104,16 @@ Default output location: `output/<project-slug>/docs/architecture/` (overridable
 
 | Output File | Purpose (Content) | Primary Consumer | Why It Is Auto-Rendered |
 | :--- | :--- | :--- | :--- |
-| `src-tree.md` | Physical folder tree for the solution, confirmed modules (including `Persistence/`, `Clients/`, `Options/`), and slices. | Coding agent, implementation team | Eliminates drift between the YAML model, folder tree, and scaffold commands. |
-| `scaffold-commands.md` | Ready-to-run `dotnet new modarch-*` commands in topological layer order. | Implementation team | Guarantees scaffold commands strictly match the validated model (execution is a separate implementation step). |
-| `features/{Module}.md` | Consolidated spec per module (summary, boundaries, slices, entities, state machines, outbound integrations, `Contracts/`, dependencies, related ADRs). | Developer / coding agent working on one module | Gives a focused, always-in-sync module view with zero manual drift across review iterations. |
+| `src-tree.md` | Physical folder tree for the solution, confirmed modules (including `persistence/`, `clients/`, `options/`), and slices. | Coding agent, implementation team | Eliminates drift between the YAML model, folder tree, and scaffold commands. |
+| `scaffold-commands.md` | Python setup commands and required module registration steps in topological layer order. | Implementation team | Lists setup steps and manual framework integration from the validated model. |
+| `features/{Module}.md` | Consolidated spec per module (summary, boundaries, slices, entities, state machines, outbound integrations, `contracts/`, dependencies, related ADRs). | Developer / coding agent working on one module | Gives a focused, always-in-sync module view with zero manual drift across review iterations. |
 | `README.md` (inside output dir) | Index of links and summary counts for the generated project architecture. | Operator, onboarding engineers | Fast entry point for reviewing the generated Knowledge Base. |
 
 ### C. Consolidated / Removed Legacy Files (Zero Information Lost)
 
 | Previous Filename | Change | Mapped To | Reason |
 | :--- | :---: | :--- | :--- |
-| `screaming-architecture.md` | Renamed | `module-catalog.md` | Exact alignment with `ArchitectureRulesTests.cs` in `vertical-slice-template`. |
+| `screaming-architecture.md` | Renamed | `module-catalog.md` | Stable input for Python architecture tests. |
 | `module-dependencies.md` | Merged | Section 4 of `module-catalog.md` | Avoids duplicating a small Mermaid graph in a separate file. |
 | `entity-coverage.md` + `database-isolation.md` | Merged | `entity-ownership.md` | Exact template filename alignment and unified ownership + schema + migration view. |
 | `state-diagrams.md` | Removed | `state-machines.md` | 100% duplicate of diagrams already inside `state-machines.md`. |
@@ -111,17 +122,17 @@ Default output location: `output/<project-slug>/docs/architecture/` (overridable
 
 ## 4. Updating `infrastructure-inventory.yaml`
 
-[profiles/dotnet-modular-vsa/infrastructure-inventory.yaml](profiles/dotnet-modular-vsa/infrastructure-inventory.yaml) is the **source of truth for organization-approved infrastructure and tools**. The agent only recommends approved items as `Proposed`/`Approved`.
+[profiles/infrastructure-inventory.yaml](profiles/infrastructure-inventory.yaml) is the **source of truth for organization-approved infrastructure and tools**. The agent only recommends approved items as `Proposed`/`Approved`.
 
-### Current Status (`v0.3.0` — `approved-complete`)
+### Current Status (`v0.4.0` — `approved-complete`)
 
 The organization inventory currently lists **10 approved items**:
-`dotnet-10`, `postgresql`, `clickhouse`, `sql-server`, `power-bi`, `redis`, `rabbitmq`, `silo`, `keycloak`, and `nextjs-typescript`.
+`python`, `postgresql`, `clickhouse`, `sql-server`, `power-bi`, `redis`, `rabbitmq`, `silo`, `keycloak`, and `nextjs-typescript`.
 - Any item outside this inventory required by a project must be recorded with `status: NeedsOperatorApproval` and a linked `questionId: Q-XXX` (emitting an `INFRA_OUTSIDE_INVENTORY` warning under `approved-complete` until added by DevOps).
 
 ### Step-by-Step Update Guide
 
-1. Open `profiles/dotnet-modular-vsa/infrastructure-inventory.yaml` and bump `inventoryVersion` (e.g., `"1.0.0"`).
+1. Open `profiles/infrastructure-inventory.yaml` and bump `inventoryVersion` (e.g., `"1.0.0"`).
 2. Add each officially approved (or disallowed) organization tool under `items:` using this schema:
 
 | Field | Required | Allowed Values / Description |
@@ -198,7 +209,7 @@ The organization inventory currently lists **10 approved items**:
     category: deployment
     approvalStatus: approved
     defaultRequired: false
-    whenToUse: "Container orchestration for Api, EdgeApi, Worker, and DbMigrator."
+    whenToUse: "Container orchestration for Api, edge_api, Worker, and migration job."
     constraints: "Align with the organization's offline/air-gapped release standard."
 ```
 
@@ -211,7 +222,7 @@ python scripts/validate_model.py templates/architecture.model.yaml --strict
 python -m unittest discover -s scripts -p "test_*.py" -v
 ```
 
-*(If you change the baseline IDs `dotnet-10`, `postgresql`, or `clickhouse`, update the corresponding assertions in `scripts/test_validate_model.py` as well.)*
+*(If you change the baseline IDs `python`, `postgresql`, or `clickhouse`, update the corresponding assertions in `scripts/test_validate_model.py` as well.)*
 
 ---
 
@@ -236,7 +247,7 @@ python -m unittest discover -s scripts -p "test_*.py" -v
 | `--render <dir>` | After validation passes, writes `src-tree.md`, `scaffold-commands.md`, `features/*.md`, and `README.md` directly from YAML. |
 | `--allow-draft` | Temporarily allows `Provisional` modules/slices during work-in-progress checks only. |
 | `--json` | Outputs machine-readable JSON report including `inventoryStatus`. |
-| `--scaffold` | Prints `dotnet new modarch-*` commands to stdout. |
+| `--scaffold` | Prints Python setup commands and registration steps to stdout. |
 | `--mermaid` | Prints the module dependency diagram (`flowchart BT`). |
 | `--tree` | Prints the source folder tree for confirmed modules. |
 | `--states` / `--state-machines` | Prints Mermaid `stateDiagram-v2` diagrams (or full tables with `--state-machines`). |
@@ -252,9 +263,9 @@ python -m unittest discover -s scripts -p "test_*.py" -v
 | [SKILL.md](SKILL.md) | Agent entry point: rules, inputs, workflow, outputs, and prohibitions (outputs in Persian). |
 | [scripts/validate_model.py](scripts/validate_model.py) | Validator (`G1`–`G8`, incl. `G7-SEC`, `G7-INFRA`, anti-incremental) and `--render` generator. |
 | [scripts/test_validate_model.py](scripts/test_validate_model.py) | `unittest` suite covering v3 rules and `--render` output integrity. |
-| [profiles/dotnet-modular-vsa/profile.md](profiles/dotnet-modular-vsa/profile.md) | Human-readable `.NET 10 + PostgreSQL` style rules (`edge` slice, `inProcessModules`, `outboundIntegrations`). |
-| [profiles/dotnet-modular-vsa/profile.yaml](profiles/dotnet-modular-vsa/profile.yaml) | Machine-readable profile settings and `outputFiles` mapping. |
-| [profiles/dotnet-modular-vsa/infrastructure-inventory.yaml](profiles/dotnet-modular-vsa/infrastructure-inventory.yaml) | Organization-approved infrastructure list (`v0.3.0`, `approved-complete`, 10 approved items). |
+| [profiles/python-fastapi-modular-vsa/profile.md](profiles/python-fastapi-modular-vsa/profile.md) | Human-readable `Python + PostgreSQL` style rules (`edge` slice, `inProcessModules`, `outboundIntegrations`). |
+| [FastAPI profile YAML](profiles/python-fastapi-modular-vsa/profile.yaml) and [Django profile YAML](profiles/python-django-modular-vsa/profile.yaml) | Machine-readable profile settings and `outputFiles` mappings. |
+| [profiles/infrastructure-inventory.yaml](profiles/infrastructure-inventory.yaml) | Organization-approved infrastructure list (`v0.4.0`, `approved-complete`, 10 approved items). |
 | [references/input-analysis.md](references/input-analysis.md) | How to extract macro facts from Discovery, Product Brief, Pitches, and Inventory. |
 | [references/interaction-protocol.md](references/interaction-protocol.md) | Two-stage Persian decision cards, question priorities, and Definition of Ready. |
 | [references/mode-baseline.md](references/mode-baseline.md) | Step-by-step M1–M9 upfront Macro-Foundation workflow. |
@@ -264,7 +275,7 @@ python -m unittest discover -s scripts -p "test_*.py" -v
 | [references/quality-gates.md](references/quality-gates.md) | Full `G1`–`G9` quality checklist. |
 | [templates/architecture.model.yaml](templates/architecture.model.yaml) | SSOT YAML model template. |
 | [templates/context-map.md](templates/context-map.md) | Template for C4 L1/L2, security (`G7-SEC`), NFRs, and glossary. |
-| [templates/module-catalog.md](templates/module-catalog.md) | Template for module catalog, layers (`Architecture.Tests`), and dependency map. |
+| [templates/module-catalog.md](templates/module-catalog.md) | Template for module catalog, layers (`tests/architecture/`), and dependency map. |
 | [templates/entity-ownership.md](templates/entity-ownership.md) | Template for entity/table ownership, schemas, migration order, and `RESTRICT` FKs. |
 | [templates/state-machines.md](templates/state-machines.md) | Template for state machines and error/idempotency rules. |
 | [templates/deployment-infrastructure.md](templates/deployment-infrastructure.md) | Template for infrastructure and deployment proposal. |
@@ -275,4 +286,4 @@ python -m unittest discover -s scripts -p "test_*.py" -v
 | [verifiers/ddd-boundaries-judge.md](verifiers/ddd-boundaries-judge.md) | Judge 2: business boundaries, DDD, VSA independence, and state machines. |
 | [verifiers/standards-infra-judge.md](verifiers/standards-infra-judge.md) | Judge 3: company template alignment, `--render` zero-drift, and inventory compliance. |
 | [docs/standards-mapping.md](docs/standards-mapping.md) | Mapping of global standards (ISO 42010, C4, arc42, MADR, DDD, Fitness Functions) to outputs. |
-| [docs/template-alignment-report.md](docs/template-alignment-report.md) | Alignment status against `vertical-slice-template` and remaining C#-template checklist. |
+| [docs/template-alignment-report.md](docs/template-alignment-report.md) | Alignment between the two Python profiles, renderer, and implementation checks. |
