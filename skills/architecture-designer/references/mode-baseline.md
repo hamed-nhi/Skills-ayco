@@ -1,97 +1,97 @@
-# فرایند طراحی کلان معماری (Macro-Foundation Workflow)
+# Macro-Foundation Workflow
 
-> **فلسفه (اصل فونداسیون کلان یک‌باره):** معماری مانند پی و ستون‌های ساختمان است. به‌جای طراحی تکه‌تکه و پیچ‌به‌پیچ،
-> کل اسکلت معماری محصول (ماژول‌های بیزینسی، مرزها، مالکیت داده، ماشین‌های وضعیت، امنیت، Sliceهای کلان و پیشنهاد زیرساخت)
-> در **ابتدای پروژه و یک‌باره** بر پایهٔ `سند شناخت`، `Product Brief`، (در صورت وجود) `Shape Pitchها` و
-> `لیست زیرساخت‌های مجاز` بسته می‌شود — **بدون نیاز به PRD و Backlog و بدون `plannedDependencies`**.
-
----
-
-## پیش‌شرط
-- حداقل: `سند شناخت پروژه` + `Product Brief` (یا پاسخ شفاف کاربر به پرسش‌نامهٔ زمینه و قابلیت‌ها).
-- توصیه‌شده (اختیاری): `Shape Pitchها` (دقیق‌تر شدن Sliceها، Stateها، Rabbit Holes و No-Gos).
-- موجودی زیرساخت: [profiles/infrastructure-inventory.yaml](../profiles/infrastructure-inventory.yaml).
+> **Philosophy (One-Shot Macro-Foundation Principle):** Architecture is like a building's foundation and columns. Instead of piecemeal, iterative design,
+> the entire product architectural skeleton (business modules, boundaries, data ownership, state machines, security, macro Slices, and infrastructure proposal)
+> is locked in **at project inception and all at once** based on `Discovery`, `Product Brief`, (if available) `Shape Pitches`, and
+> the `approved infrastructure inventory` — **without needing a PRD or Backlog and without `plannedDependencies`**.
 
 ---
 
-## گام‌های اجرا (M1 تا M9)
+## Prerequisites
+- Minimum: `Project Discovery Document` + `Product Brief` (or clear user answers to the context and capabilities questionnaire).
+- Recommended (optional): `Shape Pitches` (sharpening Slices, States, Rabbit Holes, and No-Gos).
+- Infrastructure inventory: [profiles/infrastructure-inventory.yaml](../profiles/infrastructure-inventory.yaml).
 
-### M1. Intake و تعیین چارچوب
-- ورودی‌های رسیده و وضعیت `infrastructure-inventory.yaml` را گزارش کن (`interaction-protocol.md §1.1`).
-- در یک دور کوتاه این موارد را تأیید بگیر:
-  - شناسهٔ منطقی پروژه در `meta.solution` (`PascalCase` انگلیسی)، با مسیرهای Python به‌شکل `snake_case`
-  - اسلاگ پروژه (`projectSlug`) برای مسیر خروجی `output/<project-slug>/docs/architecture/`
-  - پروفایل سبک (پیش‌فرض `python-fastapi-modular-vsa` یا `python-django-modular-vsa` با انتخاب صریح)
+---
 
-### M2. زمینه، امنیت، مقیاس و NFRهای کلان
-از `سند شناخت` و `Product Brief` استخراج کن و فقط کمبودها را با کارت توضیح شفاف بپرس. مقصد: [templates/context-map.md](../templates/context-map.md).
-- [ ] بازیگران اصلی و کانال دسترسی‌شان (پنل وب، API شریک، سامانهٔ دستگاه)
-- [ ] فهرست سامانه‌های بیرونی (ورودی و خروجی) + جهت + همگام/ناهمگام + آیا قرارداد منجمد است
-- [ ] مرزهای اعتماد، احراز هویت انسانی/شریک و سیاست ممیزی امنیتی (`security`: گیت `G7-SEC`)
-- [ ] محدودیت‌های استقرار (air-gapped؟ on-prem؟ تک‌سرور یا چندسرور؟)
-- [ ] سیگنال‌های سبک مقیاس/داده‌محوری (گزارش‌گیری تحلیلی، حجم لاگ/رویداد) و وضعیت Legacy/مهاجرت داده
+## Execution Steps (M1 to M9)
 
-### M3. واژه‌نامهٔ زبان دامنه (Ubiquitous Language)
-- اسم‌های کلیدی دامنه را از کل محصول جمع کن و در بخش ۶ `context-map.md` ثبت کن.
-- مترادف‌ها و هم‌نام‌ها را کشف و شفاف کن (`Q-XXX`).
-- نام انگلیسی `PascalCase` برای هر مفهوم کلیدی را به‌صورت دسته‌جمعی تأیید بگیر و قفل کن.
+### M1. Intake and Framing
+- Report received inputs and `infrastructure-inventory.yaml` status (`interaction-protocol.md §1.1`).
+- In one short round, confirm:
+  - Logical project ID in `meta.solution` (English `PascalCase`), with Python paths in `snake_case`
+  - Project slug (`projectSlug`) for the output path `output/<project-slug>/docs/architecture/`
+  - Style profile (default `python-fastapi-modular-vsa`, or `python-django-modular-vsa` by explicit choice)
 
-### M4. طراحی کلان ماژول‌های کسب‌وکار (`module-catalog.md`)، مرزهای صریح و Context Map
-- با تکیه بر [boundary-heuristics.md](boundary-heuristics.md) همهٔ قابلیت‌های کلان محصول را یک‌باره به **ماژول‌های بیزینسی** تبدیل کن — **مراقب تلهٔ ماژول‌های تکنیکال باش**.
-- برای هر ماژول، این مشخصات را تعریف کن:
+### M2. Context, Security, Scale, and Macro NFRs
+Extract from `Discovery` and `Product Brief`, and ask only about gaps using a transparent decision card. Destination: [templates/context-map.md](../templates/context-map.md).
+- [ ] Primary actors and their access channels (web portal, partner API, device system)
+- [ ] List of external systems (inbound and outbound) + direction + sync/async + whether contract is frozen
+- [ ] Trust boundaries, human/partner authentication, and security audit policy (`security`: gate `G7-SEC`)
+- [ ] Deployment constraints (air-gapped? on-prem? single-server or multi-server?)
+- [ ] Lightweight scale/data-intensity signals (analytical reporting, log/event volume) and Legacy/data migration status
+
+### M3. Domain Language Glossary (Ubiquitous Language)
+- Collect key domain nouns across the entire product and record them in Section 6 of `context-map.md`.
+- Discover and clarify synonyms and homonyms (`Q-XXX`).
+- Confirm and lock the English `PascalCase` name for each key concept in a single batch.
+
+### M4. Macro Design of Business Modules (`module-catalog.md`), Explicit Boundaries, and Context Map
+- Relying on [boundary-heuristics.md](boundary-heuristics.md), convert all macro product capabilities at once into **business modules** — **watch out for the technical module trap**.
+- For each module, define:
   - `subdomain`: `core` | `supporting` | `generic`
-  - `purpose`: مسئولیت یک‌جمله‌ای بدون «و» (SRP)
-  - **`boundaries`:** `owns`، `excludes`، `invariants` و `allowedCallers`
-  - `outboundIntegrations`: در صورت ارسال درخواست خروجی به سامانهٔ بیرونی (ایجاد `infrastructure/clients/` و `options/`)
-  - `status`: **در Commit نهایی تمام ماژول‌های اصلی باید `Confirmed` باشند.** اگر جزئیات قرارداد بیرونی باز است، مرز کلان را با فرض صریح تأییدشدهٔ اپراتور (`A-XXX`) ببند و جزئیات را در `open-questions.md` (`Q-XXX`) پیگیری کن؛ ماژول را از فونداسیون حذف نکن و `plannedDependencies` نساز.
-- نمودارهای `C4 L1` (System Context) و `C4 L2` (Containers / Hosts) را در `context-map.md` بکش.
+  - `purpose`: single-sentence responsibility without "and" (SRP)
+  - **`boundaries`:** `owns`, `excludes`, `invariants`, and `allowedCallers`
+  - `outboundIntegrations`: if making outbound calls to an external system (creates `infrastructure/clients/` and `options/`)
+  - `status`: **At final Commit, all core modules must be `Confirmed`.** If external contract details remain open, close the macro boundary with an operator-approved explicit assumption (`A-XXX`) and track details in `open-questions.md` (`Q-XXX`); do not omit the module from the foundation and do not create `plannedDependencies`.
+- Draw `C4 L1` (System Context) and `C4 L2` (Containers / Hosts) diagrams in `context-map.md`.
 
-### M5. مالکیت داده و ایزولاسیون Schemaها (`entity-ownership.md`)
-- برای هر موجودیت کلان محصول، مالک یکتا (`dataOwning: true` + `schema: snake_case`) تعیین کن.
-- **کنترل پایدار `Idempotency`** فقط درون تراکنش دیتابیس ماژول `dataOwning` مالک قرار می‌گیرد (هرگز در ماژول `Data-Less` مثل Edge).
-- مسیر ثبت ردهای امنیتی لبه (`rejectionAudit` در `security.partnerTrust`) و تفکیک جدول ممیزی امنیتی خام (`Admin Only`) از نمای عملیاتی را مشخص کن.
-- ماژول‌های بدون جدول یا باید در ماژول مالک به‌صورت Slice ادغام شوند، یا با `dataLessJustification` روشن (مثل ماژول `Edge`) توجیه شوند.
-- ترتیب Migration (مطابق لایه)، `نگاشت ORM`، کلید `اتصال PostgreSQL و نگاشت schema` و FKهای بین‌schema (`onDelete: RESTRICT`) را یکجا در `entity-ownership.md` ثبت کن.
+### M5. Data Ownership & Schema Isolation (`entity-ownership.md`)
+- For every macro entity in the product, assign a single owner (`dataOwning: true` + `schema: snake_case`).
+- **Persistent `Idempotency` control** lives only inside the `dataOwning` owning module's database transaction (never in a `Data-Less` module like Edge).
+- Specify the edge security rejection logging path (`rejectionAudit` in `security.partnerTrust`) and separation of the raw security audit table (`Admin Only`) from operational views.
+- Tableless modules must either be merged into the owning module as Slices, or justified with a clear `dataLessJustification` (such as an `Edge` module).
+- Record migration order (per layer), `ORM mapping`, PostgreSQL connection & schema mapping, and cross-schema FKs (`onDelete: RESTRICT`) all together in `entity-ownership.md`.
 
-### M6. طراحی ماشین‌های وضعیت (`state-machines.md`)
-- طبق [state-machine-guide.md](state-machine-guide.md) همهٔ موجودیت‌های جریان‌محور (≥ ۳ وضعیت و گذارهای قانون‌مند) را شناسایی کن.
-- **از همان دور اول** چرخهٔ دامنه را از چرخهٔ تحویل پایدار پیام/Callback خروجی جدا کن و چک‌لیست ۴حالتهٔ گذارهای مرزی (شکست ورود، Callback دیررس با Guard، تفکیک Retry/NetworkBlocked، خروج از انتظار بیرونی) را اجرا کن.
-- برای هر State Machine در `architecture.model.yaml` مشخص کن: `ownerModule`، `aggregate`، `initialState`، `terminalStates`، `states` و جدول کامل `transitions` (`from`, `to`, `trigger`, `slice`, `guards`, `emits`, `errorCode`).
-- رفتار پیام تکراری، خارج از ترتیب، خطای موقت/Timeout و رد قطعی را در بخش ۳ `state-machines.md` ثبت کن.
+### M6. State Machine Design (`state-machines.md`)
+- Per [state-machine-guide.md](state-machine-guide.md), identify all flow-driven entities (≥ 3 states and rule-governed transitions).
+- **From round one**, separate the domain lifecycle from the durable outbound message/Callback delivery lifecycle, and run the 4-case boundary transition checklist (ingress failure, late Callback with Guard, Retry vs. NetworkBlocked distinction, exit from external wait).
+- For each State Machine in `architecture.model.yaml`, specify: `ownerModule`, `aggregate`, `initialState`, `terminalStates`, `states`, and the full `transitions` table (`from`, `to`, `trigger`, `slice`, `guards`, `emits`, `errorCode`).
+- Document duplicate, out-of-order, transient error/Timeout, and hard rejection behavior in Section 3 of `state-machines.md`.
 
-### M7. طراحی Sliceهای کلان (VSA L2)، ترکیب هاست‌ها و لایه‌بندی توپولوژیک
-- برای هر ماژول، Sliceهای کلان (`command`, `read`, `edge`) را مشخص کن:
-  - روی ماژول `isEdge: true`: endpointهای ورودی شریک از نوع `command` (یا `read`) هستند.
-  - روی ماژول دامنه: عملیاتی که فقط از طریق `contracts/` توسط ماژول Edge صدا زده می‌شود از نوع `edge` است.
-  - عملیاتی که فقط توسط `worker` اجرا می‌شود `type: command` با پرچم **`workerOnly: true`** می‌گیرد تا به‌عنوان Endpoint عمومی HTTP روی `Api` باز نشود.
-  - فراخوانی مستقیم یک Slice از درون Slice دیگر در همان ماژول **ممنوع** است.
-- ماژول‌های دامنه‌ای که ماژول Edge به‌صورت `sync` صدا می‌زند در `inProcessModules` هاست `edge_api` فهرست کن.
-- روابط Context Map را در `dependencies` (بدون `plannedDependencies`) ثبت کن و لایهٔ توپولوژیک هر ماژول را محاسبه کن.
+### M7. Macro Slice Design (VSA L2), Host Composition, and Topological Layering
+- For each module, specify macro Slices (`command`, `read`, `edge`):
+  - On an `isEdge: true` module: partner ingress endpoints use `command` (or `read`).
+  - On a domain module: operations called only via `contracts/` by an Edge module use `edge`.
+  - Operations executed only by `worker` use `type: command` with the **`workerOnly: true`** flag so they are not exposed as public HTTP endpoints on `Api`.
+  - Directly calling one Slice from inside another Slice in the same module is **prohibited**.
+- List domain modules called `sync` by the Edge module in `inProcessModules` of the `edge_api` host.
+- Record Context Map relationships in `dependencies` (without `plannedDependencies`) and compute each module's topological layer.
 
-### M8. پیشنهاد چیدمان زیرساخت و استقرار (`deployment-infrastructure.md`)
-- طبق [infrastructure-selection-guide.md](infrastructure-selection-guide.md) و با خواندن `infrastructure-inventory.yaml`:
-  - بر اساس اطلاعات موجود در ورودی‌ها (بدون تحمیل پرسش‌نامهٔ عددی سنگین)، چیدمان پایه را از میان اقلام `approved` پیشنهاد بده (تک‌سرور vs چندسرور، Postgres Bundled vs External، نیاز یا عدم نیاز به ClickHouse).
-  - هر سرویس خارج از Inventory فعلی فقط با وضعیت `NeedsOperatorApproval` + `questionId: Q-XXX` ثبت می‌شود.
+### M8. Infrastructure & Deployment Layout Proposal (`deployment-infrastructure.md`)
+- Per [infrastructure-selection-guide.md](infrastructure-selection-guide.md) and by reading `infrastructure-inventory.yaml`:
+  - Based on information in the inputs (without imposing heavy numeric questionnaires), propose a baseline layout from `approved` items (single-server vs. multi-server, Postgres Bundled vs. External, whether ClickHouse is needed).
+  - Any service outside the current Inventory is recorded only with `NeedsOperatorApproval` + `questionId: Q-XXX`.
 
-### M9. ADRهای هدفمند، Review، Commit و Verify
-1. **ADRهای واقعی و پرهزینه:**
-   - `ADR-0001`: سبک معماری و پروفایل + الگوی Pure Domain State Machine
-   - `ADR-0002`: تفکیک هاست‌ها (`Api`, `edge_api`, `Worker`, `migration job`) و چیدمان زیرساختی پیشنهادی
-   - یک ADR برای هر تصمیم مرزی/پایداری/امنیتی غیربدیهی (با گزینه‌های ردشده و پیامدها؛ بدون ADR کلیشه‌ای).
-2. **Review کوتاه با اپراتور معماری:** ارائهٔ پیش‌نویس ۲دقیقه‌ای به زبان ساده (بدون اصطلاحات سنگین و بدون پاراگراف طولانی فلش‌دار) و گرفتن تأیید صریح.
+### M9. Targeted ADRs, Review, Commit, and Verify
+1. **Real, High-Cost ADRs:**
+   - `ADR-0001`: Architectural style & profile + Pure Domain State Machine pattern
+   - `ADR-0002`: Host separation (`Api`, `edge_api`, `Worker`, `migration job`) and proposed infrastructure layout
+   - One ADR for each non-trivial boundary/persistence/security decision (with rejected options and consequences; no boilerplate ADRs).
+2. **Short Review with Architecture Operator:** Present a 2-minute plain-language draft (no heavy jargon and no long arrow-chained paragraphs) and obtain explicit approval.
 3. **Commit:**
-   - نوشتن `architecture.model.yaml`
-   - اجرای `python scripts/validate_model.py <out>/docs/architecture/architecture.model.yaml --strict`
-   - اجرای `python scripts/validate_model.py <out>/docs/architecture/architecture.model.yaml --strict --render <out>/docs/architecture` (تولید خودکار `src-tree.md`, `scaffold-commands.md`, `features/*.md`, `README.md`)
-   - نوشتن ۶ سند تحلیلی هسته‌ای (`context-map.md`, `module-catalog.md`, `entity-ownership.md`, `state-machines.md`, `deployment-infrastructure.md`, `open-questions.md`) و `decisions/ADR-*.md`.
-4. **Verify (توصیه‌شده — حداکثر ۲ دور):** اجرای ۳ داور کور در [verifiers/README.md](../verifiers/README.md) با چک ضد-رگرسیون پیش از دور ۲ و احترام به Trade-Offهای مستندشده در ADRها.
+   - Write `architecture.model.yaml`
+   - Run `python scripts/validate_model.py <out>/docs/architecture/architecture.model.yaml --strict`
+   - Run `python scripts/validate_model.py <out>/docs/architecture/architecture.model.yaml --strict --render <out>/docs/architecture` (auto-generates `src-tree.md`, `scaffold-commands.md`, `features/*.md`, `README.md`)
+   - Write the 6 core analytical docs (`context-map.md`, `module-catalog.md`, `entity-ownership.md`, `state-machines.md`, `deployment-infrastructure.md`, `open-questions.md`) and `decisions/ADR-*.md`.
+4. **Verify (Recommended — Max 2 Rounds):** Run the 3 blind judges in [verifiers/README.md](../verifiers/README.md) with an anti-regression check before Round 2 and respect for operator trade-offs documented in ADRs.
 
 ---
 
-## معیار پایان طراحی کلان
-- [ ] `validate_model.py --strict` با **صفر Error و صفر Warning** پاس شود (بدون `--allow-draft`)
-- [ ] هیچ `plannedDependencies` یا ماژول `Candidate` / `Provisional` در خروجی نهایی وجود نداشته باشد
-- [ ] تمام خروجی‌های خودکار (`src-tree.md`, `scaffold-commands.md`, `features/*.md`, `README.md`) با `--render` تولید شده باشند
-- [ ] `security` (`G7-SEC`)، مرزهای `owns`/`excludes`/`invariants` و State Machineها کامل باشند
-- [ ] پیشنهاد زیرساخت منطبق با `infrastructure-inventory.yaml` تنظیم و موارد خارج از لیست با `NeedsOperatorApproval` + `questionId` ثبت شده باشند
-- [ ] تأیید صریح اپراتور معماری ثبت شده باشد
+## Macro-Design Completion Criteria
+- [ ] `validate_model.py --strict` passes with **zero Errors and zero Warnings** (without `--allow-draft`)
+- [ ] Zero `plannedDependencies` or `Candidate` / `Provisional` modules in the final output
+- [ ] All auto-generated outputs (`src-tree.md`, `scaffold-commands.md`, `features/*.md`, `README.md`) generated via `--render`
+- [ ] `security` (`G7-SEC`), `owns`/`excludes`/`invariants` boundaries, and State Machines are complete
+- [ ] Infrastructure proposal aligns with `infrastructure-inventory.yaml` and out-of-list items are recorded with `NeedsOperatorApproval` + `questionId`
+- [ ] Explicit approval from the architecture operator is recorded

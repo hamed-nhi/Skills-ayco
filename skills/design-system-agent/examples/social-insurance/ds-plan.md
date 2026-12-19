@@ -1,9 +1,9 @@
-# برنامهٔ دیزاین‌سیستم خدمات بیمه‌شدگان
+# Social Insurance Member Services Design System Plan
 
-از پایه با یک پالت روشن آبی تیره استفاده می‌شود. در الگوها تاریخ شمسی، ارقام فارسی و راست‌به‌چپ حفظ می‌شوند و وضعیت صرفاً به رنگ وابسته نیست.
+A light navy-blue palette is applied on top of the base design system. Patterns preserve Jalali dates, localized formatting, and non-color status indicators.
 
-- سطح ۱. جدول سابقه با فیلتر سال و فیلتر اختیاری مغایرت‌ها.
-- سطح ۱. نمایش گام‌های رسیدگی با جزئیات بازشدنی و اعلام گام جاری.
-- سطح ۲. چک‌لیست آمادگی مدارک با فعال شدن پیش‌نمایش پس از آماده بودن مدارک ضروری و اعلام نتیجهٔ شبیه‌سازی.
+- Tier 1. Contribution history table with year filter and optional discrepancy filter.
+- Tier 1. Processing steps display with expandable details and current step announcement.
+- Tier 2. Document readiness checklist enabling preview once required documents are ready, with simulated result announcement.
 
-برای هر سه الگو، نمونه‌های عادی، بارگذاری، بدون داده و خطا ثبت می‌شوند.
+Default, loading, empty, and error examples are registered for all three patterns.

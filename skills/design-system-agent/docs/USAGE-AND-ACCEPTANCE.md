@@ -1,90 +1,90 @@
-# راهنمای استفاده و پذیرش ایجنت دیزاین‌سیستم (v1.1 · Schema v4)
+# Design System Agent Usage and Acceptance Guide (v1.1 · Schema v4)
 
-## ایجنت چه مسئله‌ای را حل می‌کند؟
+## What Problem Does the Agent Solve?
 
-این ایجنت **Product Brief و تصمیم‌های مدیر محصول** را به یک کتابخانهٔ رابط کاربری قابل اجرا و اعتبارسنجی‌شده تبدیل می‌کند. ابتدا نیازهای مشترک رابط و تعارض‌های میان اسناد را استخراج می‌کند، دربارهٔ تصمیم‌های باز با مدیر محصول مصاحبه می‌کند و برنامهٔ نسخهٔ ۴ (`ds-plan.json` و `ds-plan.md`) را می‌نویسد. پس از تأیید صریح مدیر محصول، روی پایهٔ **پایه** تم (`light` / `dark` / `dual`) و الگوهای عمومی را پیاده می‌کند، در گالری Next.js نمایش می‌دهد و پس از قبولی در ۶ گیت فنی و دسترس‌پذیری، بستهٔ ZIP نسخه‌دار را همراه با قرارداد مصرف به ایجنت UI/UX تحویل می‌دهد.
+This agent transforms a **Product Brief and PM decisions** into an executable, validated UI library. First, it extracts shared UI requirements and cross-document conflicts, interviews the PM on open decisions, and writes the Schema v4 plan (`ds-plan.json` and `ds-plan.md`). After explicit PM approval, it implements the theme (`light` / `dark` / `dual`) and domain-neutral patterns on top of the **Base** foundation, renders them in a Next.js gallery, and—after passing 6 technical and accessibility gates—delivers a versioned ZIP archive with a consumer contract to the UI/UX Agent.
 
 ---
 
-## چه ورودی‌هایی به ایجنت بدهیم؟
+## What Inputs Should We Provide to the Agent?
 
-| ورودی | نیاز | محتوای مورد انتظار |
+| Input | Requirement | Expected Content |
 | --- | --- | --- |
-| **Product Brief** | ورودی اصلی | نام محصول، مسئله و هدف، کاربران و نقش‌ها، ۳ تا ۵ کار اصلی، کانال و دستگاه هدف، زبان/جهت، محدودیت‌های برند و دسترس‌پذیری و نتیجهٔ مطلوب. |
-| **پاسخ‌های مصاحبهٔ مدیر محصول** | بستن تصمیم‌های باز | بر پایهٔ **ممیزی سه‌بخشی اسناد** (قطعی‌شده / غایب / مبهم یا متعارض) و **۸ محور Step A** شامل حالت تم (`light`/`dark`/`dual` و محیط نوری هر نقش)، پالت/دارایی‌های برند، اولویت موبایل/دسکتاپ هر نقش، پوسته، تراکم، لحن بصری، تایپوگرافی/اسکریپت و الگوهای Tier 2/مالکیت دیزاین‌سیستم. |
-| **تأیید صریح برنامه** | پیش از ورود به فاز ساخت | تأیید نسخهٔ دقیق `ds-plan.json` (شامل کد رنگ‌های هگز هر تم فعال، Tierها و حل تعارض‌ها) که با زمان و هش SHA-256 ثبت می‌شود. |
-| **PRD، سند شناخت، Backlog یا راهنمای برند** | تکمیلی | ایجنت هر تناقض مؤثر بر UI میان این اسناد را در `conflicts` ثبت می‌کند و پیش از نهایی‌کردن برنامه از مدیر محصول تعیین تکلیف می‌خواهد. |
+| **Product Brief** | Primary input | Product name, problem & goal, users & roles, 3 to 5 core tasks, target channel & device, language/direction, brand/accessibility constraints, and desired outcome. |
+| **PM Interview Responses** | Close open decisions | Based on a **three-part document audit** (Confirmed / Missing / Ambiguous or Conflicting) and **8 Step A dimensions** including theme mode (`light`/`dark`/`dual` and per-role lighting), brand palette/assets, per-role mobile/desktop priority, shell, density, visual tone, typography/script, and Tier-2 patterns/DS ownership. |
+| **Explicit Plan Approval** | Before entering build phase | Approval of the exact `ds-plan.json` version (including hex color codes for each active theme, Tiers, and conflict resolutions), recorded with timestamp and SHA-256 hash. |
+| **PRD, Discovery Doc, Backlog, or Brand Guide** | Supplementary | The agent logs any UI-affecting contradiction among these documents in `conflicts` and asks the PM to resolve it before finalizing the plan. |
 
-الگوی پیشنهادی بریف برای شروع:
+Suggested brief template to get started:
 
 ```markdown
-# نام محصول
-مسئله و هدف:
-مخاطبان و نقش‌ها:
-سه تا پنج کاری که کاربر باید انجام دهد:
-وب/موبایل، زبان و جهت:
-محدودیت‌های برند، تم، دسترس‌پذیری و داده:
-حالت‌ها یا سناریوهای مهم برای بازبینی در گالری:
-تصمیم‌های قطعی و مواردی که هنوز باز هستند:
+# Product Name
+Problem and goal:
+Audience and roles:
+Three to five tasks the user must perform:
+Web/mobile, language, and direction:
+Brand, theme, accessibility, and data constraints:
+Key states or scenarios to review in the gallery:
+Confirmed decisions and items still open:
 ```
 
-نمونه‌های کامل و ثبت‌شده در مخزن:
-- [بریف تأمین اجتماعی](../examples/social-insurance-pm/product-brief.md)
-- [بریف مدیریت حوادث شبکه برق](../examples/power-grid/product-brief.md) و [سند شناخت آن](../examples/power-grid/discovery.md)
+Complete recorded examples in the repository:
+- [Social Insurance Brief](../examples/social-insurance-pm/product-brief.md)
+- [Power Grid Incident Management Brief](../examples/power-grid/product-brief.md) and [its Discovery Doc](../examples/power-grid/discovery.md)
 
 ---
 
-## گردش کار و دلیل هر مرحله
+## Workflow and Purpose of Each Stage
 
-| مرحله | کار ایجنت یا ابزار | هدف |
+| Stage | Agent or Tool Action | Purpose |
 | --- | --- | --- |
-| ۱. کفایت ورودی | بررسی بریف؛ طرح ۱ تا ۲ سؤال کوتاه در صورت ابهام در دامنه یا کاربران | ردیابی مستقیم برنامه به نیاز واقعی |
-| ۲. ممیزی سه‌بخشی و مصاحبهٔ دومرحله‌ای | **ممیزی سه‌بخشی اسناد** (قطعی‌شده / غایب / متعارض)، سپس **Step A** (پرسش ۸ محور باز با گزینه‌های بی‌طرف، از جمله تم روشن/تیره/دوگانه و اولویت موبایل/دسکتاپ هر نقش) و **Step B** (رفع تک‌سؤالی ابهام‌ها، `conflicts` و ثبت موارد تفویض‌شده) | اطمینان از اینکه هیچ تصمیم غایبی حدس زده نمی‌شود و هیچ پاسخی بی‌اثر نمی‌ماند |
-| ۳. تطبیق با کاتالوگ | خواندن [core-catalog.md](../catalog/core-catalog.md)، [قواعد مصرف](../catalog/core-usage-notes.json) و سپس Props/توکن‌های مرتبط | جلوگیری از بازسازی اجزای موجود و API خیالی |
-| ۴. تولید برنامهٔ نسخهٔ ۴ | نوشتن `ds-plan.json` (`schemaVersion: 4`, `approval.status: "pending"`) و اجرای `scripts/render-ds-plan.mjs` | تولید خودکار جدول کد رنگ‌های هگز هر تم، ماتریس پوشش نیازها و اصول طراحی در `ds-plan.md` |
-| ۵. تأیید و قفل هش | اجرای `scripts/approve-ds-plan.mjs` پس از تأیید صریح مدیر محصول | تضمین تطابق دقیق نسخهٔ ساخته‌شده با نسخهٔ تأییدشده |
-| ۶. تألیف و مونتاژ | نوشتن `authored/patterns/` (API عمومی)، `authored/showcases.tsx`، `ds-contract.json`، `USAGE.md` و `decisions-log.md` و اجرای `scripts/build-ds-gallery.mjs` | جداسازی منطق محصول از الگوهای قابل استفادهٔ مجدد |
-| ۷. اعتبارسنجی ۶ گیتی و تحویل | اجرای `scripts/verify-ds-gallery.mjs` و سپس `scripts/package-design-system.mjs` (که `verify-consumer-handoff.mjs` را نیز اجرا می‌کند) | تضمین کیفیت بیلد، موبایل `390px`، RTL، کنتراست، Lint و قابلیت مصرف مستقل |
+| 1. Input Sufficiency | Review brief; ask 1–2 short questions if domain or users are ambiguous | Direct traceability of the plan to real needs |
+| 2. Three-Part Audit & Two-Step Interview | **Three-part document audit** (Confirmed / Missing / Conflicting), then **Step A** (ask 8 open dimensions with neutral options, including light/dark/dual theme and per-role mobile/desktop priority) and **Step B** (one-by-one clarification of ambiguities, `conflicts`, and recording delegated items) | Ensure no missing decision is guessed and no answer goes unused |
+| 3. Catalog Matching | Read [core-catalog.md](../catalog/core-catalog.md), [usage notes](../catalog/core-usage-notes.json), then relevant Props/tokens | Prevent rebuilding existing components or inventing imaginary APIs |
+| 4. Schema v4 Plan Generation | Write `ds-plan.json` (`schemaVersion: 4`, `approval.status: "pending"`) and run `scripts/render-ds-plan.mjs` | Automatically generate per-theme hex color tables, requirements coverage matrix, and design principles in `ds-plan.md` |
+| 5. Approval & Hash Lock | Run `scripts/approve-ds-plan.mjs` after explicit PM approval | Guarantee exact match between the built version and the approved version |
+| 6. Authoring & Assembly | Write `authored/patterns/` (public API), `authored/showcases.tsx`, `ds-contract.json`, `USAGE.md`, and `decisions-log.md`, then run `scripts/build-ds-gallery.mjs` | Separate product logic from reusable patterns |
+| 7. 6-Gate Verification & Delivery | Run `scripts/verify-ds-gallery.mjs`, then `scripts/package-design-system.mjs` (which also runs `verify-consumer-handoff.mjs`) | Guarantee build quality, `390px` mobile hygiene, RTL, contrast, Lint, and independent consumability |
 
-مسیرهای تصمیم شامل `reuse`، `theme-and-extend` (پشتیبان کامل `light`، `dark` و `dual` با `themeOverrides` و `darkThemeOverrides`) و `build-new` هستند. سازندهٔ گالری فعلی برای `reuse` و `theme-and-extend` روی کاتالوگ پایه پیاده‌سازی شده است.
+Decision paths include `reuse`, `theme-and-extend` (full support for `light`, `dark`, and `dual` via `themeOverrides` and `darkThemeOverrides`), and `build-new`. The current gallery builder is implemented for `reuse` and `theme-and-extend` on top of the Base catalog.
 
 ---
 
-## خروجی‌های تحویل
+## Delivery Outputs
 
-| خروجی | محتوا و کاربرد |
+| Output | Content and Usage |
 | --- | --- |
-| `ds-plan.md` و `ds-plan.json` | برنامهٔ خواندنی و ماشین‌خوان (Schema v4) شامل نیازها، `conflicts`، اصول طراحی، جدول هگز تم‌ها، `coverageMatrix` و هش تأیید. |
-| گالری در `/` و `/gallery` | ۵ بخش استاندارد: اصول و هویت، پایه‌ها و توکن‌ها (بخش فنی بازشونده)، اجزای پایه و پوستهٔ واحد `AppShell`، الگوها (با همهٔ حالت‌ها و پیش‌نمایش `390px`) و راهنمای مصرف (با قواعد پایه + قواعد غیرتکراری محصول). |
-| `design-system/` | سورس مستقل React/TS، اجزای پایه، CSS Modules، `theme-overrides.css`، `custom-overrides.css`، `tokens.dtcg.json`، فونت، آیکون و `patterns/`. |
-| `core-app/` | پروژهٔ اجرایی Next.js شامل گالری و قالب مرجع (`/starter` برای ورود آموزشی، داشبورد، کاربران، نقش‌ها و خروج). |
-| `ds-contract.json` | قرارداد ماشینی نصب، alias، وابستگی‌ها، ترتیب CSS (`@/design-system/styles/index.css`)، `tokenExportFile`، `customOverridesFile`، exportها و حالت‌ها. |
-| `USAGE.md` و `decisions-log.md` | راهنمای عملی مصرف، نصب با `install-design-system.mjs` و ثبت تصمیم‌ها و منابع آن‌ها. |
-| `verification.json` | گزارش وضعیت (`READY` یا `INCOMPLETE`)، نتیجهٔ هر ۶ گیت، نسبت‌های کنتراست، خروجی `axe-core`، اندازه‌گیری `390px` و هش سورس. |
-| `exports/<archiveId>-ds.zip` | آرشیو نسخه‌دار؛ اگر `runId` با `projectSlug` شروع شود، پیشوند پروژه تکرار نمی‌شود (مثلاً `power-grid-plan-v1-ds.zip` و `social-insurance-pm-v11-ds.zip`). |
+| `ds-plan.md` & `ds-plan.json` | Human- and machine-readable plan (Schema v4) containing requirements, `conflicts`, design principles, theme hex tables, `coverageMatrix`, and approval hash. |
+| Gallery at `/` & `/gallery` | 5 standard sections: Principles & Identity, Foundations & Tokens (collapsible technical section), Primitives & single `AppShell`, Patterns (with all states and `390px` preview), and Usage Guidelines (universal base rules + non-redundant product rules). |
+| `design-system/` | Standalone React/TS source, base primitives, CSS Modules, `theme-overrides.css`, `custom-overrides.css`, `tokens.dtcg.json`, fonts, icons, and `patterns/`. |
+| `core-app/` | Executable Next.js project containing the gallery and starter template (`/starter` for demo login, dashboard, users, roles, and sign out). |
+| `ds-contract.json` | Machine-readable contract for installation, alias, dependencies, CSS order (`@/design-system/styles/index.css`), `tokenExportFile`, `customOverridesFile`, exports, and states. |
+| `USAGE.md` & `decisions-log.md` | Practical usage guide, installation via `install-design-system.mjs`, and log of decisions and their sources. |
+| `verification.json` | Status report (`READY` or `INCOMPLETE`), results of all 6 gates, contrast ratios, `axe-core` output, `390px` measurements, and source hash. |
+| `exports/<archiveId>-ds.zip` | Versioned archive; if `runId` starts with `projectSlug`, the project prefix is not duplicated (e.g., `power-grid-plan-v1-ds.zip` and `social-insurance-pm-v11-ds.zip`). |
 
 ---
 
-## نقشهٔ فنی ابزارها
+## Technical Tool Map
 
-| مسیر | مسئولیت فنی |
+| Path | Technical Responsibility |
 | --- | --- |
-| [docs/design-system-agent-prompt.md](design-system-agent-prompt.md) | پرامپت سیستمی مرجع، قواعد لحن فارسی، حذف تکرار راهنمای مصرف و استانداردهای RTL/موبایل |
-| [schemas/ds-plan.schema.json](../schemas/ds-plan.schema.json) و [schemas/ds-contract.schema.json](../schemas/ds-contract.schema.json) | قراردادهای JSON نسخهٔ ۴ (اعتبارسنجی با AJV 2020) |
-| [scripts/render-ds-plan.mjs](../scripts/render-ds-plan.mjs) | تولید/به‌روزرسانی خودکار جدول کد رنگ‌های هگز هر تم، ماتریس پوشش و اصول طراحی در `ds-plan.md` |
-| [scripts/approve-ds-plan.mjs](../scripts/approve-ds-plan.mjs) و [scripts/ds-run.mjs](../scripts/ds-run.mjs) | اعتبارسنجی ساختار، رد کردن برنامه‌های دارای تعارضِ بدون `resolution` (در `conflicts`) و ثبت زمان و هش SHA-256 برنامه |
-| [scripts/build-ds-gallery.mjs](../scripts/build-ds-gallery.mjs) و [scripts/dtcg-export.mjs](../scripts/dtcg-export.mjs) | مونتاژ گالری، تولید `theme-overrides.css` و `tokens.dtcg.json` و افزودن `custom-overrides.css` به `styles/index.css` |
-| [scripts/verify-ds-gallery.mjs](../scripts/verify-ds-gallery.mjs) | بررسی ۶ گیت: `visibleContent` (شامل مرز تک‌تک کنترل‌های تعاملی در `390px`)، `shellPagination` (فلش بیرونی RTL)، `contrast` (AA در هر تم)، `lint` (`eslint --max-warnings=0` و نبود رنگ ثابت/جهت فیزیکی)، `accessibility` (`axe-core` WCAG 2.1 AA) و `sourceIntegrity` |
-| [scripts/package-design-system.mjs](../scripts/package-design-system.mjs) و [scripts/verify-consumer-handoff.mjs](../scripts/verify-consumer-handoff.mjs) | بسته‌بندی ایمن بدون تکرار پیشوند پروژه و آزمون نصب/بیلد/رندر مستقل روی همان بایت‌های ZIP |
-| [scripts/install-design-system.mjs](../scripts/install-design-system.mjs) | نصب و به‌روزرسانی `design-system/` در پروژهٔ مصرف‌کننده با حفظ فایل `custom-overrides.css` |
+| [docs/design-system-agent-prompt.md](design-system-agent-prompt.md) | Reference system prompt, copy tone rules, usage guideline deduplication, and RTL/mobile standards |
+| [schemas/ds-plan.schema.json](../schemas/ds-plan.schema.json) & [schemas/ds-contract.schema.json](../schemas/ds-contract.schema.json) | JSON Schema v4 contracts (validated with AJV 2020) |
+| [scripts/render-ds-plan.mjs](../scripts/render-ds-plan.mjs) | Automatically generate/update per-theme hex color tables, coverage matrix, and design principles in `ds-plan.md` |
+| [scripts/approve-ds-plan.mjs](../scripts/approve-ds-plan.mjs) & [scripts/ds-run.mjs](../scripts/ds-run.mjs) | Validate structure, reject plans with unresolved `conflicts` (missing `resolution`), and record approval timestamp and SHA-256 hash |
+| [scripts/build-ds-gallery.mjs](../scripts/build-ds-gallery.mjs) & [scripts/dtcg-export.mjs](../scripts/dtcg-export.mjs) | Assemble gallery, generate `theme-overrides.css` and `tokens.dtcg.json`, and include `custom-overrides.css` in `styles/index.css` |
+| [scripts/verify-ds-gallery.mjs](../scripts/verify-ds-gallery.mjs) | Check 6 gates: `visibleContent` (including bounds of every interactive control at `390px`), `shellPagination` (outer-edge RTL arrows), `contrast` (AA per theme), `lint` (`eslint --max-warnings=0` and no hardcoded colors/physical directions), `accessibility` (`axe-core` WCAG 2.1 AA), and `sourceIntegrity` |
+| [scripts/package-design-system.mjs](../scripts/package-design-system.mjs) & [scripts/verify-consumer-handoff.mjs](../scripts/verify-consumer-handoff.mjs) | Safe packaging without duplicating project prefix and independent install/build/render verification on the exact ZIP bytes |
+| [scripts/install-design-system.mjs](../scripts/install-design-system.mjs) | Install and update `design-system/` in a consumer project while preserving `custom-overrides.css` |
 
 ---
 
-## نصب و مصرف مستقل بستهٔ ZIP
+## Independent Installation and Consumption of the ZIP Package
 
-پس از استخراج آرشیو ZIP:
+After extracting the ZIP archive:
 
-1. **اجرای محلی گالری و قالب مرجع:**
+1. **Run Gallery and Starter Template Locally:**
 
    ```powershell
    Set-Location .\core-app
@@ -93,38 +93,38 @@
    npm.cmd run start -- --hostname 127.0.0.1 --port 3060
    ```
 
-   مسیرها: [گالری](http://127.0.0.1:3060/gallery) · [قالب مرجع](http://127.0.0.1:3060/starter)
+   Routes: [Gallery](http://127.0.0.1:3060/gallery) · [Starter Template](http://127.0.0.1:3060/starter)
 
-2. **نصب یا به‌روزرسانی در پروژهٔ مصرف‌کننده:**
+2. **Install or Update in a Consumer Project:**
 
    ```powershell
    node install-design-system.mjs ./design-system <consumer-project>
    ```
 
-   در نسخهٔ ۴ کافی است فقط یک‌بار `@/design-system/styles/index.css` را در layout وارد کنید؛ این فایل به ترتیب `theme-overrides.css` (در صورت وجود) و `custom-overrides.css` را بارگذاری می‌کند. فایل `custom-overrides.css` مصرف‌کننده در به‌روزرسانی‌های بعدی دست‌نخورده باقی می‌ماند.
+   In Schema v4, you only need to import `@/design-system/styles/index.css` once in your layout; it loads `theme-overrides.css` (if present) and `custom-overrides.css` in order. The consumer's `custom-overrides.css` remains untouched across subsequent updates.
 
 ---
 
-## چک‌لیست پذیرش نمونه‌های مرجع
+## Acceptance Checklist for Reference Examples
 
-### الف) نمونهٔ مدیریت حوادث شبکه برق (`dual` theme)
-اسناد مرجع: [برنامهٔ خواندنی](../examples/power-grid/ds-plan.md) · [برنامهٔ JSON](../examples/power-grid/ds-plan.json) · [الگوها](../examples/power-grid/authored/showcases.tsx) · [راهنمای مصرف](../examples/power-grid/USAGE.md)
+### A) Power Grid Incident Management Example (`dual` theme)
+Reference docs: [Readable Plan](../examples/power-grid/ds-plan.md) · [JSON Plan](../examples/power-grid/ds-plan.json) · [Patterns](../examples/power-grid/authored/showcases.tsx) · [Usage Guide](../examples/power-grid/USAGE.md)
 
-| بررسی | نتیجهٔ مورد انتظار |
+| Check | Expected Result |
 | --- | --- |
-| تم دوگانه و کنتراست | دکمه‌های `حالت روشن` / `حالت تیره` در بالای گالری فعال‌اند و همهٔ جفت‌رنگ‌های هر دو تم حداقل ۴٫۵:۱ دارند. دکمه‌های غیرفعال در تم تیره خوانا هستند. |
-| نمای موبایل `390px` | هیچ سرریز افقی در صفحه یا در کنترل‌های تعاملی `[data-ds-showcase]` دیده نمی‌شود. جست‌وجو و فیلترهای `SearchableQueue` بدون بیرون‌زدگی یا فاصلهٔ عمودی اضافه می‌نشینند و زیر `640px` قاب تودرتو حذف می‌شود. |
-| نمونه‌های تایپوگرافی و BiDi | شناسه‌های LTR مانند `FD-204-N` و زمان `۰۱:۲۳:۴۵` دقیقاً زیر برچسب فارسی خود تراز می‌شوند. |
-| قفل ایمنی و زمان نامعلوم | `BlockedAction` قفل گروهی و اکیپ‌های مانع را با متن و نشان وضعیت نمایش می‌دهد؛ `AvailabilityCard` زمان نامعلوم را بدون عدد ساختگی اعلام می‌کند. |
-| Lint و بسته‌بندی | `eslint --max-warnings=0` با ۰ خطا و ۰ اخطار قبول می‌شود، ZIP با نام `power-grid-plan-v1-ds.zip` (بدون تکرار پیشوند) ساخته می‌شود و `verify-consumer-handoff.mjs` وضعیت `PASS` دارد. |
+| Dual Theme & Contrast | `Light mode` / `Dark mode` buttons at the top of the gallery are active, and all color pairs in both themes meet at least 4.5:1. Disabled buttons in dark mode remain legible. |
+| `390px` Mobile View | Zero horizontal overflow on the page or on interactive controls inside `[data-ds-showcase]`. `SearchableQueue` search and filters fit without overflow or extra vertical gaps, and nested bezels are removed below `640px`. |
+| Typography & BiDi Specimens | LTR identifiers like `FD-204-N` and timer `01:23:45` align cleanly at inline-start directly below their labels. |
+| Safety Lock & Unknown Time | `BlockedAction` displays the group lock and blocking crews with text and status badge; `AvailabilityCard` communicates unknown recovery time without fabricated numbers. |
+| Lint & Packaging | `eslint --max-warnings=0` passes with 0 errors and 0 warnings, the ZIP is created as `power-grid-plan-v1-ds.zip` (without prefix duplication), and `verify-consumer-handoff.mjs` reports `PASS`. |
 
-### ب) نمونهٔ تأمین اجتماعی (`light` theme · ۷ الگو)
-اسناد مرجع: [برنامهٔ خواندنی](../examples/social-insurance-pm/ds-plan.md) · [برنامهٔ JSON](../examples/social-insurance-pm/ds-plan.json) · [قرارداد مصرف](../examples/social-insurance-pm/ds-contract.json) · [راهنمای مصرف](../examples/social-insurance-pm/USAGE.md)
+### B) Social Insurance Example (`light` theme · 7 Patterns)
+Reference docs: [Readable Plan](../examples/social-insurance-pm/ds-plan.md) · [JSON Plan](../examples/social-insurance-pm/ds-plan.json) · [Consumer Contract](../examples/social-insurance-pm/ds-contract.json) · [Usage Guide](../examples/social-insurance-pm/USAGE.md)
 
-| بررسی | نتیجهٔ مورد انتظار |
+| Check | Expected Result |
 | --- | --- |
-| اصول و راهنمای مصرف | ۴ اصل با عنوان کوتاه و فعل جمع محترمانه در بخش اول؛ قواعد محصول بدون تکرار قواعد پایه در بخش پنجم. |
-| ۷ الگوی تعاملی | `RecordTable`، `PrefillReviewForm`، `AttachmentChecklist`، `StatusTimeline`، `SearchableQueue`، `RecordDetails` و `DualNoteComposer` همگی با حالت‌های مصوب نمایش داده می‌شوند. |
-| تفکیک یادداشت داخلی | در `DualNoteComposer` متن ارسالی به بیمه‌شده از یادداشت داخلی با نشانه، سطح متمایز و متن صریح مخاطب جدا است. |
-| RTL و Pagination | `صفحه قبل` فلش راست‌گرد در لبهٔ بیرونی راست و `صفحه بعد` فلش چپ‌گرد در لبهٔ بیرونی چپ دارد. شماره‌گذاری مراحل با اعداد فارسی (`data-ds-step-number` + `bdi`) انجام می‌شود. |
-| Lint و بسته‌بندی | هر ۶ گیت در `verify-ds-gallery.mjs` با ۰ خطا و ۰ اخطار Lint قبول می‌شوند و `social-insurance-pm-v11-ds.zip` در آزمون مستقل `PASS` می‌گیرد. |
+| Principles & Usage Guidelines | 4 principles with short titles and polite formal imperative phrasing in Section 1; product rules without repeating universal base rules in Section 5. |
+| 7 Interactive Patterns | `RecordTable`, `PrefillReviewForm`, `AttachmentChecklist`, `StatusTimeline`, `SearchableQueue`, `RecordDetails`, and `DualNoteComposer` all render with their approved states. |
+| Internal Note Separation | In `DualNoteComposer`, text sent to the insured user is separated from internal notes with an icon, distinct surface, and explicit audience label. |
+| RTL & Pagination | `Previous page` has a right-pointing arrow on its outer right edge and `Next page` has a left-pointing arrow on its outer left edge. Step numbering uses `data-ds-step-number` + `bdi`. |
+| Lint & Packaging | All 6 gates in `verify-ds-gallery.mjs` pass with 0 Lint errors and 0 warnings, and `social-insurance-pm-v11-ds.zip` gets `PASS` in independent verification. |

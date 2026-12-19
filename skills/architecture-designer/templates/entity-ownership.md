@@ -1,47 +1,47 @@
-# مالکیت موجودیت‌ها و ایزوله‌سازی پایگاه داده (Entity Ownership & Database Isolation)
+# Entity Ownership & Database Isolation
 
-> **منبع حقیقت:** `docs/architecture/architecture.model.yaml`
-> **قواعد غیرقابل مذاکره:**
-> - هر موجودیت و هر جدول دقیقاً یک ماژول مالک دارد (تک‌نویسنده). هیچ ماژول دیگری حق `WRITE` یا `JOIN` مستقیم به جدول آن را ندارد.
-> - ارجاع به موجودیت ماژول دیگر در کد فقط با `UUID` خام و خواندن اطلاعات آن فقط از طریق `contracts/` ماژول مالک انجام می‌شود.
-> - هر ماژول دارای داده یک schema اختصاصی هم‌نام ماژول دارد. نگاشت ORM و مالکیت migration را مطابق پروفایل ثبت کن. FastAPI از revisionهای Alembic با ترتیب وابستگی استفاده می‌کند و Django از migrationهای app با وابستگی بین appها.
-> - اجرای migration در زمان بالا آمدن API ممنوع است و فقط توسط `migrator` به ترتیب لایهٔ توپولوژیک انجام می‌شود.
+> **Source of Truth:** `docs/architecture/architecture.model.yaml`
+> **Non-Negotiable Rules:**
+> - Every entity and every table has exactly one owning module (single writer). No other module has the right to `WRITE` or `JOIN` directly against its table.
+> - Referencing another module's entity in code is done only via raw `UUID`, and reading its data is done only through the owning module's `contracts/`.
+> - Every data-owning module has a dedicated schema named after the module. Record ORM mapping and migration ownership according to the profile: FastAPI uses Alembic revisions with dependency ordering, and Django uses app migrations with cross-app dependencies.
+> - Running migrations during API startup is prohibited and is performed solely by `migrator` in topological layer order.
 
 ---
 
-## ۱. ماتریس مالکیت یکتای موجودیت‌ها و جداول
+## 1. Unique Entity & Table Ownership Matrix
 
-| ماژول مالک | Schema | نام جدول (`snake_case`) | موجودیت دامنه (Python) | نوع | وضعیت | توضیح / Invariant اصلی | منبع |
+| Owning Module | Schema | Table Name (`snake_case`) | Domain Entity (Python) | Kind | Status | Description / Key Invariant | Source |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
-| `Catalog` | `catalog` | `catalog_items` | `CatalogItem` | `AggregateRoot` | `Confirmed` | `{کد یکتا}` | `{Brief#2}` |
-| `Orders` | `orders` | `orders` | `Order` | `AggregateRoot` | `Confirmed` | `{ارجاع معتبر به قلم + State Machine}` | `{Brief#3}` |
-| `Orders` | `orders` | `outbox_messages` | `OrdersOutboxMessage` | `Outbox` | `Confirmed` | `{صف اتمیک رخدادها}` | `{ADR-0001}` |
+| `Catalog` | `catalog` | `catalog_items` | `CatalogItem` | `AggregateRoot` | `Confirmed` | `{Unique code}` | `{Brief#2}` |
+| `Orders` | `orders` | `orders` | `Order` | `AggregateRoot` | `Confirmed` | `{Valid item reference + State Machine}` | `{Brief#3}` |
+| `Orders` | `orders` | `outbox_messages` | `OrdersOutboxMessage` | `Outbox` | `Confirmed` | `{Atomic event queue}` | `{ADR-0001}` |
 
 ---
 
-## ۲. ترتیب اجباری Migration و نگاشت Schemaها
+## 2. Mandatory Migration Order & Schema Mapping
 
-| ترتیب توپولوژیک (لایه) | ماژول | Schema (`snake_case`) | `نگاشت ORM` | schema اتصال PostgreSQL | جداول مالکیت‌دار |
+| Topological Order (Layer) | Module | Schema (`snake_case`) | `ORM Mapping` | PostgreSQL Connection Schema | Owned Tables |
 | ---: | :--- | :--- | :--- | :--- | :--- |
 | 1 | `Catalog` | `catalog` | `Catalog ORM mapping` | `catalog schema` | `catalog_items` |
 | 2 | `Orders` | `orders` | `Orders ORM mapping` | `orders schema` | `orders`, `outbox_messages` |
 
 ---
 
-## ۳. کلیدهای خارجی بین‌schema (Cross-Schema Foreign Keys)
+## 3. Cross-Schema Foreign Keys
 
-> - جهت FK فقط از لایهٔ بالاتر به لایهٔ پایین‌تر.
-> - `ON DELETE CASCADE` بین‌ماژولی ممنوع است؛ همیشه `RESTRICT`.
-> - وجود FK فیزیکی مجوز `JOIN` یا `WRITE` در کد نیست.
+> - FK direction is only from higher layer to lower layer.
+> - Cross-module `ON DELETE CASCADE` is prohibited; always `RESTRICT`.
+> - The presence of a physical FK does not authorize `JOIN` or `WRITE` in code.
 
-| از جدول (ستون) | به جدول (ستون) | لایه مبدأ → مقصد | رفتار حذف | دلیل |
+| From Table (Column) | To Table (Column) | Source -> Target Layer | Delete Behavior | Rationale |
 | :--- | :--- | :---: | :---: | :--- |
-| `orders.orders` (`catalog_item_id`) | `catalog.catalog_items` (`id`) | 2 → 1 | `RESTRICT` | `{تضمین یکپارچگی ارجاعی}` |
+| `orders.orders` (`catalog_item_id`) | `catalog.catalog_items` (`id`) | 2 -> 1 | `RESTRICT` | `{Ensure referential integrity}` |
 
 ---
 
-## ۴. ماژول‌های بدون دادهٔ عمدی (Intentional Data-Less Modules)
+## 4. Intentional Data-Less Modules
 
-| ماژول | توجیه نبود Schema | منبع داده (Read Contracts / Commands / Events) |
+| Module | Justification for No Schema | Data Source (Read Contracts / Commands / Events) |
 | :--- | :--- | :--- |
-| `PartnerGateway` | `{ماژول لبه؛ دادهٔ دامنه‌ای ندارد}` | `CatalogQueries`, `OrderCommands` |
+| `PartnerGateway` | `{Edge module; holds no domain data}` | `CatalogQueries`, `OrderCommands` |

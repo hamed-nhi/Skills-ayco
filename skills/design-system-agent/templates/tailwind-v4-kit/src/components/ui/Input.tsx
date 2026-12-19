@@ -99,7 +99,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               onClick={() => setShowPassword(!showPassword)}
               tabIndex={-1}
               className={`absolute ${currentSize.iconPos} flex items-center p-1 rounded text-text-muted hover:text-text-primary transition-[color,transform] duration-150 active:scale-90 cursor-pointer`}
-              aria-label={showPassword ? 'مخفی کردن رمز عبور' : 'نمایش رمز عبور'}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? (
                 <EyeSlashIcon className={currentSize.iconSize} weight="regular" />

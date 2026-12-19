@@ -18257,7 +18257,7 @@
     {
       "name": "TextFieldUnitProps",
       "file": "components/text-field-unit/text-field-unit.tsx",
-      "definition": "export type TextFieldUnitProps = Omit<\r\n  SingleLineTextFieldProps,\r\n  \"children\" | \"suffix\" | \"endIcon\"\r\n> & {\r\n  /** Selected unit value; \"\" when no unit is chosen. */\r\n  unit: string;\r\n  units: readonly TextFieldUnitOption[];\r\n  onUnitChange: (unit: string) => void;\r\n  /** Trigger text while no unit is chosen, e.g. «واحد اعتبار». */\r\n  unitPlaceholder: string;\r\n  /** Accessible name of the unit trigger. Defaults to `unitPlaceholder`. */\r\n  unitLabel?: string;\r\n  /** Adds a first option that clears the unit. */\r\n  emptyUnitLabel?: string;\r\n  unitDisabled?: boolean;\r\n};"
+      "definition": "export type TextFieldUnitProps = Omit<\r\n  SingleLineTextFieldProps,\r\n  \"children\" | \"suffix\" | \"endIcon\"\r\n> & {\r\n  /** Selected unit value; \"\" when no unit is chosen. */\r\n  unit: string;\r\n  units: readonly TextFieldUnitOption[];\r\n  onUnitChange: (unit: string) => void;\r\n  /** Trigger text while no unit is chosen, e.g. 'Credit unit'. */\r\n  unitPlaceholder: string;\r\n  /** Accessible name of the unit trigger. Defaults to `unitPlaceholder`. */\r\n  unitLabel?: string;\r\n  /** Adds a first option that clears the unit. */\r\n  emptyUnitLabel?: string;\r\n  unitDisabled?: boolean;\r\n};"
     },
     {
       "name": "ToastProps",

@@ -29,7 +29,7 @@ interface CaptchaResponse {
 }
 
 export const CaptchaInput = React.forwardRef<CaptchaInputHandle, CaptchaInputProps>(
-  ({ value, onChange, error, label = 'کد امنیتی', disabled = false, className = '' }, ref) => {
+  ({ value, onChange, error, label = 'Security code', disabled = false, className = '' }, ref) => {
     const [captchaKey, setCaptchaKey] = useState<string>('');
     const [imageUrl, setImageUrl] = useState<string>('');
     const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -98,7 +98,7 @@ export const CaptchaInput = React.forwardRef<CaptchaInputHandle, CaptchaInputPro
               value={inputValue}
               disabled={disabled}
               onChange={handleInputChange}
-              placeholder="کد امنیتی تصویر را وارد کنید"
+              placeholder="Enter the security code from the image"
               className={`h-11 w-full rounded-md border bg-surface-base px-3.5 text-sm text-text-primary transition-[border-color,box-shadow] duration-150 ease-out placeholder:text-text-placeholder focus:outline-none ${
                 error
                   ? 'border-error-base focus:border-error-base focus:ring-2 focus:ring-error-base/30'
@@ -117,7 +117,7 @@ export const CaptchaInput = React.forwardRef<CaptchaInputHandle, CaptchaInputPro
               ) : (
                 <img
                   src={imageUrl}
-                  alt="کد امنیتی"
+                  alt="Security code"
                   className="h-full w-full select-none object-cover"
                   draggable={false}
                 />
@@ -128,8 +128,8 @@ export const CaptchaInput = React.forwardRef<CaptchaInputHandle, CaptchaInputPro
               type="button"
               onClick={fetchCaptcha}
               disabled={disabled || isLoading}
-              title="کد جدید"
-              aria-label="دریافت کد امنیتی جدید"
+              title="New code"
+              aria-label="Get new security code"
               className="absolute top-1 left-1 rounded-full bg-surface-base/80 p-1.5 text-text-secondary opacity-0 shadow-sm backdrop-blur-sm transition-[opacity,color,background-color,transform] duration-150 ease-out group-hover:opacity-100 hover:bg-surface-base hover:text-accent-400 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/50 active:scale-90 disabled:cursor-not-allowed"
             >
               <ArrowsClockwiseIcon

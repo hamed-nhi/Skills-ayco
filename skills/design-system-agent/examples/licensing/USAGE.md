@@ -1,5 +1,5 @@
-# استفاده از بستهٔ نمونهٔ صدور مجوز
+# Using the Licensing Sample Package
 
-پوشهٔ `design-system/` را به `src/design-system/` منتقل کنید. با alias برابر `@/* → ./src/*`، استایل `@/design-system/styles/index.css` را یک مرتبه در layout اصلی import کنید.
+Move the `design-system/` folder to `src/design-system/`. With the alias `@/* -> ./src/*`, import `@/design-system/styles/index.css` once in the root layout.
 
-`QueueTable` و `BulkReferral` از `@/design-system/patterns` قابل import هستند. هر دو ردیف‌های تایپ‌شده و وضعیت نمایش دریافت می‌کنند. در `BulkReferral`، تابع `onRefer` فهرست شناسه‌های ناموفق را برمی‌گرداند تا برای تلاش مجدد انتخاب‌شده بمانند.
+`QueueTable` and `BulkReferral` can be imported from `@/design-system/patterns`. Both accept typed rows and a display state. In `BulkReferral`, the `onRefer` callback returns a list of failed IDs so they remain selected for retry.

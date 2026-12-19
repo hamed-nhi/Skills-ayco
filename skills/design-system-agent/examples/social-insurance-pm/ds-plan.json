@@ -2,83 +2,83 @@
   "schemaVersion": 4,
   "project": {
     "slug": "social-insurance-pm",
-    "displayName": "تأمین اجتماعی",
-    "subtitle": "زبان طراحی خدمات بیمه‌شده و میز کار کارشناس"
+    "displayName": "Social Insurance",
+    "subtitle": "Design Language for Member Services and Caseworker Workbench"
   },
   "designSystem": "core",
   "strategy": "theme-and-extend",
   "designPrinciples": [
     {
-      "title": "شفافیت اقدام بعدی",
-      "decision": "در هر وضعیت، اقدام بعدی بیمه‌شده را روشن نمایش دهید.",
-      "source": "بریف فرضی، خواندن وضعیت و تکمیل مدارک"
+      "title": "Next Action Clarity",
+      "decision": "In every status, clearly display the member's next action.",
+      "source": "Hypothetical brief, reading status and completing documents"
     },
     {
-      "title": "تفکیک یادداشت داخلی",
-      "decision": "یادداشت داخلی کارشناس را از پیام قابل مشاهدهٔ بیمه‌شده جدا کنید.",
-      "source": "بریف فرضی، وظایف میز کار کارشناس"
+      "title": "Internal Note Separation",
+      "decision": "Keep the caseworker's internal note separate from the member-visible message.",
+      "source": "Hypothetical brief, caseworker workbench tasks"
     },
     {
-      "title": "مرور پیش از ثبت",
-      "decision": "پیش از ثبت نهایی، امکان مرور و اصلاح اطلاعات را فراهم کنید.",
-      "source": "بریف فرضی، گزارش مغایرت سابقه"
+      "title": "Review Before Submit",
+      "decision": "Provide an opportunity to review and edit information before final submission.",
+      "source": "Hypothetical brief, contribution discrepancy report"
     },
     {
-      "title": "تراکم متعادل و خوانا",
-      "decision": "خوانایی و یافتن پرونده را با تراکم متعادل حفظ کنید.",
-      "source": "مصاحبهٔ مدیر محصول، تراکم هر دو پنل و شیوهٔ کار صف"
+      "title": "Balanced & Readable Density",
+      "decision": "Preserve readability and case discovery with balanced density.",
+      "source": "PM interview, density for both panels and queue workflow"
     }
   ],
   "inputs": {
     "productBrief": "examples/social-insurance-pm/product-brief.md"
   },
   "discoverySummary": {
-    "palette": "رسمی و سازمانی با فیروزه‌ای تیره و سطوح خنثی",
+    "palette": "Formal and institutional with dark teal and neutral surfaces",
     "themeMode": "light",
     "appShell": {
       "showcaseId": "app-shell",
       "previews": [
         {
-          "label": "میز کار دسکتاپ",
+          "label": "Desktop Workbench",
           "layout": "sidebar",
           "footer": false,
           "collapsible": true
         },
         {
-          "label": "نمای موبایل",
+          "label": "Mobile View",
           "layout": "top",
           "footer": false,
           "collapsible": false
         }
       ]
     },
-    "density": "متعادل در هر دو پنل",
-    "visualTone": "رسمی، خوانا و متکی به توکن‌ها و کامپوننت‌های پایه",
+    "density": "Balanced in both panels",
+    "visualTone": "Formal, legible, and grounded in base tokens and components",
     "followUps": [
       {
-        "question": "ثبت مغایرت از کجا شروع شود؟",
-        "answer": "تصمیم واگذارشده به ایجنت: از ردیف سابقه با اطلاعات از پیش پرشده یا از درخواست جدید برای سابقه‌ای که نمایش داده نمی‌شود."
+        "question": "Where should discrepancy reporting start?",
+        "answer": "Decision delegated to agent: from a history row with prefilled info, or from a new request for unrecorded history."
       },
       {
-        "question": "بیمه‌شده چگونه مدارک و اقدام بعدی را بفهمد؟",
-        "answer": "تصمیم واگذارشده به ایجنت: گام جاری و یک اقدام اصلی؛ موارد ضروری و اختیاری جدا و ارسال تکمیلی وابسته به آمادگی موارد ضروری است."
+        "question": "How should the member understand required documents and the next action?",
+        "answer": "Decision delegated to agent: current step and a primary action; required and optional items separated, with supplementary submission gated on required items."
       },
       {
-        "question": "کارشناس چگونه پرونده را پیدا کند و نتیجه را اعلام کند؟",
-        "answer": "تصمیم واگذارشده به ایجنت: جست‌وجوی کد پیگیری و فیلتر وضعیت، قدیمی‌ترین درخواست‌های باز در ابتدا، توضیح قابل ارسال جدا از یادداشت داخلی."
+        "question": "How should the caseworker find a case and announce the outcome?",
+        "answer": "Decision delegated to agent: tracking code search and status filter, oldest open requests first, and member-facing explanation separate from internal note."
       }
     ],
     "typographySpecimens": [],
     "usageGuidelines": [
       {
-        "title": "تفکیک یادداشت داخلی و پیام عمومی",
-        "do": "مخاطب یادداشت داخلی را با نشانه، سطح متمایز و متن صریح مشخص کنید.",
-        "avoid": "یادداشت داخلی کارشناس را در کنار متن ارسالی به بیمه‌شده بدون تفکیک قرار ندهید."
+        "title": "Separating Internal Notes from Public Messages",
+        "do": "Clearly identify the internal note audience with a badge, distinct surface, and explicit text.",
+        "avoid": "Do not place the caseworker's internal note next to the member-facing message without separation."
       },
       {
-        "title": "حفظ داده هنگام مرور فرم",
-        "do": "در بازگشت از مرحلهٔ مرور به ویرایش، مقادیر واردشدهٔ کاربر را حفظ کنید.",
-        "avoid": "با بازگشت کاربر برای اصلاح خطا، فیلدهای پرشده را پاک نکنید."
+        "title": "Preserving Data During Form Review",
+        "do": "Preserve user-entered values when navigating back from review to edit.",
+        "avoid": "Do not clear filled fields when the user goes back to fix an error."
       }
     ]
   },
@@ -86,116 +86,116 @@
     {
       "token": "--ds-color-primary-50",
       "value": "#edf9f7",
-      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی پایه"
+      "reason": "Applying institutional teal palette to base primary color scale"
     },
     {
       "token": "--ds-color-primary-100",
       "value": "#d0f0eb",
-      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی پایه"
+      "reason": "Applying institutional teal palette to base primary color scale"
     },
     {
       "token": "--ds-color-primary-200",
       "value": "#a7e2da",
-      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی پایه"
+      "reason": "Applying institutional teal palette to base primary color scale"
     },
     {
       "token": "--ds-color-primary-300",
       "value": "#75ccc2",
-      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی پایه"
+      "reason": "Applying institutional teal palette to base primary color scale"
     },
     {
       "token": "--ds-color-primary-400",
       "value": "#47acaa",
-      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی پایه"
+      "reason": "Applying institutional teal palette to base primary color scale"
     },
     {
       "token": "--ds-color-primary-500",
       "value": "#196d73",
-      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی پایه"
+      "reason": "Applying institutional teal palette to base primary color scale"
     },
     {
       "token": "--ds-color-primary-600",
       "value": "#08434a",
-      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی پایه"
+      "reason": "Applying institutional teal palette to base primary color scale"
     },
     {
       "token": "--ds-color-primary-700",
       "value": "#114e55",
-      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی پایه"
+      "reason": "Applying institutional teal palette to base primary color scale"
     },
     {
       "token": "--ds-color-primary-800",
       "value": "#0f4048",
-      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی پایه"
+      "reason": "Applying institutional teal palette to base primary color scale"
     },
     {
       "token": "--ds-color-primary-900",
       "value": "#0b3038",
-      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی پایه"
+      "reason": "Applying institutional teal palette to base primary color scale"
     }
   ],
   "requirements": [
     {
       "id": "app-shell",
-      "description": "پوستهٔ عمومی با هدر و ناوبری سازگار با نقش و عرض صفحه.",
+      "description": "General shell with header and navigation adapted to role and viewport width.",
       "sources": [
-        "Product Brief، نیازهای نقش‌ها و پنل‌ها"
+        "Product Brief, role and panel needs"
       ]
     },
     {
       "id": "insurance-history",
-      "description": "فیلتر سال و نمایش متنی مغایرت؛ شروع درخواست با ماه و کارگاه از پیش پرشده.",
+      "description": "Year filter and text discrepancy display; initiate request with prefilled month and employer.",
       "sources": [
         "examples/social-insurance-pm/product-brief.md",
-        "تصمیم‌های مصاحبهٔ همین گفتگو"
+        "Interview decisions from this conversation"
       ]
     },
     {
       "id": "discrepancy-intake",
-      "description": "دو نقطهٔ شروع به یک فرم مشترک می‌رسند. ورود عمومی برای سابقهٔ ثبت‌نشده هم کار می‌کند. مرور پیش از ارسال و بازگشت بدون از دست دادن داده‌های نشست آموزشی.",
+      "description": "Two entry points converge on one shared form. General entry also works for unrecorded history. Review before submit and go back without losing pilot session data.",
       "sources": [
         "examples/social-insurance-pm/product-brief.md",
-        "تصمیم‌های مصاحبهٔ همین گفتگو"
+        "Interview decisions from this conversation"
       ]
     },
     {
       "id": "document-completion",
-      "description": "موارد ضروری از اختیاری جدا می‌شوند، خطای هر فایل کنار همان مورد دیده می‌شود و موارد پذیرفته‌شده حفظ می‌شوند. ارسال تکمیلی فقط با آماده بودن مدارک ضروری فعال می‌شود.",
+      "description": "Required items are separated from optional ones, per-file errors appear next to the item, and accepted items are preserved. Supplementary submission is enabled only when required documents are ready.",
       "sources": [
         "examples/social-insurance-pm/product-brief.md",
-        "تصمیم‌های مصاحبهٔ همین گفتگو"
+        "Interview decisions from this conversation"
       ]
     },
     {
       "id": "request-timeline",
-      "description": "گام جاری، تاریخ شمسی و توضیح قابل فهم به بیمه‌شده نشان داده می‌شود. هنگام نیاز به مدرک، اقدام اصلی به چک‌لیست می‌رسد.",
+      "description": "Current step, Jalali date, and plain-language explanation are shown to the member. When documents are needed, the primary action links to the checklist.",
       "sources": [
         "examples/social-insurance-pm/product-brief.md",
-        "تصمیم‌های مصاحبهٔ همین گفتگو"
+        "Interview decisions from this conversation"
       ]
     },
     {
       "id": "review-work-queue",
-      "description": "جست‌وجو با کد پیگیری و فیلتر وضعیت؛ ترتیب اولیه قدیمی‌ترین درخواست‌های باز، با امکان تغییر ترتیب. انتخاب هر ردیف جزئیات همان پرونده را باز می‌کند.",
+      "description": "Search by tracking code and status filter; default sort is oldest open requests first, with sort switching. Selecting any row opens that case's details.",
       "sources": [
         "examples/social-insurance-pm/product-brief.md",
-        "تصمیم‌های مصاحبهٔ همین گفتگو"
+        "Interview decisions from this conversation"
       ]
     },
     {
       "id": "case-review",
-      "description": "درخواست، وضعیت مدارک و یادداشت داخلی را در بخش‌های مجزا نشان می‌دهد. خلاصهٔ وضعیت در ابتدای الگو دیده می‌شود.",
+      "description": "Displays request, document statuses, and internal note in separate sections. Status summary appears at the top of the pattern.",
       "sources": [
         "examples/social-insurance-pm/product-brief.md",
-        "تصمیم‌های مصاحبهٔ همین گفتگو"
+        "Interview decisions from this conversation"
       ]
     },
     {
       "id": "review-outcome",
-      "description": "کارشناس درخواست تکمیل، تأیید یا رد را انتخاب می‌کند. پیش‌نمایش، متن ارسالی به بیمه‌شده را جدا از یادداشت داخلی نشان می‌دهد؛ رد نیاز به دلیل و درخواست تکمیل نیاز به موارد موردنیاز دارد.",
+      "description": "Caseworker selects Request Completion, Approve, or Reject. Preview shows the message to the member separately from the internal note; rejection requires a reason, and completion request requires specifying needed items.",
       "sources": [
         "examples/social-insurance-pm/product-brief.md",
-        "تصمیم‌های مصاحبهٔ همین گفتگو"
+        "Interview decisions from this conversation"
       ]
     }
   ],
@@ -204,7 +204,7 @@
     {
       "id": "app-shell",
       "kind": "pattern",
-      "name": "پوستهٔ نقش‌محور",
+      "name": "Role-Based Shell",
       "tier": 1,
       "requirementIds": [
         "app-shell"
@@ -212,7 +212,7 @@
       "coreExports": [
         "Button"
       ],
-      "approach": "پوستهٔ مرجع با هدر و ناحیهٔ ناوبری قابل تنظیم.",
+      "approach": "Reference shell with configurable header and navigation area.",
       "states": [
         "default"
       ]
@@ -220,7 +220,7 @@
     {
       "id": "insurance-history",
       "kind": "pattern",
-      "name": "جدول و خلاصهٔ سابقه",
+      "name": "History Table & Summary",
       "tier": 1,
       "requirementIds": [
         "insurance-history"
@@ -230,7 +230,7 @@
         "Badge",
         "Button"
       ],
-      "approach": "فیلتر سال و نمایش متنی مغایرت؛ شروع درخواست با ماه و کارگاه از پیش پرشده.",
+      "approach": "Year filter and text discrepancy display; initiate request with prefilled month and employer.",
       "states": [
         "default",
         "loading",
@@ -241,7 +241,7 @@
     {
       "id": "discrepancy-intake",
       "kind": "pattern",
-      "name": "ثبت و مرور درخواست مغایرت",
+      "name": "Discrepancy Intake & Review Form",
       "tier": 2,
       "requirementIds": [
         "discrepancy-intake"
@@ -251,7 +251,7 @@
         "TextField",
         "Button"
       ],
-      "approach": "دو نقطهٔ شروع به یک فرم مشترک می‌رسند. ورود عمومی برای سابقهٔ ثبت‌نشده هم کار می‌کند. مرور پیش از ارسال و بازگشت بدون از دست دادن داده‌های نشست آموزشی.",
+      "approach": "Two entry points converge on one shared form. General entry also works for unrecorded history. Review before submit and go back without losing pilot session data.",
       "states": [
         "default",
         "loading",
@@ -261,7 +261,7 @@
     {
       "id": "document-completion",
       "kind": "pattern",
-      "name": "چک‌لیست تکمیل مدارک",
+      "name": "Document Completion Checklist",
       "tier": 2,
       "requirementIds": [
         "document-completion"
@@ -272,7 +272,7 @@
         "Badge",
         "Button"
       ],
-      "approach": "موارد ضروری از اختیاری جدا می‌شوند، خطای هر فایل کنار همان مورد دیده می‌شود و موارد پذیرفته‌شده حفظ می‌شوند. ارسال تکمیلی فقط با آماده بودن مدارک ضروری فعال می‌شود.",
+      "approach": "Required items are separated from optional ones, per-file errors appear next to the item, and accepted items are preserved. Supplementary submission is enabled only when required documents are ready.",
       "states": [
         "default",
         "loading",
@@ -283,7 +283,7 @@
     {
       "id": "request-timeline",
       "kind": "pattern",
-      "name": "خط زمانی و اقدام بعدی",
+      "name": "Timeline & Next Action",
       "tier": 1,
       "requirementIds": [
         "request-timeline"
@@ -293,7 +293,7 @@
         "Badge",
         "Button"
       ],
-      "approach": "گام جاری، تاریخ شمسی و توضیح قابل فهم به بیمه‌شده نشان داده می‌شود. هنگام نیاز به مدرک، اقدام اصلی به چک‌لیست می‌رسد.",
+      "approach": "Current step, Jalali date, and plain-language explanation are shown to the member. When documents are needed, the primary action links to the checklist.",
       "states": [
         "default",
         "loading",
@@ -304,7 +304,7 @@
     {
       "id": "review-work-queue",
       "kind": "pattern",
-      "name": "صف بررسی کارشناسان",
+      "name": "Caseworker Review Queue",
       "tier": 1,
       "requirementIds": [
         "review-work-queue"
@@ -315,7 +315,7 @@
         "Badge",
         "FilterBar"
       ],
-      "approach": "جست‌وجو با کد پیگیری و فیلتر وضعیت؛ ترتیب اولیه قدیمی‌ترین درخواست‌های باز، با امکان تغییر ترتیب. انتخاب هر ردیف جزئیات همان پرونده را باز می‌کند.",
+      "approach": "Search by tracking code and status filter; default sort is oldest open requests first, with sort switching. Selecting any row opens that case's details.",
       "states": [
         "default",
         "loading",
@@ -326,7 +326,7 @@
     {
       "id": "case-review",
       "kind": "pattern",
-      "name": "خلاصهٔ پرونده و مدارک",
+      "name": "Case & Document Summary",
       "tier": 1,
       "requirementIds": [
         "case-review"
@@ -336,7 +336,7 @@
         "Badge",
         "FileItem"
       ],
-      "approach": "درخواست، وضعیت مدارک و یادداشت داخلی را در بخش‌های مجزا نشان می‌دهد. خلاصهٔ وضعیت در ابتدای الگو دیده می‌شود.",
+      "approach": "Displays request, document statuses, and internal note in separate sections. Status summary appears at the top of the pattern.",
       "states": [
         "default",
         "loading",
@@ -347,7 +347,7 @@
     {
       "id": "review-outcome",
       "kind": "pattern",
-      "name": "ثبت نتیجهٔ بررسی",
+      "name": "Review Outcome Composer",
       "tier": 2,
       "requirementIds": [
         "review-outcome"
@@ -357,7 +357,7 @@
         "Button",
         "Badge"
       ],
-      "approach": "کارشناس درخواست تکمیل، تأیید یا رد را انتخاب می‌کند. پیش‌نمایش، متن ارسالی به بیمه‌شده را جدا از یادداشت داخلی نشان می‌دهد؛ رد نیاز به دلیل و درخواست تکمیل نیاز به موارد موردنیاز دارد.",
+      "approach": "Caseworker selects Request Completion, Approve, or Reject. Preview shows the message to the member separately from the internal note; rejection requires a reason, and completion request requires specifying needed items.",
       "states": [
         "default",
         "loading",
@@ -388,8 +388,8 @@
   "coverageMatrix": [
     {
       "requirementId": "app-shell",
-      "briefRef": "Product Brief، نیازهای نقش‌ها و پنل‌ها",
-      "need": "پوستهٔ عمومی با هدر و ناوبری سازگار با نقش و عرض صفحه.",
+      "briefRef": "Product Brief, role and panel needs",
+      "need": "General shell with header and navigation adapted to role and viewport width.",
       "coveredBy": [
         "app-shell"
       ]
@@ -397,7 +397,7 @@
     {
       "requirementId": "insurance-history",
       "briefRef": "examples/social-insurance-pm/product-brief.md",
-      "need": "فیلتر سال و نمایش متنی مغایرت؛ شروع درخواست با ماه و کارگاه از پیش پرشده.",
+      "need": "Year filter and text discrepancy display; initiate request with prefilled month and employer.",
       "coveredBy": [
         "insurance-history"
       ]
@@ -405,7 +405,7 @@
     {
       "requirementId": "discrepancy-intake",
       "briefRef": "examples/social-insurance-pm/product-brief.md",
-      "need": "دو نقطهٔ شروع به یک فرم مشترک می‌رسند. ورود عمومی برای سابقهٔ ثبت‌نشده هم کار می‌کند. مرور پیش از ارسال و بازگشت بدون از دست دادن داده‌های نشست آموزشی.",
+      "need": "Two entry points converge on one shared form. General entry also works for unrecorded history. Review before submit and go back without losing pilot session data.",
       "coveredBy": [
         "discrepancy-intake"
       ]
@@ -413,7 +413,7 @@
     {
       "requirementId": "document-completion",
       "briefRef": "examples/social-insurance-pm/product-brief.md",
-      "need": "موارد ضروری از اختیاری جدا می‌شوند، خطای هر فایل کنار همان مورد دیده می‌شود و موارد پذیرفته‌شده حفظ می‌شوند. ارسال تکمیلی فقط با آماده بودن مدارک ضروری فعال می‌شود.",
+      "need": "Required items are separated from optional ones, per-file errors appear next to the item, and accepted items are preserved. Supplementary submission is enabled only when required documents are ready.",
       "coveredBy": [
         "document-completion"
       ]
@@ -421,7 +421,7 @@
     {
       "requirementId": "request-timeline",
       "briefRef": "examples/social-insurance-pm/product-brief.md",
-      "need": "گام جاری، تاریخ شمسی و توضیح قابل فهم به بیمه‌شده نشان داده می‌شود. هنگام نیاز به مدرک، اقدام اصلی به چک‌لیست می‌رسد.",
+      "need": "Current step, Jalali date, and plain-language explanation are shown to the member. When documents are needed, the primary action links to the checklist.",
       "coveredBy": [
         "request-timeline"
       ]
@@ -429,7 +429,7 @@
     {
       "requirementId": "review-work-queue",
       "briefRef": "examples/social-insurance-pm/product-brief.md",
-      "need": "جست‌وجو با کد پیگیری و فیلتر وضعیت؛ ترتیب اولیه قدیمی‌ترین درخواست‌های باز، با امکان تغییر ترتیب. انتخاب هر ردیف جزئیات همان پرونده را باز می‌کند.",
+      "need": "Search by tracking code and status filter; default sort is oldest open requests first, with sort switching. Selecting any row opens that case's details.",
       "coveredBy": [
         "review-work-queue"
       ]
@@ -437,7 +437,7 @@
     {
       "requirementId": "case-review",
       "briefRef": "examples/social-insurance-pm/product-brief.md",
-      "need": "درخواست، وضعیت مدارک و یادداشت داخلی را در بخش‌های مجزا نشان می‌دهد. خلاصهٔ وضعیت در ابتدای الگو دیده می‌شود.",
+      "need": "Displays request, document statuses, and internal note in separate sections. Status summary appears at the top of the pattern.",
       "coveredBy": [
         "case-review"
       ]
@@ -445,7 +445,7 @@
     {
       "requirementId": "review-outcome",
       "briefRef": "examples/social-insurance-pm/product-brief.md",
-      "need": "کارشناس درخواست تکمیل، تأیید یا رد را انتخاب می‌کند. پیش‌نمایش، متن ارسالی به بیمه‌شده را جدا از یادداشت داخلی نشان می‌دهد؛ رد نیاز به دلیل و درخواست تکمیل نیاز به موارد موردنیاز دارد.",
+      "need": "Caseworker selects Request Completion, Approve, or Reject. Preview shows the message to the member separately from the internal note; rejection requires a reason, and completion request requires specifying needed items.",
       "coveredBy": [
         "review-outcome"
       ]

@@ -1,36 +1,39 @@
 # ==============================================================================
-# Feasible Infrastructure Inventory — موجودی زیرساخت‌های مجاز سازمان
+# Feasible Infrastructure Inventory — Approved Organizational Infrastructure
 # ==============================================================================
-# این فایل فهرست رسمی ابزارها و سرویس‌های زیرساختی تأییدشده و قابل پشتیبانی
-# در سازمان است. ایجنت معماری هنگام پیشنهاد چیدمان زیرساخت و استقرار، فقط
-# مجاز است سرویس‌های با وضعیت `approved` را به‌صورت قطعی/پیشنهادی (`Proposed`
-# یا `Approved`) ثبت کند.
+# This file is the official list of approved and supportable infrastructure
+# tools and services in the organization. When proposing an infrastructure and
+# deployment layout, the architecture agent is only allowed to record services
+# with `approvalStatus: approved` as definitive/proposed (`Proposed` or
+# `Approved`).
 #
-# وضعیت فعلی: تکمیل‌شده (`approved-complete` — نسخه `0.4.0`)
-#   فهرست رسمی فناوری‌ها و ابزارهای مجاز سازمان ثبت شده است (۱۰ قلم `approved`).
-#   برای هر سرویس دیگری که خارج از این فهرست باشد، ایجنت موظف است آن را با
-#   وضعیت `NeedsOperatorApproval` و یک `questionId` معتبر (`Q-XXX`) برای تأیید
-#   اپراتور معماری و تیم دواپس ثبت کند.
+# Current status: complete (`approved-complete` — version `0.4.0`)
+#   The official list of approved organizational technologies and tools is
+#   recorded (10 `approved` items). For any other service outside this list,
+#   the agent must record it with status `NeedsOperatorApproval` and a valid
+#   `questionId` (`Q-XXX`) for approval by the architecture operator and DevOps
+#   team.
 #
-# راهنمای کامل افزودن سرویس‌های بعدی و به‌روزرسانی این فایل در `README.md` آمده است.
+# Full instructions for adding future services and updating this file are in `README.md`.
 # ==============================================================================
 
 inventoryVersion: "0.4.0"
 inventoryStatus: approved-complete   # partial-awaiting-devops | approved-complete
-owner: "تیم دواپس و اپراتور معماری"
+owner: "DevOps Team and Architecture Operator"
 notes: >
-  فهرست فناوری‌ها و ابزارهای مجاز سازمان (قابل گسترش در نسخه‌های بعدی).
-  اقلام دارای `approvalStatus: approved` برای پیشنهاددهی مستقیم توسط ایجنت
-  مجاز هستند. هر نیاز زیرساختی خارج از این فهرست باید با وضعیت
-  `NeedsOperatorApproval` و شناسهٔ سؤال (`questionId: Q-XXX`) ثبت شود.
+  Official list of approved organizational technologies and tools (extensible in
+  future versions). Items with `approvalStatus: approved` are permitted for
+  direct proposal by the agent. Any infrastructure requirement outside this list
+  must be recorded with `NeedsOperatorApproval` and a question ID
+  (`questionId: Q-XXX`).
 
 allowedTopologies:
-  - single-server     # همهٔ هاست‌ها روی یک سرور با Docker Compose
-  - multi-server      # تفکیک سرور اپلیکیشن/لبه (DMZ) از سرور دیتابیس/تحلیل
+  - single-server     # All hosts on a single server with Docker Compose
+  - multi-server      # Separating application/edge (DMZ) server from database/analytics server
 
 allowedPostgresModes:
-  - bundled           # PostgreSQL همراه بستهٔ Docker Compose (دمو / محیط کوچک / ایزوله)
-  - external          # PostgreSQL مدیریت‌شده توسط تیم دواپس/سازمان (محیط تولیدی)
+  - bundled           # PostgreSQL bundled with Docker Compose (demo / small / isolated environment)
+  - external          # PostgreSQL managed by the DevOps/organization team (production environment)
 
 items:
   - id: python
@@ -38,77 +41,77 @@ items:
     category: application-runtime
     approvalStatus: approved
     defaultRequired: true
-    whenToUse: "اجرای برنامه، API، پردازش پس‌زمینه و مهاجرت در پروفایل پایتون انتخاب‌شده."
-    constraints: "نسخهٔ Python را با نسخهٔ فریم‌ورک در pyproject.toml سازگار و ثبت کن. دامنه مستقل از فریم‌ورک است."
+    whenToUse: "Running the application, API, background processing, and migrations in the selected Python profile."
+    constraints: "Align and record the Python version with the framework version in pyproject.toml. Domain is framework-independent."
 
   - id: postgresql
     name: "PostgreSQL"
     category: relational-db
     approvalStatus: approved
     defaultRequired: true
-    whenToUse: "پایگاه دادهٔ اصلی استاندارد همهٔ ماژول‌های data-owning (یک schema اختصاصی به‌ازای هر ماژول)."
-    constraints: "ارتباط بین‌ماژولی فقط با FK از لایهٔ بالاتر به پایین‌تر و ON DELETE RESTRICT؛ بدون JOIN بین‌schema."
+    whenToUse: "Standard primary database for all data-owning modules (one dedicated schema per module)."
+    constraints: "Cross-module relations only via FK from higher layer to lower layer with ON DELETE RESTRICT; no cross-schema JOINs."
 
   - id: clickhouse
     name: "ClickHouse"
     category: analytical-olap-db
     approvalStatus: approved
     defaultRequired: false
-    whenToUse: "پروژه‌های به‌شدت داده‌محور/رویدادمحور با حجم بالای لاگ، تله‌متری یا گزارش‌های تحلیلی تجمیعی سریع (OLAP)."
-    constraints: "جایگزین Postgres عملیاتی نیست؛ تغذیهٔ آن فقط به‌صورت ناهمگام (از طریق Outbox/Worker یا pipeline داده)."
+    whenToUse: "Heavily data/event-driven projects with high volumes of logs, telemetry, or fast aggregated analytical reports (OLAP)."
+    constraints: "Not a replacement for operational Postgres; fed only asynchronously (via Outbox/Worker or data pipeline)."
 
   - id: sql-server
     name: "SQL Server"
     category: relational-db
     approvalStatus: approved
     defaultRequired: false
-    whenToUse: "پروژه‌ها یا ماژول‌هایی که به‌دلیل یکپارچگی با سامانه‌های موجود یا الزام صریح کارفرما باید از SQL Server استفاده کنند."
-    constraints: "برای پروژه‌های جدید، PostgreSQL اولویت دارد؛ از SQL Server فقط در صورت وجود وابستگی/الزام مشخص استفاده شود."
+    whenToUse: "Projects or modules that must use SQL Server due to integration with existing systems or explicit client requirement."
+    constraints: "For new projects, PostgreSQL takes priority; use SQL Server only when a specific dependency/requirement exists."
 
   - id: power-bi
     name: "Power BI"
     category: bi-reporting
     approvalStatus: approved
     defaultRequired: false
-    whenToUse: "داشبوردهای مدیریتی/تحلیلی و گزارش‌گیری سازمانی خارج از پنل عملیاتی."
-    constraints: "اتصال گزارش‌ها به دیتابیس تحلیلی (مثل ClickHouse) یا Read Replica/ویوی خواندنی انجام شود تا بار عملیاتی Write تحت فشار قرار نگیرد."
+    whenToUse: "Management/analytical dashboards and enterprise reporting outside the operational panel."
+    constraints: "Connect reports to an analytical database (such as ClickHouse) or a Read Replica/read-only view so operational Write load is not pressured."
 
   - id: redis
     name: "Redis"
     category: cache
     approvalStatus: approved
     defaultRequired: false
-    whenToUse: "کش توزیع‌شده، Rate Limiting بین چند نمونه یا داده‌های موقت پرترافیک."
-    constraints: "نباید به‌عنوان منبع حقیقت (Source of Truth) داده‌های دامنه‌ای استفاده شود."
+    whenToUse: "Distributed caching, cross-instance Rate Limiting, or high-traffic ephemeral data."
+    constraints: "Must not be used as the Source of Truth for domain data."
 
   - id: rabbitmq
     name: "RabbitMQ"
     category: messaging
     approvalStatus: approved
     defaultRequired: false
-    whenToUse: "انتقال ناهمگام پیام/رویداد بین سرویس‌ها یا پردازش‌های پس‌زمینه در مقیاس بالا (فراتر از Postgres Outbox)."
-    constraints: "در پروژه‌های تک‌سرویسی با بار معمول، Postgres Outbox + Worker کفایت می‌کند."
+    whenToUse: "Asynchronous message/event transport between services or high-scale background processing (beyond Postgres Outbox)."
+    constraints: "In single-service projects with normal load, Postgres Outbox + Worker is sufficient."
 
   - id: silo
     name: "Silo"
     category: storage
     approvalStatus: approved
     defaultRequired: false
-    whenToUse: "ذخیره‌سازی فایل‌ها، اسناد و پیوست‌های حجیم خارج از پایگاه دادهٔ رابطه‌ای."
-    constraints: "در پایگاه داده فقط متادیتا و شناسه/کلید شیء نگهداری می‌شود."
+    whenToUse: "Storing files, documents, and large attachments outside the relational database."
+    constraints: "Only metadata and the object ID/key are stored in the database."
 
   - id: keycloak
     name: "Keycloak"
     category: identity
     approvalStatus: approved
     defaultRequired: false
-    whenToUse: "احراز هویت متمرکز سازمانی (SSO / OIDC / OAuth2) و مدیریت نشست کاربران."
-    constraints: "مجوزهای ریزدانهٔ دامنه‌ای و نقش‌های کسب‌وکاری مطابق سیاست دسترسی همان سامانه مدیریت می‌شود."
+    whenToUse: "Centralized enterprise authentication (SSO / OIDC / OAuth2) and user session management."
+    constraints: "Fine-grained domain permissions and business roles are managed according to that system's access policy."
 
   - id: nextjs-typescript
     name: "Next.js (TypeScript)"
     category: frontend
     approvalStatus: approved
     defaultRequired: false
-    whenToUse: "توسعهٔ رابط کاربری وب و پنل‌های فرانت‌اند در پروژه‌های جدید."
-    constraints: "ارتباط با بک‌اند از طریق API قراردادی (REST/OpenAPI یا API لبه) و بدون دسترسی مستقیم به دیتابیس یا منطق دامنه."
+    whenToUse: "Developing web UIs and frontend panels in new projects."
+    constraints: "Communicates with the backend via contracted APIs (REST/OpenAPI or edge API) without direct access to the database or domain logic."

@@ -1,6 +1,6 @@
 ---
 name: meeting-report
-description: Transcribe accessible meeting recordings and draft, update, or verify meeting minutes from notes, a transcript, an accessible recording, or draft minutes. Use for meeting reports, decisions and action items, or requests such as «صورت‌جلسه بنویس» and «صورت‌جلسه را اصلاح کن».
+description: Transcribe accessible meeting recordings and draft, update, or verify meeting minutes from notes, a transcript, an accessible recording, or draft minutes. Use for meeting reports, decisions and action items, or requests such as "write meeting minutes" and "revise the meeting minutes".
 ---
 
 # Meeting report

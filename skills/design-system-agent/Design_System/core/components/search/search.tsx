@@ -35,7 +35,7 @@ export function Search({
   screen = "desktop",
   onSearch,
   submitButton = false,
-  searchAriaLabel = "جستجو",
+  searchAriaLabel = "Search",
   className,
   ref,
   disabled,

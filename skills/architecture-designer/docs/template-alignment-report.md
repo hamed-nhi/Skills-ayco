@@ -1,10 +1,10 @@
-# هم‌ترازی خروجی با پروفایل‌های Python
+# Output Alignment with Python Profiles
 
-- مدل YAML مرجع ساختار است و اعتبارسنج، درخت فایل، مراحل اسکلت و مستندات ویژگی را از آن تولید می‌کند.
-- پروفایل FastAPI از APIRouter، Pydantic، SQLAlchemy و Alembic استفاده می‌کند.
-- پروفایل Django از app، URLConf، Django REST Framework، ORM و migrationهای Django استفاده می‌کند.
-- شناسه‌های منطقی YAML و ترتیب لایه‌ها با خروجی‌های پیشین همخوان می‌مانند. مسیرها و فایل‌های پایتون با snake_case ساخته می‌شوند.
-- مدل‌های دامنه و ماشین حالت مستقل از HTTP و ORM هستند. اسلایس worker فقط در پردازشگر پس‌زمینه ثبت می‌شود و اسلایس edge دامنه از قرارداد فراخوانده می‌شود.
-- تیم پیاده‌سازی تست‌های مرز import، مسیریابی هر هاست و ترتیب migration را با مدل تطبیق می‌دهد. رندر اسکیل سند معماری و مراحل راه‌اندازی می‌سازد.
+- The YAML model is the structural reference, and the validator generates the file tree, scaffolding steps, and feature documentation from it.
+- The FastAPI profile uses APIRouter, Pydantic, SQLAlchemy, and Alembic.
+- The Django profile uses apps, URLConf, Django REST Framework, ORM, and Django migrations.
+- Logical YAML IDs and layer ordering remain consistent with previous outputs. Python paths and files are created in `snake_case`.
+- Domain models and state machines are independent of HTTP and ORM. Worker slices are registered only in the background processor, and domain edge slices are invoked from contracts.
+- The implementation team aligns import boundary tests, per-host routing, and migration ordering with the model. The skill renderer generates architecture docs and setup steps.
 
-برای جزئیات، [پروفایل FastAPI](../profiles/python-fastapi-modular-vsa/profile.md) و [پروفایل Django](../profiles/python-django-modular-vsa/profile.md) را بخوانید.
+For details, read the [FastAPI profile](../profiles/python-fastapi-modular-vsa/profile.md) and the [Django profile](../profiles/python-django-modular-vsa/profile.md).

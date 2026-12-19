@@ -1,9 +1,9 @@
-# نمونهٔ PRD سامانهٔ صدور مجوز
+# Licensing System Sample PRD
 
-## صف بررسی
+## Review Queue
 
-کارشناس فارسی‌زبان باید بتواند درخواست‌ها را بر اساس وضعیت فیلتر کند. وضعیت «در انتظار بررسی» باید با متن و نشان مشخص شود. جدول باید حالت عادی، بارگذاری، بدون نتیجه و خطا را داشته باشد.
+Reviewers must be able to filter requests by status. The "Pending Review" status must be indicated with both text and a badge. The table must support default, loading, empty, and error states.
 
-## ارجاع گروهی
+## Bulk Assignment
 
-کارشناس می‌تواند چند درخواست را انتخاب و برای ارجاع گروهی آماده کند. نتیجه باید موفقیت و موارد ناموفق را به‌صورت متنی نشان دهد. موارد ناموفق برای تلاش دوباره در انتخاب باقی می‌مانند.
+Reviewers can select multiple requests and prepare them for bulk assignment. The result must display both successes and failures in text. Failed items remain selected for retry.

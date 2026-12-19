@@ -21,7 +21,7 @@ export function Select<T extends string | number = string>({
   value,
   onChange,
   options,
-  placeholder = 'انتخاب کنید...',
+  placeholder = 'Select...',
   className = '',
   triggerClassName = '',
   ariaLabel,
@@ -33,7 +33,7 @@ export function Select<T extends string | number = string>({
 
   const selectedOption = options.find(opt => opt.value === value);
 
-  // تشخیص هوشمند فضای خالی در صفحه (Collision Detection)
+  // Smart collision detection for available viewport space
   const calculatePlacement = useCallback(() => {
     if (!dropdownRef.current) return;
     const rect = dropdownRef.current.getBoundingClientRect();

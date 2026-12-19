@@ -1,36 +1,36 @@
-# کاتالوگ ماژول‌ها و نقشهٔ وابستگی (Module Catalog & Screaming Architecture)
+# Module Catalog & Dependency Map (Screaming Architecture)
 
-> **منبع حقیقت:** `docs/architecture/architecture.model.yaml`
-> این سند مرجع رسمی نام ماژول‌های بیزینسی، مرزهای صریح (`owns`/`excludes`/`invariants`)، زیردامنه، لایه‌بندی توپولوژیک، خلاصهٔ Sliceها و نقشهٔ وابستگی است.
-> **تست معماری:** لایه‌ها و وابستگی‌های مجاز در این فایل، مبنای تست مرز import پکیج‌های Python هستند.
+> **Source of Truth:** `docs/architecture/architecture.model.yaml`
+> This document is the official reference for business module names, explicit boundaries (`owns`/`excludes`/`invariants`), subdomains, topological layering, Slice summaries, and the dependency map.
+> **Architecture Tests:** The layers and allowed dependencies in this file serve as the basis for Python package import-boundary tests.
 
 ---
 
-## ۱. لایه‌بندی توپولوژیک و فهرست ماژول‌ها
+## 1. Topological Layering & Module List
 
-| لایه | ماژول | عنوان فارسی | وضعیت | زیردامنه (`Subdomain`) | دارای داده (`schema`) | `contracts/` | هاست‌ها | مسئولیت یک‌جمله‌ای (SRP) |
+| Layer | Module | Display Name | Status | `Subdomain` | Data-Owning (`schema`) | `contracts/` | Hosts | Single-Sentence Responsibility (SRP) |
 | ---: | :--- | :--- | :--- | :---: | :--- | :---: | :--- | :--- |
-| 1 | `Catalog` | کاتالوگ اقلام | `Confirmed` | `supporting` | بله (`catalog`) | بله (`CatalogQueries`) | `Api`, `edge_api (in-process)` | تعریف، نگهداری و ارائهٔ اقلام کاتالوگ |
-| 2 | `Orders` | سفارش‌ها | `Confirmed` | `core` | بله (`orders`) | بله (`OrderCommands`) | `Api`, `Worker`, `edge_api (in-process)` | ثبت و مدیریت چرخهٔ عمر سفارش کاربران و شرکا |
-| 3 | `PartnerGateway` | درگاه شرکا | `Confirmed` | `generic` | خیر (Data-less) | خیر | `edge_api` | تبدیل قرارداد نسخه‌دار شرکای بیرونی به قرارداد داخلی سامانه |
+| 1 | `Catalog` | Item Catalog | `Confirmed` | `supporting` | Yes (`catalog`) | Yes (`CatalogQueries`) | `Api`, `edge_api (in-process)` | Define, maintain, and provide catalog items |
+| 2 | `Orders` | Orders | `Confirmed` | `core` | Yes (`orders`) | Yes (`OrderCommands`) | `Api`, `Worker`, `edge_api (in-process)` | Place and manage order lifecycles for users and partners |
+| 3 | `PartnerGateway` | Partner Gateway | `Confirmed` | `generic` | No (Data-less) | No | `edge_api` | Translate versioned external partner contracts into internal system contracts |
 
-> **قاعدهٔ فونداسیون کلان:** تمام ماژول‌های اصلی محصول باید در طراحی اولیه به وضعیت `Confirmed` برسند (طراحی Incremental ممنوع است).
+> **Macro-Foundation Rule:** All core product modules must reach `Confirmed` status during initial design (Incremental design is prohibited).
 
 ---
 
-## ۲. مرزهای صریح ماژول‌ها (Explicit Architectural Boundaries)
+## 2. Explicit Module Boundaries
 
-| ماژول | مالک چیست (`Owns`) | صراحتاً بیرون مرز است (`Excludes`) | قواعد یکپارچگی (`Invariants`) | فراخوانندگان مجاز (`Allowed Callers`) |
+| Module | `Owns` | Explicitly `Excludes` | Integrity `Invariants` | `Allowed Callers` |
 | :--- | :--- | :--- | :--- | :--- |
-| `Catalog` | `{ثبت و نگهداری اقلام کاتالوگ}` | `{ثبت سفارش یا قرارداد بیرونی شریک}` | `{کد قلم یکتا است}` | `{Api, Orders, PartnerGateway}` |
-| `Orders` | `{چرخهٔ عمر و State Machine سفارش}` | `{ویرایش اقلام کاتالوگ؛ قرارداد بیرونی شریک}` | `{گذار فقط طبق OrderLifecycle}` | `{Api, Worker, PartnerGateway}` |
-| `PartnerGateway` | `{ترجمهٔ قرارداد نسخه‌دار شرکا (ACL) و احراز اعتماد شریک}` | `{نگهداری داده یا منطق کسب‌وکار}` | `{عدم نشت قرارداد بیرونی و اعتبارنامه}` | `{edge_api}` |
+| `Catalog` | `{Registering and maintaining catalog items}` | `{Order placement or external partner contracts}` | `{Item code is unique}` | `{Api, Orders, PartnerGateway}` |
+| `Orders` | `{Order lifecycle and State Machine}` | `{Editing catalog items; external partner contracts}` | `{Transitions only per OrderLifecycle}` | `{Api, Worker, PartnerGateway}` |
+| `PartnerGateway` | `{Translating versioned partner contracts (ACL) and verifying partner trust}` | `{Persisting data or business logic}` | `{No leaking external contracts or credentials}` | `{edge_api}` |
 
 ---
 
-## ۳. خلاصهٔ Sliceهای هر ماژول
+## 3. Slice Summary per Module
 
-> جدول کامل، پوشه‌ها، بازیگران و ردیابی هر Slice به‌صورت **خودکار** با `--render` در `features/{Module}.md` تولید می‌شود.
+> The full table, directories, actors, and traceability for each Slice are **auto-generated** via `--render` in `features/{Module}.md`.
 
 - **`Catalog`** ([features/Catalog.md](features/Catalog.md)): `RegisterCatalogItem` (`command`), `GetCatalogItem` (`read`)
 - **`Orders`** ([features/Orders.md](features/Orders.md)): `SubmitOrder` (`command`), `SubmitPartnerOrder` (`edge`), `StartOrderProcessing` (`command`), `ShipOrder` (`command`), `CancelOrder` (`command`)
@@ -38,10 +38,10 @@
 
 ---
 
-## ۴. نقشهٔ وابستگی بین‌ماژولی (Acyclic Dependency Map)
+## 4. Acyclic Inter-Module Dependency Map
 
-> جهت وابستگی کد (`ProjectReference`) **همیشه** از `Consumer` (لایهٔ بالا) به `Producer` (لایهٔ پایین) است.
-> برای `event` جهت انتشار رخداد در زمان اجرا برعکس است (`Producer` → `Consumer` با `async-outbox`).
+> Code dependency direction (`ProjectReference`) is **always** from `Consumer` (higher layer) to `Producer` (lower layer).
+> For `event`, runtime event publication flows in reverse (`Producer` -> `Consumer` via `async-outbox`).
 
 ```mermaid
 flowchart BT
@@ -54,19 +54,19 @@ flowchart BT
     Orders -.->|FK RESTRICT: orders.catalog_item_id| Catalog
 ```
 
-| Consumer (لایه) | Producer (لایه) | نوع | Delivery | الگوی Context Map | عضو `contracts/` | دلیل | منبع |
+| Consumer (Layer) | Producer (Layer) | Kind | Delivery | Context Map Pattern | `contracts/` Member | Rationale | Source |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- | :--- |
-| `Orders` (2) | `Catalog` (1) | `query` | `sync` | `OHS-PL` | `CatalogQueries.get_item_by_id` | `{دلیل}` | `{Brief#3}` |
-| `PartnerGateway` (3) | `Catalog` (1) | `query` | `sync` | `ACL` | `CatalogQueries.get_item_by_id` | `{دلیل}` | `{Discovery#3.2}` |
-| `PartnerGateway` (3) | `Orders` (2) | `command` | `sync` | `ACL` | `OrderCommands.submit_partner_order` | `{دلیل}` | `{Discovery#3.2}` |
+| `Orders` (2) | `Catalog` (1) | `query` | `sync` | `OHS-PL` | `CatalogQueries.get_item_by_id` | `{Rationale}` | `{Brief#3}` |
+| `PartnerGateway` (3) | `Catalog` (1) | `query` | `sync` | `ACL` | `CatalogQueries.get_item_by_id` | `{Rationale}` | `{Discovery#3.2}` |
+| `PartnerGateway` (3) | `Orders` (2) | `command` | `sync` | `ACL` | `OrderCommands.submit_partner_order` | `{Rationale}` | `{Discovery#3.2}` |
 
 ---
 
-## ۵. ماژول‌های دارای `contracts/` (Consumer-Driven)
+## 5. Modules with `contracts/` (Consumer-Driven)
 
-فقط ماژول‌هایی که در جدول بخش ۴ به‌عنوان `Producer` مصرف‌کننده دارند مجاز به داشتن پوشهٔ `contracts/` هستند:
+Only modules that have a consumer as a `Producer` in Section 4's table are permitted to have a `contracts/` directory:
 
-- `Catalog` ← `CatalogQueries` (مصرف‌کنندگان: `Orders`, `PartnerGateway`)
-- `Orders` ← `OrderCommands` (مصرف‌کنندگان: `PartnerGateway`)
+- `Catalog` <- `CatalogQueries` (Consumers: `Orders`, `PartnerGateway`)
+- `Orders` <- `OrderCommands` (Consumers: `PartnerGateway`)
 
-سایر ماژول‌ها **نباید** پوشهٔ `contracts/` داشته باشند (حتی خالی).
+All other modules **must not** have a `contracts/` directory (not even an empty one).

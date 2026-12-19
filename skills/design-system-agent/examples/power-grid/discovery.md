@@ -1,139 +1,139 @@
-# ثبت، اعزام و رفع حوادث شبکه توزیع برق استان — سند شناخت پروژه
+# Provincial Power Distribution Grid Incident Logging, Dispatch, and Resolution — Project Discovery Document
 
-| مشخصه | مقدار |
+| Attribute | Value |
 | :--- | :--- |
-| **سازمان مشتری** | شرکت توزیع نیروی برق استان مرکزی |
-| **پاسخ‌دهنده (تحلیل‌گر / مدیر محصول)** | علیرضا مرادی — مدیر محصول |
-| **نسخه و تاریخ** | نسخه ۱.۰ — ۱۴۰۵/۰۹/۲۱ |
-| **وضعیت سند** | منتظر پاسخ |
+| **Client Organization** | Markazi Province Power Distribution Company |
+| **Respondent (Analyst / Product Manager)** | Alireza Moradi — Product Manager |
+| **Version & Date** | v1.0 — 1405/09/21 |
+| **Document Status** | Awaiting Response |
 
 ---
 
-## ۱. خلاصه‌ی اجرایی
-شرکت توزیع نیروی برق استان مرکزی قصد دارد فرآیند ثبت گزارش خاموشی، اعزام اکیپ‌های عملیاتی به محل حادثه، تأیید ایمنی پیش از برقدار کردن خط و اطلاع‌رسانی زمان وصل برق به مشترکان را یکدست کند `[منبع: پروپوزال، ص ۲]`. این پروژه به‌دلیل تأخیر در انتقال مختصات دقیق حادثه میان مرکز پیام ۱۲۱، اتاق دیسپاچینگ و اکیپ‌های میدانی و بروز خطای هماهنگی در زمان برقدار کردن فیدرها مطرح شده است `[منبع: متن ویس جلسه — ۱۴۰۵/۰۹/۱۰]`. مشتری انتظار دارد زمان میانگین رفع خاموشی کاهش یابد، خروج ایمن اکیپ پیش از وصل برق ثبت شود و مشترک بدون تماس مکرر با ۱۲۱ از وضعیت خاموشی منطقه‌اش مطلع شود `[منبع: پروپوزال، ص ۴]`. شناخت پروژه در وضعیت «منتظر پاسخ» است و ۳ مورد باز (شامل ۲ مورد مسدودکننده) برای تعیین تکلیف مرز ایمنی و دامنه دارد `[منبع: گزارش تحلیل مخزن P]`.
+## 1. Executive Summary
+Markazi Province Power Distribution Company intends to unify the process of logging outage reports, dispatching operational crews to incident sites, verifying safety clearance before re-energizing lines, and notifying subscribers of restoration times `[Source: Proposal, p. 2]`. This project was initiated due to delays in relaying exact incident coordinates between the 121 call center, the dispatching room, and field crews, as well as coordination errors when re-energizing feeders `[Source: Meeting voice transcript — 1405/09/10]`. The client expects average outage resolution time to decrease, safe crew clearance to be logged before re-energizing, and subscribers to check outage status in their area without repeated calls to 121 `[Source: Proposal, p. 4]`. Project discovery is in "Awaiting Response" status with 3 open items (including 2 blockers) to finalize safety boundaries and scope `[Source: Repository P Analysis Report]`.
 
 ---
 
-## ۲. مشتری، کسب‌وکار و چرایی پروژه
-- **سازمان مشتری و حوزه‌ی فعالیت:** شرکت توزیع نیروی برق استان مرکزی، مسئول بهره‌برداری، نگهداری و رفع حوادث شبکه فشار متوسط و ضعیف استان `[منبع: پروپوزال، ص ۲]`.
-- **دلیل طرح پروژه در زمان فعلی:** ثبت تماس‌های خاموشی در سامانه قدیمی ۱۲۱، ابلاغ بی‌سیمی به اکیپ‌های میدانی و یادداشت دستی زمان قطع و وصل در دفتر شیفت باعث تکرار اعزام‌های اشتباه، طولانی شدن خاموشی و افزایش ریسک حوادث ایمنی هنگام برقدار کردن خط شده است `[منبع: متن ویس جلسه — ۱۴۰۵/۰۹/۱۰]`.
-- **نتیجه‌ی مورد انتظار مشتری:** «هوشمندسازی» اعزام اکیپ‌های حوادث، کاهش میانگین مدت خاموشی مشترکان و ثبت دقیق تأییدیهٔ ایمنی پیش از وصل مجدد برق `[منبع: پروپوزال، ص ۴]`.
+## 2. Client, Business Context, and Rationale
+- **Client Organization & Domain:** Markazi Province Power Distribution Company, responsible for operation, maintenance, and incident resolution across the province's medium- and low-voltage grid `[Source: Proposal, p. 2]`.
+- **Why Now:** Logging outage calls in the legacy 121 system, relaying instructions via radio to field crews, and manually recording outage and restoration times in paper shift logs have caused repeated mis-dispatches, prolonged outages, and increased safety incident risk when re-energizing lines `[Source: Meeting voice transcript — 1405/09/10]`.
+- **Expected Outcome:** "Smartening" incident crew dispatch, reducing average subscriber outage duration, and accurately logging safety clearance before re-energizing `[Source: Proposal, p. 4]`.
 
 ---
 
-## ۳. ذی‌نفعان، نقش‌ها، نهادهای ناظر و منابع اطلاعات
-کاربران روزمرهٔ فرآیند شامل اپراتورهای اتاق دیسپاچینگ (شیفت‌های ۱۲ ساعته شبانه‌روزی)، سرپرستان اکیپ‌های میدانی و مشترکان برق هستند. در کنار آن‌ها، واحد ایمنی و بهداشت حرفه‌ای (HSE) و دفتر افتا به‌عنوان نهادهای ناظر، پیش از بهره‌برداری قطعی باید انطباق فرآیند ایمنی و امنیت سامانه را تایید کنند.
+## 3. Stakeholders, Roles, Regulatory Bodies, and Information Sources
+Day-to-day users include dispatching control room operators (24/7 12-hour shifts), field crew supervisors, and electricity subscribers. Alongside them, the Health, Safety & Environment (HSE) unit and the Cybersecurity Compliance Office (AFTA) act as regulatory bodies that must approve safety and security compliance prior to production rollout.
 
-| شناسه | نقش | سازمان یا واحد | نوع ارتباط | شناسه گزاره (P) | منبع |
+| ID | Role | Organization or Unit | Relationship | Statement ID (P) | Source |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| STK-1 | اپراتور دیسپاچینگ (مرکز کنترل) | معاونت بهره‌برداری و دیسپاچینگ | کاربر | P-4 | `[منبع: پروپوزال، ص ۵]` |
-| STK-2 | سرپرست اکیپ عملیاتی میدانی | مدیریت حوادث و اتفاقات | کاربر | P-5 | `[منبع: پروپوزال، ص ۵]` |
-| STK-3 | مشترک برق (خانگی و صنعتی) | مراجعان بیرونی | کاربر | P-6 | `[منبع: پروپوزال، ص ۶]` |
-| STK-4 | معاون بهره‌برداری و دیسپاچینگ (مهندس بهرام شریفی) | شرکت توزیع برق | تصمیم‌گیرنده | P-7 | `[منبع: قرارداد، بند ۴]` |
-| STK-5 | واحد ایمنی و بهداشت حرفه‌ای (HSE) و دفتر افتا | شرکت توزیع برق | نهاد ناظر و قانون‌گذار | P-8 | `[منبع: قرارداد، بند ۹]` |
+| STK-1 | Dispatching Operator (Control Center) | Operations & Dispatching Deputy | User | P-4 | `[Source: Proposal, p. 5]` |
+| STK-2 | Field Operations Crew Supervisor | Incident & Outage Management | User | P-5 | `[Source: Proposal, p. 5]` |
+| STK-3 | Electricity Subscriber (Residential & Industrial) | External Public | User | P-6 | `[Source: Proposal, p. 6]` |
+| STK-4 | Deputy of Operations & Dispatching (Eng. Bahram Sharifi) | Power Distribution Company | Decision Maker | P-7 | `[Source: Contract, Clause 4]` |
+| STK-5 | HSE Unit & AFTA Office | Power Distribution Company | Regulatory & Compliance Body | P-8 | `[Source: Contract, Clause 9]` |
 
-- **تصمیم‌گیرنده‌ی نهایی:** مهندس بهرام شریفی — معاون بهره‌برداری و دیسپاچینگ شرکت توزیع نیروی برق استان مرکزی `[منبع: قرارداد، بند ۴]`.
-- **رابط اجرایی کارفرما:** مهندس نسرین کاظمی — رئیس اداره فناوری اطلاعات `[منبع: یادداشت اولیه مدیر محصول]`.
-- **سایر منابع اطلاعاتی (افراد، اسناد، سیستم‌ها):** دفتر گزارش‌های شیفت دیسپاچینگ سال ۱۴۰۴ و آرشیو تیکت‌های مرکز تماس ۱۲۱ `[منبع: متن ویس جلسه — ۱۴۰۵/۰۹/۱۰]`.
+- **Final Decision Maker:** Eng. Bahram Sharifi — Deputy of Operations & Dispatching, Markazi Province Power Distribution Company `[Source: Contract, Clause 4]`.
+- **Client Executive Liaison:** Eng. Nasrin Kazemi — Head of IT Department `[Source: Initial PM Notes]`.
+- **Other Information Sources (People, Docs, Systems):** 1404 dispatching shift logbooks and 121 call center ticket archives `[Source: Meeting voice transcript — 1405/09/10]`.
 
 ---
 
-## ۴. وضع موجود و مرز سیستم
-امروز تماس مشترک در سامانه ۱۲۱ ثبت می‌شود، سپس اپراتور دیسپاچینگ گزارش‌ها را دستی روی برگه تجمیع می‌کند و از طریق بی‌سیم به نزدیک‌ترین اکیپ میدانی اعلام می‌کند. پس از پایان تعمیر، سرپرست اکیپ با بی‌سیم خروج از خط را اعلام می‌کند و اپراتور زمان وصل برق را در دفتر کاغذی شیفت می‌نویسد.
+## 4. Current State and System Boundaries
+Currently, subscriber calls are logged in the 121 system, then the dispatching operator manually consolidates reports on paper and notifies the nearest field crew via radio. After repairs are complete, the crew supervisor announces line clearance over radio, and the operator writes the restoration time in the paper shift logbook.
 
-- **فرایند فعلی (گام‌به‌گام):** ثبت تماس خاموشی در سامانه ۱۲۱ ← بررسی دستی فیدر و ترانس مربوطه در فایل اکسل شبکه ← اعزام بی‌سیمی اکیپ میدانی ← گزارش شفاهی وضعیت آسیب و زمان تقریبی تعمیر ← اعلام بی‌سیمی خروج اکیپ ← وصل مجدد فیدر و ثبت دستی در دفتر شیفت `[منبع: متن ویس جلسه — ۱۴۰۵/۰۹/۱۰]`.
-- **انتقال داده از سیستم‌های قبلی:** انتقال فهرست مرجع ۳٬۴۰۰ پست و فیدر فشار متوسط از فایل اکسل بهره‌برداری الزامی است `[منبع: قرارداد، بند ۶]`.
-- **مرز کار طبق گفته‌ی مشتری:**
-  - **داخل محدوده:** ثبت و سطح‌بندی حوادث، تخصیص و پیگیری اعزام اکیپ، ثبت چک‌لیست خروج ایمن پیش از برقدار کردن خط و استعلام وضعیت خاموشی توسط مشترک `[منبع: پروپوزال، ص ۷]`.
-  - **خارج از محدوده:** صدور قبض و صورت‌حساب برق، کنترل سخت‌افزاری کلیدهای SCADA از راه دور و مدیریت انبار تجهیزات `[منبع: پروپوزال، ص ۸]`.
+- **Current Process (Step-by-Step):** Log outage call in 121 system -> Manually look up corresponding feeder and transformer in operations Excel file -> Radio-dispatch field crew -> Verbal report of damage status and estimated repair time -> Radio announcement of crew clearance -> Re-energize feeder and manually log in shift book `[Source: Meeting voice transcript — 1405/09/10]`.
+- **Legacy Data Migration:** Migrating the reference list of 3,400 substations and medium-voltage feeders from the operations Excel file is mandatory `[Source: Contract, Clause 6]`.
+- **Scope Boundaries per Client:**
+  - **In Scope:** Incident logging and severity classification, crew dispatch assignment and tracking, safe clearance checklist logging before line re-energization, and subscriber outage status inquiry `[Source: Proposal, p. 7]`.
+  - **Out of Scope:** Electricity billing and invoicing, remote hardware control of SCADA switches, and equipment inventory management `[Source: Proposal, p. 8]`.
 
-### سیستم‌ها، ابزارها و ارتباط‌های بیرونی
-| شناسه | نام سیستم یا سرویس | نوع | نقش در وضع موجود یا ارتباط مورد نیاز | شناسه گزاره (P) | منبع |
+### Systems, Tools, and External Integrations
+| ID | System or Service Name | Type | Role in Current State or Required Integration | Statement ID (P) | Source |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| SYS-1 | سامانه مرکز پیام ۱۲۱ | داخلی فعلی | دریافت تماس‌های تلفنی خاموشی مشترکان و ارسال شناسه اشتراک | P-9 | `[منبع: متن ویس جلسه — ۱۴۰۵/۰۹/۱۰]` |
-| SYS-2 | فایل اکسل فیدرها و دفتر کاغذی شیفت | داخلی فعلی | نگهداری کد فیدرها (`FD-xxx`) و ثبت دستی زمان قطع و وصل | P-10 | `[منبع: متن ویس جلسه — ۱۴۰۵/۰۹/۱۰]` |
-| SYS-3 | سرویس استعلام شناسه اشتراک و موقعیت پست | سرویس بیرونی و دولتی | تطبیق شناسه ۱۳ رقمی مشترک با کد فیدر و ترانس تغذیه‌کننده | P-11 | `[منبع: پیوست فنی، بند ۳]` |
+| SYS-1 | 121 Call Center System | Legacy Internal | Receive subscriber outage phone calls and pass subscription ID | P-9 | `[Source: Meeting voice transcript — 1405/09/10]` |
+| SYS-2 | Feeders Excel File & Paper Shift Log | Legacy Internal | Store feeder codes (`FD-xxx`) and manually log outage/restoration times | P-10 | `[Source: Meeting voice transcript — 1405/09/10]` |
+| SYS-3 | Subscription ID & Substation Lookup Service | External / Gov Service | Map 13-digit subscriber ID to supplying feeder and transformer code | P-11 | `[Source: Technical Appendix, Clause 3]` |
 
 ---
 
-## ۵. خواسته‌ها، تحویل‌دادنی‌ها و پذیرش
-کارفرما خواستار ثبت یکپارچهٔ حوادث، نمایش سطح بحران، پیگیری میدانی اکیپ‌ها و کنترل ایمنی پیش از وصل مجدد خط است. تحویل‌دادنی‌ها شامل نرم‌افزار مستقرشده، آموزش اپراتورها و پشتیبانی ۱۸ ماهه است.
+## 5. Requirements, Deliverables, and Acceptance
+The client requires unified incident logging, crisis severity display, field crew tracking, and safety control before re-energizing lines. Deliverables include deployed software, operator training, and 18 months of support.
 
-### خواسته‌های مشتری (به زبان مشتری)
-| شناسه | شرح خواسته | شناسه گزاره (P) | منبع |
+### Client Requirements (In Client's Words)
+| ID | Requirement Description | Statement ID (P) | Source |
 | :--- | :--- | :--- | :--- |
-| W-1 | ثبت، دسته‌بندی و اولویت‌بندی حوادث در ۴ سطح شدت (بحرانی ایمنی/بیمارستان، بالا، متوسط، نگهداری برنامه‌ریزی‌شده) همراه با نمایش کد فیدر، میزان بار و مدت دقیق خاموشی | P-12 | `[منبع: پروپوزال، ص ۹]` |
-| W-2 | تخصیص اکیپ میدانی، ثبت زمان حرکت و رسیدن به محل، ثبت نوع آسیب و اعلام پایان عملیات در محل حادثه روی گوشی همراه | P-13 | `[منبع: پروپوزال، ص ۹]` |
-| W-3 | امکان بستن گروهی (یکجا) تمام گزارش‌های خاموشی مرتبط با یک فیدر پس از وصل مجدد برق توسط اپراتور دیسپاچینگ | P-14 | `[منبع: متن ویس جلسه — ۱۴۰۵/۰۹/۱۰]` |
-| W-4 | ثبت تأییدیهٔ ایمنی خروج اکیپ از خط پیش از فعال شدن دستور برقدار کردن مجدد فیدر | P-15 | `[منبع: پیوست فنی، بند ۴]` |
-| W-5 | استعلام وضعیت خاموشی، علت کلی و زمان تقریبی وصل برق توسط مشترک با وارد کردن شناسه اشتراک روی گوشی همراه یا رایانه | P-16 | `[منبع: پروپوزال، ص ۱۰]` |
-| W-6 | گزارش‌گیری از شاخص مدت خاموشی (SAIDI)، تعداد حوادث هر فیدر «و سایر گزارش‌های مدیریتی» | P-17 | `[منبع: پروپوزال، ص ۱۱]` |
+| W-1 | Log, categorize, and prioritize incidents across 4 severity levels (Critical safety/hospital, High, Medium, Scheduled maintenance) with feeder code, load, and exact outage duration | P-12 | `[Source: Proposal, p. 9]` |
+| W-2 | Assign field crew, log departure and arrival times, record damage type, and report job completion on site via mobile phone | P-13 | `[Source: Proposal, p. 9]` |
+| W-3 | Ability for dispatching operator to bulk-close all outage reports associated with a feeder after power restoration | P-14 | `[Source: Meeting voice transcript — 1405/09/10]` |
+| W-4 | Record crew safe clearance confirmation before enabling the feeder re-energize command | P-15 | `[Source: Technical Appendix, Clause 4]` |
+| W-5 | Subscriber inquiry of outage status, general cause, and estimated restoration time by entering subscription ID on mobile or desktop | P-16 | `[Source: Proposal, p. 10]` |
+| W-6 | Reporting on outage duration index (SAIDI), incident count per feeder, "and other management reports" | P-17 | `[Source: Proposal, p. 11]` |
 
-### تحویل‌دادنی‌ها و معیار پذیرش
-- **نرم‌افزار و سامانه:** نسخهٔ مستقرشده روی سرورهای داخلی مرکز دیسپاچینگ `[منبع: قرارداد، بند ۵]`.
-- **مستندات و آموزش:** راهنمای کاربری اپراتور و اکیپ میدانی + ۳ جلسه آموزش عملی `[منبع: قرارداد، بند ۷]`.
-- **پشتیبانی و SLA:** ۱۸ ماه پشتیبانی رفع خطا با زمان پاسخ حداکثر ۲ ساعت در حوادث بحرانی `[منبع: قرارداد، بند ۸]`.
-- **پذیرش کلان پروژه:** تحویل موقت پس از ۳۰ روز بهره‌برداری آزمایشی در منطقهٔ ۱ با تایید مهندس بهرام شریفی، واحد HSE و دفتر افتا `[منبع: قرارداد، بند ۱۰]`.
-- **معیارهای پذیرش کارکردی:** انتقال کامل ۳٬۴۰۰ رکورد فیدر و اجرای موفق ۵ سناریوی کلیدی ثبت حادثه، اعزام، تأیید ایمنی خروج، وصل برق و استعلام مشترک `[منبع: پیوست فنی، بند ۶]`.
+### Deliverables and Acceptance Criteria
+- **Software & System:** Version deployed on internal dispatching center servers `[Source: Contract, Clause 5]`.
+- **Documentation & Training:** Operator and field crew user guides + 3 hands-on training sessions `[Source: Contract, Clause 7]`.
+- **Support & SLA:** 18 months of bug-fix support with a maximum 2-hour response time for critical incidents `[Source: Contract, Clause 8]`.
+- **Overall Project Acceptance:** Provisional handover after 30 days of pilot operation in District 1, approved by Eng. Bahram Sharifi, HSE Unit, and AFTA Office `[Source: Contract, Clause 10]`.
+- **Functional Acceptance Criteria:** Complete migration of 3,400 feeder records and successful execution of 5 key scenarios: incident logging, dispatch, safe clearance confirmation, re-energizing, and subscriber inquiry `[Source: Technical Appendix, Clause 6]`.
 
 ---
 
-## ۶. محدودیت‌ها، الزامات و قواعد کسب‌وکار
-| شناسه | دسته | شرح الزام یا محدودیت | شناسه گزاره (P) | منبع |
+## 6. Constraints, Requirements, and Business Rules
+| ID | Category | Constraint or Requirement Description | Statement ID (P) | Source |
 | :--- | :--- | :--- | :--- | :--- |
-| CON-1 | زمانی | مهلت تحویل نسخهٔ آزمایشی پایان اسفند ۱۴۰۵ است | P-18 | `[منبع: قرارداد، بند ۳]` |
-| CON-2 | استقرار و زیرساخت | بخش اتاق کنترل دیسپاچینگ در شیفت‌های ۱۲ ساعته شبانه‌روزی و محیط کم‌نور روی نمایشگرهای عریض دسکتاپ در شبکه اینترانت اجرا می‌شود | P-19 | `[منبع: پیوست فنی، بند ۱]` |
-| CON-3 | استقرار و زیرساخت | بخش اکیپ میدانی روی گوشی همراه و زیر نور مستقیم آفتاب یا تاریکی شب (در شرایط استفاده با دستکش ایمنی) اجرا می‌شود | P-20 | `[منبع: پیوست فنی، بند ۲]` |
-| CON-4 | کیفی | زبان فارسی (راست‌به‌چپ)، تقویم شمسی، نمایش هم‌تراز اعداد جدولی (ولتاژ، بار و زمان خاموشی `HH:MM:SS`) و کدهای دوزبانهٔ تجهیزات (`FD-204-N`) الزامی است | P-21 | `[منبع: پیوست فنی، بند ۲]` |
-| CON-5 | امنیتی و افتا | دریافت تاییدیه امنیتی افتا و ثبت لاگ تغییرناپذیر تمام دستورهای قطع و وصل خط الزامی است | P-22 | `[منبع: قرارداد، بند ۹]` |
-| CON-6 | استقرار و زیرساخت | بخش استعلام مشترک باید از اینترنت عمومی و در نمایشگرهای موبایل در دسترس باشد | P-23 | `[منبع: پروپوزال، ص ۱۰]` |
+| CON-1 | Timeline | Pilot version delivery deadline is the end of Esfand 1405 | P-18 | `[Source: Contract, Clause 3]` |
+| CON-2 | Deployment & Infrastructure | Dispatching control room runs in 24/7 12-hour shifts in low-light environments on widescreen desktop monitors over the intranet | P-19 | `[Source: Technical Appendix, Clause 1]` |
+| CON-3 | Deployment & Infrastructure | Field crew module runs on mobile phones under direct sunlight or night darkness (while wearing safety gloves) | P-20 | `[Source: Technical Appendix, Clause 2]` |
+| CON-4 | Quality | RTL support, Jalali calendar, tabular aligned numbers (voltage, load, and outage timer `HH:MM:SS`), and bilingual equipment codes (`FD-204-N`) are mandatory | P-21 | `[Source: Technical Appendix, Clause 2]` |
+| CON-5 | Security & AFTA | Obtaining AFTA security approval and maintaining an immutable log of all line disconnect/reconnect commands is mandatory | P-22 | `[Source: Contract, Clause 9]` |
+| CON-6 | Deployment & Infrastructure | Subscriber inquiry module must be accessible from the public internet on mobile screens | P-23 | `[Source: Proposal, p. 10]` |
 
-### قواعد کسب‌وکار
-| شناسه | شرح قاعده | شناسه گزاره (P) | منبع |
+### Business Rules
+| ID | Rule Description | Statement ID (P) | Source |
 | :--- | :--- | :--- | :--- |
-| R-1 | حوادث دارای خطر جانی (سیم افتاده، آتش‌سوزی پست یا خاموشی بیمارستان) باید در بالاترین اولویت صف قرار گیرند و بدون وابستگی صرف به رنگ (همراه با برچسب و نشانهٔ هشدار متمایز) مشخص شوند | P-24 | `[منبع: پیوست فنی، بند ۴]` |
-| R-2 | تا زمانی که سرپرست اکیپ میدانی خروج کامل نیروها و جمع‌آوری اتصال زمین موقت را ثبت نکرده، صدور دستور برقدار کردن خط ممنوع است | P-25 | `[منبع: قرارداد، بند ۹]` |
-| R-3 | در زمان قطعی ارتباط یا نامعلوم بودن زمان وصل، باید وضعیت «در حال بررسی میدانی» به مشترک اعلام شود و زمان ساختگی نمایش داده نشود | P-26 | `[منبع: پروپوزال، ص ۱۰]` |
+| R-1 | Life-hazard incidents (downed wire, substation fire, or hospital outage) must be placed at the highest queue priority and identified without relying solely on color (with distinct warning badges and labels) | P-24 | `[Source: Technical Appendix, Clause 4]` |
+| R-2 | Issuing a line re-energize command is prohibited until the field crew supervisor has logged full personnel clearance and removal of temporary grounding | P-25 | `[Source: Contract, Clause 9]` |
+| R-3 | During communication loss or when restoration time is unknown, the status "Field Inspection in Progress" must be shown to the subscriber and no fabricated time may be displayed | P-26 | `[Source: Proposal, p. 10]` |
 
 ---
 
-## ۷. نگرانی‌های اعلام‌شده توسط مشتری
-- نگرانی شدید واحد HSE از اینکه اپراتور دیسپاچینگ در شلوغی طوفان، پرونده‌های یک فیدر را به‌صورت گروهی ببندد یا برقدار کند در حالی که هنوز یک اکیپ میدانی روی انشعاب همان فیدر مشغول کار است `[منبع: متن ویس جلسه — ۱۴۰۵/۰۹/۱۰]`.
-- نگرانی اپراتورهای شیفت شب از خستگی چشم با پس‌زمینه‌های سفید پرنور در اتاق کنترل تاریک `[منبع: متن ویس جلسه — ۱۴۰۵/۰۹/۱۰]`.
+## 7. Client-Stated Concerns
+- Strong concern from the HSE unit that during storm surges, a dispatching operator might bulk-close or re-energize a feeder's cases while a field crew is still working on a branch of that same feeder `[Source: Meeting voice transcript — 1405/09/10]`.
+- Concern from night-shift operators regarding eye strain caused by bright white backgrounds in a dark control room `[Source: Meeting voice transcript — 1405/09/10]`.
 
 ---
 
-## ۸. واژه‌نامه
-| اصطلاح یا مخفف | معنای عملیاتی طبق مدارک یا مشتری | وضعیت | شناسه گزاره (P) | منبع |
+## 8. Glossary
+| Term or Acronym | Operational Meaning per Documents or Client | Status | Statement ID (P) | Source |
 | :--- | :--- | :--- | :--- | :--- |
-| فیدر (Feeder) | خط تغذیه فشار متوسط که چند پست و مشترک را برق‌رسانی می‌کند | روشن | P-10 | `[منبع: متن ویس جلسه — ۱۴۰۵/۰۹/۱۰]` |
-| دیسپاچینگ | مرکز کنترل و هماهنگی عملیات قطع، وصل و اعزام حوادث شبکه | روشن | P-4 | `[منبع: پروپوزال، ص ۵]` |
-| SAIDI | شاخص میانگین مدت خاموشی به ازای هر مشترک در بازه زمانی مشخص | روشن | P-17 | `[منبع: پروپوزال، ص ۱۱]` |
+| Feeder | Medium-voltage power supply line serving multiple substations and subscribers | Clear | P-10 | `[Source: Meeting voice transcript — 1405/09/10]` |
+| Dispatching | Control center for coordinating grid disconnect, reconnect, and incident dispatch operations | Clear | P-4 | `[Source: Proposal, p. 5]` |
+| SAIDI | System Average Interruption Duration Index per subscriber over a given period | Clear | P-17 | `[Source: Proposal, p. 11]` |
 
 ---
 
-## ۹. ابهام‌ها، تناقض‌ها و مدارک ناخوانا
-| شناسه | نوع | شرح دقیق یا دو طرف تناقض | گزاره‌های مبنا (P) | منبع | مورد باز مرتبط |
+## 9. Ambiguities, Contradictions, and Unclear Items
+| ID | Type | Detailed Description or Both Sides of Contradiction | Base Statements (P) | Source | Related Open Item |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| AMB-1 | ابهام | واژهٔ «هوشمندسازی» در هدف پروژه معنای عملیاتی و قابل سنجش ندارد | P-3 | `[منبع: پروپوزال، ص ۴]` | B-1 |
-| AMB-2 | تناقض | در W-3 بستن گروهی گزارش‌های یک فیدر توسط اپراتور خواسته شده، اما در قاعده R-2 و نگرانی HSE (P-27) هیچ فیدری تا پیش از تأیید خروج تک‌تک اکیپ‌های فعال روی آن نباید بسته یا برقدار شود | P-14, P-25, P-27 | `[منبع: متن ویس جلسه — ۱۴۰۵/۰۹/۱۰]` | B-2 |
-| AMB-3 | عبارت باز | در W-6 عبارت «و سایر گزارش‌های مدیریتی» فهرست گزارش‌ها را باز گذاشته است | P-17 | `[منبع: پروپوزال، ص ۱۱]` | B-3 |
+| AMB-1 | Ambiguity | The term "smartening" in the project goal lacks a measurable operational definition | P-3 | `[Source: Proposal, p. 4]` | B-1 |
+| AMB-2 | Contradiction | W-3 requests bulk closing of a feeder's reports by the operator, whereas rule R-2 and HSE concern (P-27) prohibit closing or re-energizing any feeder before every active crew on it confirms clearance | P-14, P-25, P-27 | `[Source: Meeting voice transcript — 1405/09/10]` | B-2 |
+| AMB-3 | Open Phrase | In W-6, the phrase "and other management reports" leaves the report list open-ended | P-17 | `[Source: Proposal, p. 11]` | B-3 |
 
 ---
 
-## ۱۰. چک‌لیست اجرایی موارد باز و پیگیری
-از مجموع ۳ مورد باز شناسایی‌شده، ۲ مورد مسدودکننده (مرز بستن گروهی در حضور اکیپ فعال و معنای عملیاتی هدف) و ۱ مورد تکمیلی (فهرست بستهٔ گزارش‌ها) است.
+## 10. Actionable Checklist of Open Items and Follow-ups
+Of the 3 identified open items, 2 are blockers (bulk-closing boundary when an active crew is present, and operational definition of the goal) and 1 is supplementary (closed list of reports).
 
-| شناسه | اولویت | بخش مرتبط | چه چیزی باید روشن شود | اثر نبود پاسخ | پاسخ‌دهنده | وضعیت |
+| ID | Priority | Related Section | What Needs Clarification | Impact of No Answer | Respondent | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| B-1 | مسدودکننده | بخش ۲ | معنای عملیاتی دقیق «هوشمندسازی» در تحویل نسخه اول چیست؟ | امکان تعیین مرز پذیرش وجود ندارد | کارفرما (مهندس شریفی) | باز |
-| B-2 | مسدودکننده | بخش ۵ و ۶ | در بستن گروهی گزارش‌های یک فیدر، اگر اکیپ میدانی هنوز تأیید خروج نزده باشد، آیا کل اقدام متوقف شود یا فقط گزارش‌های بدون اکیپ فعال بسته شوند؟ | ریسک ایمنی مستقیم و تعارض با تاییدیه HSE | کارفرما (واحد HSE و دیسپاچینگ) | باز |
-| B-3 | تکمیلی | بخش ۵ | فهرست دقیق و بستهٔ عناوین گزارش‌های مدیریتی نسخه اول چیست؟ | باز ماندن دامنه گزارش‌ها در زمان تحویل | رابط پروژه (مهندس کاظمی) | باز |
+| B-1 | Blocker | Section 2 | What is the exact operational meaning of "smartening" in the v1 deliverable? | Cannot define acceptance boundaries | Client (Eng. Sharifi) | Open |
+| B-2 | Blocker | Sections 5 & 6 | When bulk-closing a feeder's reports, if a field crew has not yet confirmed clearance, should the entire action be blocked or only reports without an active crew be closed? | Direct safety risk and conflict with HSE approval | Client (HSE Unit & Dispatching) | Open |
+| B-3 | Supplementary | Section 5 | What is the exact closed list of management report titles for v1? | Report scope remains open at delivery | Project Liaison (Eng. Kazemi) | Open |
 
-### بسته‌ی پرسش‌های آماده‌ی ارسال (به تفکیک مخاطب)
-**خطاب به مهندس بهرام شریفی و واحد HSE:**
-1. **(B-1 — مسدودکننده):** خروجی‌های قابل شمارشی که از «هوشمندسازی» برای پذیرش نسخه اول انتظار دارید، دقیقاً کدام مواردند؟
-2. **(B-2 — مسدودکننده):** هنگام بستن گروهی گزارش‌های یک فیدر، اگر روی یکی از انشعاب‌ها اکیپ فعال باشد، کدام رفتار مورد تایید HSE است: قفل شدن کامل اقدام تا خروج اکیپ، یا جداسازی و قفل ماندن همان مورد فعال؟
+### Ready-to-Send Question Pack (By Audience)
+**Addressed to Eng. Bahram Sharifi and HSE Unit:**
+1. **(B-1 — Blocker):** Which exact countable deliverables do you expect from "smartening" for v1 acceptance?
+2. **(B-2 — Blocker):** When bulk-closing a feeder's reports, if an active crew is on one of its branches, which behavior does HSE approve: locking the entire action until crew clearance, or isolating and keeping only that active case locked?
 
-**خطاب به مهندس نسرین کاظمی (رابط اجرایی):**
-1. **(B
+**Addressed to Eng. Nasrin Kazemi (Executive Liaison):**
+1. **(B-3):** What is the exact closed list of v1 management report titles?

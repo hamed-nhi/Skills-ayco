@@ -27,11 +27,11 @@ export interface FileUploadProps {
   ref?: Ref<HTMLInputElement>;
 }
 
-const BOX_TITLE = "یک فایل انتخاب کنید یا بکشید و اینجا رها کنید.";
-const INPUT_TITLE = "فایل خود را انتخاب کنید.";
-const ACTION_LABEL = "افزودن فایل";
-const BOX_HINT_FORMAT = "با فرمت PNG یا PDF";
-const BOX_HINT_SIZE = "تا حداکثر ۵۰ مگابایت";
+const BOX_TITLE = "Choose a file or drag and drop it here.";
+const INPUT_TITLE = "Choose your file.";
+const ACTION_LABEL = "Add file";
+const BOX_HINT_FORMAT = "PNG or PDF format";
+const BOX_HINT_SIZE = "Up to 50 MB max";
 
 function DefaultBoxHint() {
   return (

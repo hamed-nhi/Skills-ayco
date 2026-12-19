@@ -32,13 +32,13 @@ export function OtpCountdown({
     <div className={`flex items-center justify-between text-xs ${className}`} dir="rtl">
       {!isExpired ? (
         <span className="text-text-muted font-medium flex items-center gap-1.5">
-          <span>ارسال مجدد کد تا:</span>
+          <span>Resend code in:</span>
           <span className="font-mono text-accent-400 font-semibold tracking-wider">
             {formattedTime}
           </span>
         </span>
       ) : (
-        <span className="text-text-muted">کد دریافت نشد؟</span>
+        <span className="text-text-muted">Didn't receive a code?</span>
       )}
 
       <button
@@ -55,7 +55,7 @@ export function OtpCountdown({
           className={`h-3.5 w-3.5 ${isResending ? 'animate-spin' : ''}`}
           weight="bold"
         />
-        <span>{isResending ? 'درحال ارسال...' : 'ارسال مجدد کد'}</span>
+        <span>{isResending ? 'Sending...' : 'Resend code'}</span>
       </button>
     </div>
   );

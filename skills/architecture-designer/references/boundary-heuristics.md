@@ -1,115 +1,115 @@
-# منطق تعیین مرز ماژول، Edge Caseهای Screaming/VSA، Context Map و Slice
+# Logic for Module Boundaries, Screaming/VSA Edge Cases, Context Map, and Slices
 
-> مبتنی بر DDD Strategic Design (Evans، Vernon)، EventStorming (Brandolini)، اصول طراحی کلان سازمانی و قالب ریفکتور (`python-fastapi-modular-vsa`).
-> هر جا دو معیار نتیجهٔ متفاوت دادند ← سؤال شفاف از اپراتور معماری (`Q-XXX`).
-
----
-
-## ۱. چهار سؤال اصلی برای هر قابلیت/موجودیت (Bounded Context)
-
-1. **زبان دامنه (Ubiquitous Language):** آیا این اصطلاح در دو بخش کسب‌وکار دو معنای متفاوت دارد؟
-   - بله ← نشانهٔ قوی دو Bounded Context مجزا. ارتباط فقط با `UUID` و `contracts/`.
-2. **مالک داده (Who writes?):** چه کسی آن را *ایجاد* و *تغییر* می‌دهد؟
-   - مالک = ماژولی که می‌نویسد. **خواندن، مالکیت نمی‌آورد.**
-3. **Invariant و تراکنش:** کدام داده‌ها باید **با هم و اتمیک** درست بمانند؟
-   - آن‌ها در یک Aggregate و یک ماژول‌اند. invariant بین دو ماژول ← Eventual Consistency (`async-outbox`).
-4. **چرخهٔ عمر و نرخ تغییر:** آیا با سرعت یا دلیل کسب‌وکار متفاوت تغییر می‌کند؟
-   - بله ← نشانهٔ جدایی (به‌تنهایی کافی نیست؛ باید با مالکیت داده چک شود).
+> Based on DDD Strategic Design (Evans, Vernon), EventStorming (Brandolini), enterprise macro-design principles, and the refactor template (`python-fastapi-modular-vsa`).
+> Whenever two criteria yield different results -> ask the architecture operator a transparent question (`Q-XXX`).
 
 ---
 
-## ۲. Edge Caseهای Screaming و Vertical Slice — جلوگیری از ماژول تکنیکال
+## 1. Four Core Questions for Each Capability / Entity (Bounded Context)
 
-> **هشدار کلیدی:** بزرگ‌ترین اشتباه ایجنت‌های معماری این است که به‌جای ماژول‌های بیزینسی، به سمت ماژول‌های تکنیکال می‌روند. معماری Screaming ذاتاً با ماژول تکنیکال مخالف است.
+1. **Ubiquitous Language:** Does this term mean two different things in two parts of the business?
+   - Yes -> strong signal of two separate Bounded Contexts. Communicate only via `UUID` and `contracts/`.
+2. **Data Owner (Who writes?):** Who *creates* and *modifies* it?
+   - Owner = the module that writes. **Reading does not confer ownership.**
+3. **Invariants & Transactions:** Which data must remain consistent **together and atomically**?
+   - They belong in one Aggregate and one module. Cross-module invariant -> Eventual Consistency (`async-outbox`).
+4. **Lifecycle & Rate of Change:** Does it change at a different pace or for a different business reason?
+   - Yes -> signal for separation (not sufficient alone; must be checked alongside data ownership).
 
-### جدول تله‌های رایج (Technical Module Traps) و تصمیم صحیح
+---
 
-| نام وسوسه‌کننده (تلهٔ تکنیکال) | چه زمانی **اشتباه** است؟ | چه زمانی **درست** است؟ | جایگزین بیزینسی صحیح |
+## 2. Screaming & Vertical Slice Edge Cases — Preventing Technical Modules
+
+> **Key Warning:** The biggest mistake architecture agents make is drifting toward technical modules instead of business modules. Screaming Architecture is fundamentally opposed to technical modules.
+
+### Common Traps (Technical Module Traps) & Correct Decisions
+
+| Tempting Name (Technical Trap) | When Is It **Wrong**? | When Is It **Right**? | Correct Business Alternative |
 | :--- | :--- | :--- | :--- |
-| **`Auth` / `Security` / `IAM`** | یک ماژول غول‌پیکر برای کل کاربران، نقش‌ها، سازمان‌ها و توکن‌های شریک | فقط وقتی هویت/دسترسی داخلی یک قابلیت مستقل با جداول خودش است | `AccessControl` (فقط دسترسی/نقش انسانی)؛ احراز اعتماد شریک بیرونی ← داخل ماژول `Edge` |
-| **`Notification` / `Messaging`** | فقط یک رپر SMTP/SMS بدون قاعدهٔ کسب‌وکار و بدون جدول | وقتی تاریخچهٔ اعلان، قالب‌ها، ترجیحات کاربر یا سیاست Retry/Escalation دارد | اگر فقط ارسال ساده است ← `Infrastructure` فنی؛ اگر قابلیت واقعی دارد ← `CustomerNotifications` |
-| **`Reporting` / `Analytics` / `Dashboard`** | اگر صرفاً چند صفحهٔ گزارش روی جداول ماژول‌های دیگر است (بدون Read Model مستقل) | وقتی Read Model اختصاصی از طریق `async-outbox` نگه می‌دارد یا پایش/Audit مستقل است | گزارش‌های کوچک ← `read` Slice داخل ماژول مالک؛ تحلیل سنگین ← ClickHouse در لایهٔ زیرساخت؛ پایش عملیاتی مستقل ← ماژول با نام دامنه‌ای |
-| **`Logging` / `Audit`** | لاگ فنی اپلیکیشن (Serilog/OTel) هرگز ماژول کسب‌وکار نیست | فقط دفتر ممیزی کسب‌وکار/امنیتی که ممیز از آن گزارش می‌گیرد | لاگ فنی ← `host/` (Observability)؛ ممیزی کسب‌وکار ← داخل ماژول مالک یا ماژول پایش با Event |
-| **`FileStorage` / `Documents`** | صرفاً آپلود فایل روی دیسک/S3 بدون مفهوم دامنه‌ای | وقتی چرخهٔ عمر مدرک (تأیید/انقضا/امضا/نسخه‌بندی) یک قابلیت مستقل است | آپلود ساده ← کلاینت زیرساختی؛ مدیریت مدارک ← `CaseDocuments` / `DocumentVerification` |
-| **`Scheduler` / `Jobs` / `Background`** | ساخت ماژول فقط چون یک کار زمان‌بندی‌شده است | هرگز ماژول بیزینسی نیست! | زمان‌بند فنی در `worker` زندگی می‌کند و Slice ماژول بیزینسی مالک را صدا می‌زند |
-| **`WorkflowEngine` / `StateManager`** | ساخت یک ماژول عمومی برای مدیریت وضعیت همهٔ موجودیت‌ها | هرگز در این معماری! | هر موجودیت جریان‌محور **State Machine خودش** را داخل `domain/` ماژول مالک دارد |
-| **`Integration` / `ExternalServices`** | قاطی کردن همهٔ کلاینت‌های بیرونی بدون تفکیک قرارداد | فقط یک **ماژول Edge** منضبط روی `edge_api` برای قراردادهای ورودی منجمد | ماژول Edge با نام دامنه‌ای (مثلاً `PartnerGateway`) + آداپتورهای خروجی در `outboundIntegrations` ماژول مالک |
+| **`Auth` / `Security` / `IAM`** | A giant module for all users, roles, organizations, and partner tokens | Only when internal identity/access is an independent capability with its own tables | `AccessControl` (human access/roles only); external partner trust validation -> inside the `Edge` module |
+| **`Notification` / `Messaging`** | Just an SMTP/SMS wrapper with no business rules and no tables | When it has notification history, templates, user preferences, or Retry/Escalation policies | If just simple sending -> technical `Infrastructure`; if a real capability -> `CustomerNotifications` |
+| **`Reporting` / `Analytics` / `Dashboard`** | If it is merely a few report pages over other modules' tables (without an independent Read Model) | When it maintains a dedicated Read Model via `async-outbox` or independent monitoring/Audit | Small reports -> `read` Slice inside the owning module; heavy analytics -> ClickHouse in infrastructure layer; independent operational monitoring -> domain-named module |
+| **`Logging` / `Audit`** | Technical application logging (Serilog/OTel) is never a business module | Only a business/security audit ledger that auditors report against | Technical logging -> `host/` (Observability); business audit -> inside owning module or an event-driven monitoring module |
+| **`FileStorage` / `Documents`** | Merely uploading files to disk/S3 with no domain concept | When document lifecycle (approval/expiration/signature/versioning) is an independent capability | Simple upload -> infrastructure client; document management -> `CaseDocuments` / `DocumentVerification` |
+| **`Scheduler` / `Jobs` / `Background`** | Creating a module just because a job is scheduled | Never a business module! | Technical scheduler lives in `worker` and calls a Slice of the owning business module |
+| **`WorkflowEngine` / `StateManager`** | Building a generic module to manage the state of all entities | Never in this architecture! | Every flow-driven entity has **its own State Machine** inside the owning module's `domain/` |
+| **`Integration` / `ExternalServices`** | Mixing all external clients without separating contracts | Only a disciplined **Edge module** on `edge_api` for frozen inbound contracts | Domain-named Edge module (e.g., `PartnerGateway`) + outbound adapters in `outboundIntegrations` of the owning module |
 
-### ۸ قاعدهٔ Edge Case در مرز ماژول در برابر Slice
+### 8 Edge Case Rules for Module vs. Slice Boundaries
 
-1. **ماژول مستقل یا Slice؟** اگر قابلیت جدید جدول مستقلی ندارد و فقط وضعیت یا دادهٔ یک ماژول موجود را می‌خواند یا عوض می‌کند ← **Slice داخل همان ماژول مالک** است، نه ماژول جدا.
-2. **استثنای ماژول Data-Less مجاز:** فقط وقتی یک قابلیت مستقل بدون مالکیت داده وجود دارد (مثل ماژول `Edge`، نمای تجمیعی خواندنی، یا تصدیق عمومی) و صرفاً از طریق `contracts/` کار می‌کند ← مجاز با `dataLessJustification` روشن.
-3. **ممنوعیت وضعیت و `Idempotency` پایدار در ماژول `Data-Less`:** یک ماژول بدون دیتابیس (مثل ماژول `Edge`) هرگز مالک ذخیرهٔ پایدار کلید جلوگیری از تکرار (`IdempotencyKey`) نیست. ماژول لبه فقط کلید را استخراج و عبور می‌دهد؛ بررسی و ذخیرهٔ پایدار آن درون تراکنش دیتابیس ماژول `dataOwning` مالک انجام می‌شود.
-4. **مسیر ثبت ردهای امنیتی لبه (بدون چرخه):** هر زمان ماژول `isEdge: true` وجود دارد، از همان دور اول مشخص کن درخواست‌های ردشده **در خود لبه** (گواهی/امضا/زمان نامعتبر پیش از رسیدن به دامنه) از چه مسیری در دفتر ممیزی امنیتی ثبت می‌شوند (با رعایت لایهٔ توپولوژیک بدون چرخه — مثلاً ماژول Edge در لایهٔ بالاتر از قرارداد ثبت ممیزی مصرف کند)، و جدول/دسترسی ممیزی امنیتی خام (`Admin Only`) را از نمای عملیاتی جدا نگه دار.
-5. **اسلایس‌های فقط-پس‌زمینه (`workerOnly: true`):** عملیاتی که منحصراً توسط `worker` اجرا می‌شوند (ارسال Outbox/Callback، کارهای زمان‌بندی‌شده، بررسی Timeout) با `type: command` تعریف می‌شوند و فیلد `workerOnly: true` می‌گیرند تا ایجنت کدنویس آن‌ها را به‌عنوان Endpoint عمومی HTTP روی هاست `Api` باز نکند.
-6. **استقلال Sliceها در VSA:** فراخوانی مستقیم یک Slice از درون Slice دیگر در همان ماژول **ممنوع** است. منطق یا گذار مشترک را روی متد دامنه‌ای Aggregate (یا `domain/Services/`) قرار بده تا هر دو Slice همان را صدا بزنند.
-7. **مرز Read Model در برابر Write Model:** هرگز `JOIN` بین‌schema نزن. یا از `Read Contract` (`query` همگام) استفاده کن، یا یک `ReadModel` مستقل از طریق `event` (`async-outbox`) بساز (یا در بار تحلیلی سنگین از `ClickHouse`).
-8. **چسبندگی در برابر خردکردن زودرس:** در شک بین «یک ماژول منسجم» و «دو ماژول کوچک وابسته»، در Modular Monolith **یک ماژول منسجم** امن‌تر است.
+1. **Independent Module or Slice?** If the new capability has no independent table and only reads or changes the state/data of an existing module -> it is a **Slice inside that owning module**, not a separate module.
+2. **Permitted Data-Less Module Exception:** Only when an independent capability exists without data ownership (such as an `Edge` module, an aggregated read view, or public verification) and operates solely through `contracts/` -> permitted with a clear `dataLessJustification`.
+3. **Prohibition of Persistent State and `Idempotency` in `Data-Less` Modules:** A database-less module (such as an `Edge` module) never owns persistent storage of duplicate-prevention keys (`IdempotencyKey`). The edge module only extracts and forwards the key; checking and persisting it happens inside the `dataOwning` owning module's database transaction.
+4. **Edge Security Rejection Logging Path (Cycle-Free):** Whenever an `isEdge: true` module exists, specify from round one how requests rejected **at the edge itself** (invalid certificate/signature/timestamp before reaching the domain) are recorded in the security audit ledger (respecting cycle-free topological layers — e.g., the Edge module at a higher layer consumes an audit-recording contract), and keep the raw security audit table/access (`Admin Only`) separate from operational views.
+5. **Background-Only Slices (`workerOnly: true`):** Operations executed exclusively by `worker` (Outbox/Callback dispatch, scheduled jobs, Timeout checks) are defined with `type: command` and tagged `workerOnly: true` so the coding agent does not expose them as public HTTP endpoints on the `Api` host.
+6. **Slice Independence in VSA:** Directly calling one Slice from inside another Slice in the same module is **prohibited**. Place shared logic or transitions on a domain method of the Aggregate (or `domain/Services/`) so both Slices call it.
+7. **Read Model vs. Write Model Boundary:** Never perform cross-schema `JOIN`s. Either use a `Read Contract` (sync `query`), or build an independent `ReadModel` via `event` (`async-outbox`) (or use `ClickHouse` under heavy analytical load).
+8. **Cohesion vs. Premature Splitting:** When in doubt between "one cohesive module" and "two small coupled modules", in a Modular Monolith **one cohesive module** is safer.
 
 ---
 
-## ۳. ثبت صریح مرزهای هر ماژول (`boundaries`)
+## 3. Recording Explicit Module Boundaries (`boundaries`)
 
-هر ماژول `Confirmed` باید در `architecture.model.yaml` این ۴ فیلد را داشته باشد: `owns`, `excludes`, `invariants`, `allowedCallers`.
+Every `Confirmed` module in `architecture.model.yaml` must have these 4 fields: `owns`, `excludes`, `invariants`, `allowedCallers`.
 
 ```yaml
 boundaries:
   owns:
-    - "ثبت، پیگیری و مدیریت چرخهٔ عمر درخواست سفارش"
-    - "نگهداری جدول سفارش‌ها و Outbox رویدادهای سفارش"
+    - "Placing, tracking, and managing the order request lifecycle"
+    - "Maintaining the orders table and order events Outbox"
   excludes:
-    - "مدیریت موجودی یا قیمت پایهٔ اقلام کاتالوگ (بر عهدهٔ Catalog)"
-    - "ترجمهٔ قرارداد نسخه‌دار شرکای بیرونی (بر عهدهٔ PartnerGateway)"
+    - "Managing inventory or base prices of catalog items (owned by Catalog)"
+    - "Translating versioned external partner contracts (owned by PartnerGateway)"
   invariants:
-    - "سفارش بدون قلم معتبر کاتالوگ ثبت نمی‌شود"
-    - "سفارش پس از Shipped یا Cancelled قابل تغییر وضعیت نیست"
+    - "An order cannot be placed without a valid catalog item"
+    - "An order cannot change state after Shipped or Cancelled"
   allowedCallers:
-    - "api (کاربران پنل)"
-    - "PartnerGateway (از طریق OrderCommands)"
+    - "api (portal users)"
+    - "PartnerGateway (via OrderCommands)"
 ```
 
 ---
 
-## ۴. طبقه‌بندی زیردامنه (Subdomain — ضد Over-Engineering)
+## 4. Subdomain Classification (Anti-Over-Engineering)
 
-| زیردامنه | تعریف | رویکرد طراحی |
+| Subdomain | Definition | Design Approach |
 | :--- | :--- | :--- |
-| `core` | قلب کسب‌وکار و مزیت اصلی محصول | طراحی عمیق، State Machine دقیق، invariantهای سخت‌گیرانه |
-| `supporting` | اختصاصی این کسب‌وکار و ضروری، ولی قلب محصول نیست | ساده، واضح و بدون پیچیدگی اضافی |
-| `generic` | مسئلهٔ تکراری و استاندارد (درگاه لبه، دسترسی پایه، پایش) | حداقل طراحی اختصاصی؛ تکیه بر الگوها/ابزارهای آماده |
+| `core` | Heart of the business and primary product differentiator | Deep design, rigorous State Machine, strict invariants |
+| `supporting` | Specific to this business and necessary, but not the core differentiator | Simple, clear, and without extra complexity |
+| `generic` | Repetitive and standard problem (edge gateway, basic access, monitoring) | Minimal custom design; rely on standard patterns/tools |
 
 ---
 
-## ۵. Context Map و یکپارچگی‌های ورودی/خروجی
+## 5. Context Map & Inbound/Outbound Integrations
 
-- **`consumer` (لایهٔ بالا)** و **`producer` (لایهٔ پایین):**
-  - وابستگی کد (`ProjectReference`) همیشه از `consumer` به `producer.Contracts` است (بدون چرخه).
-  - برای `command` و `query`: جهت فراخوانی = `consumer` → `producer`.
-  - برای `event`: جهت انتشار رخداد برعکس است = `producer` → `consumer` با `delivery: async-outbox`.
+- **`consumer` (higher layer)** and **`producer` (lower layer):**
+  - Code dependency (`ProjectReference`) always flows from `consumer` to `producer.Contracts` (acyclic).
+  - For `command` and `query`: call direction = `consumer` -> `producer`.
+  - For `event`: event publication direction is reversed = `producer` -> `consumer` with `delivery: async-outbox`.
 - **`pattern`:** `OHS-PL` · `Customer-Supplier` · `ACL` · `Conformist`.
-- **یکپارچگی ورودی (`isEdge: true` روی `edge_api`):** ماژول Edge ورودی‌های بیرونی منجمد را می‌پذیرد، اعتبار اعتماد شریک را چک می‌کند (`security.partnerTrust`) و پس از ترجمهٔ ACL قرارداد `I{Module}Api` را صدا می‌زند. ماژول‌های دامنه‌ای طرف فراخوانی همگام (`sync`) در `inProcessModules` هاست `edge_api` فهرست می‌شوند.
-- **یکپارچگی خروجی (`outboundIntegrations`):** اگر یک ماژول دامنه به سامانهٔ بیرونی درخواست خروجی می‌زند (مثل تماس با API شریک/پیک/درگاه بیرونی)، آن را در فیلد `outboundIntegrations` همان ماژول اعلام کن تا آداپتورهای نازک در `infrastructure/clients/` و `infrastructure/options/` همان ماژول قرار گیرند.
+- **Inbound Integration (`isEdge: true` on `edge_api`):** The Edge module accepts frozen external inputs, checks partner trust (`security.partnerTrust`), and after ACL translation calls the `I{Module}Api` contract. Domain modules called synchronously (`sync`) are listed in `inProcessModules` of the `edge_api` host.
+- **Outbound Integration (`outboundIntegrations`):** If a domain module makes outbound calls to an external system (such as calling a partner/carrier/external gateway API), declare it in that module's `outboundIntegrations` field so thin adapters live in `infrastructure/clients/` and `infrastructure/options/` of that module.
 
 ---
 
-## ۶. تعیین Slice (رفع کامل ابهام `edge` در برابر `command`)
+## 6. Determining Slices (Resolving `edge` vs. `command` Ambiguity)
 
-| سؤال | نوع Slice | محل مجاز | پوشه‌ها |
+| Question | Slice Type | Allowed Location | Directories |
 | :--- | :---: | :--- | :--- |
-| وضعیت یا داده را تغییر می‌دهد و endpoint مستقیم دارد (چه روی `Api` و چه روی ماژول `isEdge: true` در `edge_api`)؟ | `command` | ماژول دامنه **یا** ماژول `isEdge: true` | `delivery/`, `workflow/`, `business_actions/`, `domain/value_objects/` |
-| فقط می‌خواند، بدون side effect و بدون گذار وضعیت؟ | `read` | ماژول دامنه یا ماژول `isEdge: true` | `delivery/` |
-| عملیات **ماژول دامنه** است که **فقط** از طریق `contracts/` توسط ماژول `isEdge: true` فراخوانی می‌شود (بدون endpoint HTTP خودش)؟ | `edge` | **فقط ماژول دامنه** با `exposesContracts: true` | `workflow/`, `business_actions/`, `domain/value_objects/` |
+| Mutates state or data and has a direct endpoint (either on `Api` or on an `isEdge: true` module in `edge_api`)? | `command` | Domain module **or** `isEdge: true` module | `delivery/`, `workflow/`, `business_actions/`, `domain/value_objects/` |
+| Read-only, with no side effects and no state transitions? | `read` | Domain module or `isEdge: true` module | `delivery/` |
+| Is it a **domain module** operation called **only** via `contracts/` by an `isEdge: true` module (with no HTTP endpoint of its own)? | `edge` | **Domain module only** with `exposesContracts: true` | `workflow/`, `business_actions/`, `domain/value_objects/` |
 
-- **نام Slice:** فعل دامنه‌ای + مفعول (`SubmitOrder`، نه `CreateOrder`).
-- **محاسبهٔ لایه:** ماژول بدون وابستگی ← لایه ۱؛ بقیه = ۱ + بیشترین لایهٔ `producer`هایی که به آن‌ها وابسته‌اند.
+- **Slice Name:** Domain verb + object (`SubmitOrder`, not `CreateOrder`).
+- **Layer Calculation:** Module with no dependencies -> Layer 1; others = 1 + max layer of the `producer`s they depend on.
 
 ---
 
-## ۷. نشانه‌های مرز اشتباه (Architecture Smells)
-- هدف ماژول را نمی‌شود بدون «و» گفت ← دو مسئولیت جدا
-- ماژول با یک Slice و بدون جدول ← باید Slice ماژول دیگر باشد
-- نیاز به وابستگی دوطرفه ← یک جهت `event` (`async-outbox`) شود یا مرز بازطراحی شود
-- هاست دو ماژول را پشت سر هم برای یک کار صدا بزند ← یک Slice بی‌مالک جا مانده
-- یک Slice از درون خودش Slice دیگری از همان ماژول را صدا بزند ← منطق مشترک را به Aggregate ببر
-- ماژول هم‌نام یک صفحه/منو/تیم سازمانی ← مرز از UI یا سازمان آمده، نه دامنه
-- نام‌های مبهم (`Common`, `Management`, `Core`, `General`, `Base`, `Helper`, `Manager`) ← ممنوع
+## 7. Architecture Smells (Signs of Wrong Boundaries)
+- Module purpose cannot be stated without "and" <- two separate responsibilities
+- Module with one Slice and no tables <- should be a Slice of another module
+- Need for bidirectional dependency <- make one direction `event` (`async-outbox`) or redesign the boundary
+- Host calls two modules sequentially for one task <- a missing unowned Slice
+- A Slice calls another Slice in the same module <- move shared logic to the Aggregate
+- Module named after a UI page/menu/org team <- boundary came from UI or org chart, not the domain
+- Vague names (`Common`, `Management`, `Core`, `General`, `Base`, `Helper`, `Manager`) <- prohibited

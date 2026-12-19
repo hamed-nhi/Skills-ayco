@@ -8,37 +8,37 @@
     "supplementary": ["examples/clinic-pm-discovery.md"]
   },
   "discoverySummary": {
-    "palette": "سبزآبی با تأکید زمردی",
+    "palette": "Teal with emerald accent",
     "themeMode": "light",
-    "appShell": "منوی کناری",
-    "density": "متعادل",
-    "visualTone": "گوشه‌های ملایم",
+    "appShell": "Side menu",
+    "density": "Balanced",
+    "visualTone": "Soft corners",
     "followUps": [
-      { "question": "عملیات گروهی صف چگونه نمایش داده شود؟", "answer": "پیش‌نمایش پیامک و لغو گروهی با اعلام تعداد انتخاب‌ها، بدون اعمال عملیات در گالری." },
-      { "question": "روز نوبت‌دهی و ساعت رزروشده چگونه نمایش داده شود؟", "answer": "روز شمسی از بیرون دریافت شود و ساعت رزروشده با برچسب و بدون امکان انتخاب نمایش داده شود." }
+      { "question": "How should bulk queue operations be displayed?", "answer": "SMS preview and bulk cancellation announcing the selection count, without executing operations in the gallery." },
+      { "question": "How should the appointment date and booked slots be displayed?", "answer": "Pass the Jalali date in from outside, and display booked slots with a text label and disabled selection." }
     ]
   },
   "themeOverrides": [
-    { "token": "--ds-color-primary-50", "value": "#f0fdfa", "reason": "پس‌زمینهٔ روشن خانوادهٔ رنگ برند" },
-    { "token": "--ds-color-primary-100", "value": "#ccfbf1", "reason": "سطح کم‌رنگ رنگ برند" },
-    { "token": "--ds-color-primary-200", "value": "#99f6e4", "reason": "سطح دوم رنگ برند" },
-    { "token": "--ds-color-primary-300", "value": "#5eead4", "reason": "درجهٔ روشن پالت برند" },
-    { "token": "--ds-color-primary-400", "value": "#2dd4bf", "reason": "درجهٔ میانی پالت برند" },
-    { "token": "--ds-color-primary-500", "value": "#0f766e", "reason": "رنگ اصلی اقدامات با متن سفید" },
-    { "token": "--ds-color-primary-600", "value": "#11635c", "reason": "درجهٔ تیره‌تر برای وضعیت‌های تعاملی" },
-    { "token": "--ds-color-primary-700", "value": "#115e59", "reason": "متن و تأکید رنگی روی زمینهٔ روشن" },
-    { "token": "--ds-color-primary-800", "value": "#134e4a", "reason": "درجهٔ تیرهٔ پالت برند" },
-    { "token": "--ds-color-primary-900", "value": "#102f2e", "reason": "تیره‌ترین درجهٔ پالت برند" },
-    { "token": "--ds-color-technology-500", "value": "#047857", "reason": "تأکید زمردی برای ساعت انتخاب‌شده" }
+    { "token": "--ds-color-primary-50", "value": "#f0fdfa", "reason": "Light background tint for the brand color family" },
+    { "token": "--ds-color-primary-100", "value": "#ccfbf1", "reason": "Subtle brand surface tint" },
+    { "token": "--ds-color-primary-200", "value": "#99f6e4", "reason": "Secondary brand surface tint" },
+    { "token": "--ds-color-primary-300", "value": "#5eead4", "reason": "Light shade of the brand palette" },
+    { "token": "--ds-color-primary-400", "value": "#2dd4bf", "reason": "Mid shade of the brand palette" },
+    { "token": "--ds-color-primary-500", "value": "#0f766e", "reason": "Primary action color with white text" },
+    { "token": "--ds-color-primary-600", "value": "#11635c", "reason": "Darker shade for interactive states" },
+    { "token": "--ds-color-primary-700", "value": "#115e59", "reason": "Text and colored emphasis on light surfaces" },
+    { "token": "--ds-color-primary-800", "value": "#134e4a", "reason": "Dark shade of the brand palette" },
+    { "token": "--ds-color-primary-900", "value": "#102f2e", "reason": "Darkest shade of the brand palette" },
+    { "token": "--ds-color-technology-500", "value": "#047857", "reason": "Emerald accent for selected time slots" }
   ],
   "requirements": [
-    { "id": "queue", "description": "صف فارسی با وضعیت متنی و انتخاب گروهی", "sources": ["Product Brief § صف پذیرش", "مصاحبه § گام B، پرسش ۱"] },
-    { "id": "appointments", "description": "نمایش ساعت‌های روز شمسی با تفکیک رزروشده و انتخاب‌شده", "sources": ["Product Brief § زمان‌های نوبت", "مصاحبه § گام B، پرسش ۲"] }
+    { "id": "queue", "description": "Reception queue with text status and bulk selection", "sources": ["Product Brief § Reception Queue", "Interview § Step B, Question 1"] },
+    { "id": "appointments", "description": "Display Jalali day time slots distinguishing booked and selected states", "sources": ["Product Brief § Appointment Slots", "Interview § Step B, Question 2"] }
   ],
   "conflicts": [],
   "items": [
-    { "id": "patient-queue", "kind": "pattern", "name": "صف پذیرش بیمار", "tier": 2, "requirementIds": ["queue"], "coreExports": ["Table", "Badge", "Checkbox", "Button"], "approach": "جدول انتخاب‌پذیر با گزارش نتیجه از مصرف‌کننده", "states": ["default", "loading", "empty", "error"] },
-    { "id": "time-slot-selector", "kind": "pattern", "name": "انتخاب ساعت نوبت", "tier": 1, "requirementIds": ["appointments"], "coreExports": ["Button"], "approach": "دکمه‌های زمان با وضعیت رزرو و انتخاب و تاریخ دریافت‌شده از مصرف‌کننده", "states": ["default", "loading", "empty", "error"] }
+    { "id": "patient-queue", "kind": "pattern", "name": "Patient Reception Queue", "tier": 2, "requirementIds": ["queue"], "coreExports": ["Table", "Badge", "Checkbox", "Button"], "approach": "Selectable table with outcome reported by the consumer", "states": ["default", "loading", "empty", "error"] },
+    { "id": "time-slot-selector", "kind": "pattern", "name": "Appointment Time Slot Selector", "tier": 1, "requirementIds": ["appointments"], "coreExports": ["Button"], "approach": "Time buttons with booked/selected states and date passed from consumer", "states": ["default", "loading", "empty", "error"] }
   ],
   "approval": { "status": "pending", "approvedAt": null, "planHash": null }
 }

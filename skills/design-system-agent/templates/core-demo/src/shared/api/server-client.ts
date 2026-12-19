@@ -28,8 +28,8 @@ export async function apiRequest(request: AdminRequest): Promise<AdminResult> {
   switch (request.kind) {
     case "roles":
       return { status: "ok", value: [
-        { roleId: "demo-admin", name: "مدیر نمونه", status: "فعال", permissions: ["iam.users.read", "iam.users.manage"] },
-        { roleId: "demo-reader", name: "مشاهده‌گر نمونه", status: "فعال", permissions: ["iam.users.read"] },
+        { roleId: "demo-admin", name: "Demo Admin", status: "Active", permissions: ["iam.users.read", "iam.users.manage"] },
+        { roleId: "demo-reader", name: "Demo Viewer", status: "Active", permissions: ["iam.users.read"] },
       ] };
     case "users": {
       const search = (request.query.get("search") ?? "").toLowerCase();

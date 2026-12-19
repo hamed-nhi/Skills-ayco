@@ -1,5 +1,5 @@
-# تصمیم‌ها
+# Decisions
 
-رنگ‌بندی خاکستری صنعتی و آبی، نمای تیره برای اتاق کنترل و روشن برای میدان و مشترک به تأیید کاربر رسید.
+The industrial gray and blue color scheme, dark mode for the control room, and light mode for field crews and public subscribers were approved by the user.
 
-قفل کامل عملیات گروهی در حضور اکیپ فعال به انتخاب کاربر در گالری نمایش داده می‌شود. تأیید نهایی HSE هنوز دریافت نشده است. منطق ایمنی واقعی خارج از این نمونه است.
+Full locking of bulk operations in the presence of an active crew is demonstrated in the gallery per the user's choice. Final HSE approval has not yet been received. Actual safety logic is outside the scope of this sample.

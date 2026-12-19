@@ -1,6 +1,6 @@
-# تصمیم‌های سناریوی آزمایشی
+# Pilot Scenario Decisions
 
-- پالت آبی تیره و تم روشن در مصاحبهٔ نمونه انتخاب شد. توکن‌های وضعیت پایه حفظ شدند و هر وضعیت برچسب متنی دارد.
-- سوابق مشکوک حذف نمی‌شوند. کاربر می‌تواند سال و نمایش موارد نیازمند بررسی را تغییر دهد.
-- جزئیات گام جاری در ابتدا باز است. پیش‌نمایش فقط بعد از آماده بودن مدارک ضروری فعال می‌شود. مدرک اختیاری جلوی ادامه را نمی‌گیرد.
-- تأیید برنامه شبیه‌سازی شده است و داده‌ها و مسیرهای نمایش داده‌شده اعتبار رسمی ندارند.
+- The navy blue palette and light theme were selected in the sample interview. Base status tokens are preserved, and every status has a text label.
+- Disputed or questionable records are not removed. Users can change the year and toggle showing only items needing review.
+- Current step details are expanded by default. Preview becomes enabled only after required documents are ready. Optional documents do not block continuation.
+- Plan approval is simulated, and the displayed data and workflows have no official validity.

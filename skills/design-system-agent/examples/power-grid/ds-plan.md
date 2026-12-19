@@ -1,47 +1,47 @@
-# برنامه دیزاین‌سیستم مدیریت حوادث شبکه برق
+# Power Grid Incident Management Design System Plan
 
-**وضعیت برنامه: تأییدشده** · 2026-12-12T09:12:04.955Z · `86fe5d2f77553c52e1349bab549e32a38a6d281ded96d810a354d2100d616c58`
+**Plan Status: Approved** · 2026-12-12T09:12:04.955Z · `86fe5d2f77553c52e1349bab549e32a38a6d281ded96d810a354d2100d616c58`
 
-وضعیت: برنامه تأیید شده و نمونهٔ گالری و بستهٔ مصرفی (`power-grid-plan-v1`) با وضعیت `READY` اعتبارسنجی شده‌اند؛ تأیید نهایی واحد HSE برای استفادهٔ عملیاتی همچنان باز است.
+Status: The plan is approved and the gallery sample and consumer package (`power-grid-plan-v1`) have been validated with status `READY`; final HSE sign-off for operational use remains open.
 
-## تصمیم‌های مصاحبه
-خاکستری صنعتی، رنگ تأکیدی متمایز، گوشه نسبتاً تیز، منوی کناری واکنش‌گرا و تراکم متناسب نقش. گالری چهار الگوی صف، مأموریت، ایمنی و استعلام را پوشش می‌دهد؛ جدول مدیریتی در نسخه اول نمونه گالری ندارد.
+## Interview Decisions
+Industrial gray, distinct accent color, relatively sharp corners, responsive side menu, and role-appropriate density. The gallery covers four patterns—queue, mission, safety, and inquiry; the administrative table does not have a gallery sample in v1.
 
-## امکان‌سنجی تم دوگانه
-قالب گالری و ابزار ساخت، توکن‌های روشن و تیره را جداگانه صادر می‌کنند. برای این نمونه، صف حوادث در تم تیره و نمونه‌های میدان و استعلام در تم روشن نمایش داده می‌شوند. کنتراست و دسترس‌پذیری هر دو تم باید در مرحلهٔ بررسی نهایی تأیید شوند.
+## Dual-Theme Feasibility
+The gallery template and build tool export light and dark tokens separately. For this sample, the incident queue is shown in dark theme and the field and public inquiry samples are shown in light theme. Contrast and accessibility for both themes must be verified in the final review phase.
 
-## ایمنی
-در حضور هر اکیپ فعال عملیات گروهی به طور کامل قفل و اکیپ‌های مانع فهرست می‌شوند. این تصمیم برای نمونه است و تأیید نهایی واحد HSE باز است. رابط یا نمونه جایگزین کنترل ایمنی واقعی نیست.
+## Safety
+When any active crew is present, bulk operations are completely locked and blocking crews are listed. This decision is for the sample, and final HSE approval remains open. A UI or sample does not replace real safety controls.
 
-## منابع و محدودیت
-Product Brief و سند شناخت ورودی هستند، PRD ارائه نشده؛ بررسی اسناد و تصمیم‌های باز پروژه از جمله B-1 و B-3 باید ادامه یابد. کنترل سخت‌افزاری SCADA بیرون دامنه است.
+## Sources & Constraints
+The Product Brief and Discovery document are the inputs; no PRD was provided. Review of open project documents and decisions—including B-1 and B-3—must continue. SCADA hardware control is out of scope.
 
 <!-- coverage-matrix:start -->
-## ماتریس پوشش نیازها
+## Requirements Coverage Matrix
 
-| شناسه نیاز | مرجع بریف | نیاز | پوشش |
+| Requirement ID | Brief Reference | Requirement | Coverage |
 | --- | --- | --- | --- |
-| app-shell | سند شناخت CON-2، CON-3 و CON-6 | پوسته واکنش‌گرا برای محیط‌های دسکتاپ و موبایل | app-shell، AppShell |
-| incident-queue | سند شناخت W-1 و R-1 | نمایش چهار سطح شدت، فیدر، بار، زمان و فیلتر با نشانه غیررنگی | incident-queue، Table، Badge، FilterBar، Search |
-| field-mission | سند شناخت W-2 و CON-3 | مراحل مأموریت با کنترل خوانا و مناسب موبایل و دستکش؛ قابلیت استفاده عملی نیازمند آزمون میدانی است | field-mission، Card، Badge، Button، Stepper |
-| safety-lock | سند شناخت W-3، W-4، R-2 و AMB-2؛ تصمیم کاربر | قفل کامل اقدام گروهی با وجود هر اکیپ فعال و نمایش فهرست اکیپ‌ها؛ تصمیم نهایی HSE باز است | safety-lock، Card، Badge، Checkbox، Button |
-| public-status | سند شناخت W-5 و R-3 | شناسه اشتراک و وضعیت خاموشی؛ زمان نامعلوم بدون عدد ساختگی | public-status، Card، TextField، Badge، Button |
+| app-shell | Discovery CON-2, CON-3, and CON-6 | Responsive shell for desktop and mobile environments | app-shell, AppShell |
+| incident-queue | Discovery W-1 and R-1 | Display four severity levels, feeder, load, duration, and filter with non-color indicators | incident-queue, Table, Badge, FilterBar, Search |
+| field-mission | Discovery W-2 and CON-3 | Mission steps with legible controls suited for mobile and gloved use; operational usability requires field testing | field-mission, Card, Badge, Button, Stepper |
+| safety-lock | Discovery W-3, W-4, R-2, and AMB-2; User Decision | Full lock of bulk action when any active crew exists, listing blocking crews; final HSE decision remains open | safety-lock, Card, Badge, Checkbox, Button |
+| public-status | Discovery W-5 and R-3 | Subscription ID and outage status; unknown restoration time without fabricated numbers | public-status, Card, TextField, Badge, Button |
 <!-- coverage-matrix:end -->
 
 <!-- design-principles:start -->
-## اصول طراحی
+## Design Principles
 
-- **ایمنی روشن:** خطر و محدودیت را با متن و نشانه نیز مشخص کنید (سند شناخت R-1 و R-2)
-- **خوانایی متناسب با محیط:** چیدمان و تراکم را با محیط استفاده هماهنگ کنید (سند شناخت CON-2 و CON-3؛ مصاحبه)
-- **اطلاعات قابل اعتماد:** زمان نامعلوم را صریح اعلام کنید (سند شناخت R-3)
-- **ساختار صنعتی:** از ساختار واضح و گوشه‌های نسبتاً تیز استفاده کنید (مصاحبه مدیر محصول)
+- **Clear Safety:** Communicate hazards and restrictions with text and badges as well (Discovery R-1 and R-2)
+- **Environment-Appropriate Legibility:** Align layout and density with the usage environment (Discovery CON-2 and CON-3; Interview)
+- **Trustworthy Information:** State unknown restoration times explicitly (Discovery R-3)
+- **Industrial Structure:** Use clear structure and relatively sharp corners (Product Manager Interview)
 <!-- design-principles:end -->
 
 <!-- theme-palette:start -->
-## رنگ‌های پیشنهادی هر تم
+## Recommended Theme Colors
 
-| تم | رنگ اصلی | رنگ تأکیدی |
+| Theme | Primary Color | Accent Color |
 | --- | --- | --- |
-| روشن | #0057a3 | #004a8e |
-| تیره | #0057a3 | #004a8e |
+| Light | #0057a3 | #004a8e |
+| Dark | #0057a3 | #004a8e |
 <!-- theme-palette:end -->

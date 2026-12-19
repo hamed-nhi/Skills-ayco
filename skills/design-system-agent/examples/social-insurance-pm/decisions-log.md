@@ -1,15 +1,15 @@
-# تصمیم‌های طراحی
+# Design Decisions
 
-- تصمیم‌های PM دربارهٔ تم رسمی فیروزه‌ای، تراکم متعادل و سه سناریوی آزمایشی در برنامهٔ تأییدشدهٔ مرحلهٔ اول ثبت شده‌اند.
-- در نسخهٔ دوم، نام و Props هفت الگو عمومی شدند. زبان و دادهٔ نمونه، مسیر بین جدول و فرم، قوانین فایل و منطق تغییر وضعیت در گالری نمونه قرار دارند.
-- چیدمان و صفحات مرجع پایه همراه پروژهٔ قابل اجرا در تحویل باقی می‌مانند.
-- در نسخهٔ ۴، تیرگی رنگ تأکید برای تشخیص از رنگ اصلی بیشتر شد. قاب برنامه در کتابخانهٔ مشترک قرار گرفت و گالری نمونهٔ نوار بالا، ناوبری کناری و فوتر اختیاری را نمایش می‌دهد.
-- جداسازی جهت نام توکن‌ها، رنگ‌های متن و وضعیت، منوی فعال، کنترل انتخاب، چیدمان جست‌وجو، تراز متن جدول و تورفتگی جزئیات پرونده در رندر RTL بازبینی شدند.
-- در نسخهٔ ۵، «تلاش دوباره» حالت و محتوای الگو را با هم به «عادی» برمی‌گرداند. همان برنامهٔ مصوب با شناسهٔ تحویل تازه به کار رفته است.
-- در نسخهٔ ۶، نمونه‌های رنگ و متن از مشخصات فنی جدا شدند، فونت پایهٔ پایه به بدنهٔ گالری و قالب اعمال شد و لینک گالری به هدر قالب مرجع منتقل شد. برنامهٔ مصوب و دامنهٔ الگوها همان برنامهٔ قبلی است.
-- در نسخهٔ ۷، چهار اصل از بریف فرضی و پاسخ‌های مصاحبه استخراج شدند. نمونهٔ آزمایشی آن‌ها را با شناسهٔ اجرا و زمان ثبت تأیید برنامه نشان می‌دهد.
-- وضعیت‌های گالری و الگوهای ترکیبی از `StatusBadge` استفاده می‌کنند. قواعد فرم، محرمانگی یادداشت و تراز کنترل‌ها در نمونهٔ اجرایی ثبت و بررسی می‌شوند.
+- PM decisions on the formal teal theme, balanced density, and three pilot scenarios are recorded in the approved Phase 1 plan.
+- In v2, the names and props of seven patterns were generalized. Sample language and data, routing between table and form, file rules, and status transition logic live in the sample gallery.
+- Base layout and reference pages remain in the runnable project deliverable.
+- In v4, accent color darkness was increased to distinguish it from the primary color. The app shell was moved into the shared library, and the gallery demonstrates top bar, side navigation, and optional footer.
+- Isolation of token name direction, text and status colors, active menu, selection controls, search layout, table text alignment, and case details indentation were reviewed in layout rendering.
+- In v5, "Retry" resets both the pattern state and content back to "default". The same approved plan is used with a fresh deliverable ID.
+- In v6, color and typography specimens were separated from technical specifications, the base font was applied to the gallery and starter body, and the gallery link was moved to the reference template header. The approved plan and pattern scope remain unchanged.
+- In v7, four principles were extracted from the hypothetical brief and interview responses. The pilot sample displays them with the run ID and plan approval timestamp.
+- Gallery statuses and composite patterns use `StatusBadge`. Form rules, note confidentiality, and control alignment are recorded and verified in the runnable sample.
 
-## مالکیت و تغییرات
+## Ownership and Changes
 
-در این نمونه داده‌ها و مالکیت محصول فرضی‌اند. در پروژهٔ واقعی مدیر محصول تصمیم‌های مؤثر بر تجربه را تأیید می‌کند و تیم مالک کتابخانه نسخه و قرارداد مصرف را نگهداری می‌کند. تغییر ناسازگار باید در برنامهٔ جدید ثبت و تأیید شود. قبل از حذف API، جایگزین و راه مهاجرت را در راهنمای نسخه منتشر کنید.
+In this sample, data and product ownership are hypothetical. In a real project, the Product Manager approves experience-impacting decisions, and the library owner team maintains versions and the consumer contract. Breaking changes must be recorded and approved in a new plan. Before removing an API, publish the replacement and migration path in the release guide.

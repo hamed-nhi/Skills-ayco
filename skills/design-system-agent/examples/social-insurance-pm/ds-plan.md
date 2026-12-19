@@ -1,58 +1,57 @@
-# برنامهٔ دیزاین‌سیستم خدمات بیمه‌شدگان
+# Member Services Design System Plan
 
-**وضعیت برنامه: تأییدشده** · 2026-12-12T11:39:50.227Z · `9bd616617ff2301a0dfc256fbcd5109ecba76c3319b3f7c7fc1f87ec7e2ab0c9`
+**Plan Status: Approved** · 2026-12-12T11:39:50.227Z · `9bd616617ff2301a0dfc256fbcd5109ecba76c3319b3f7c7fc1f87ec7e2ab0c9`
 
-پایه، پروژه و کاتالوگ پایه است. تم روشن با رنگ اصلی فیروزه‌ای تیره و تراکم متعادل در هر دو پنل انتخاب شد. صفحه‌های مرجع و ورود آموزشی پایه در پروژهٔ اجرایی حفظ می‌شوند.
+The foundation, project, and catalog are the base system. A light theme with a dark teal primary color and balanced density was chosen for both panels. Reference pages and the base pilot entry are preserved in the runnable project.
 
-| سناریوی گالری | تصمیم طراحی |
+| Gallery Scenario | Design Decision |
 | --- | --- |
-| بیمه‌شده مغایرت را پیدا می‌کند و درخواست می‌دهد | فرم مشترک از ردیف سابقه با اطلاعات از پیش پرشده یا از دکمهٔ «درخواست جدید» برای سابقهٔ ثبت‌نشده باز می‌شود. پیش از ارسال، خلاصه نشان داده می‌شود. |
-| بیمه‌شده می‌فهمد چه چیزی کم است | خط زمانی گام جاری و اقدام بعدی را نشان می‌دهد. چک‌لیست مدارک ضروری و اختیاری را جدا می‌کند و خطای هر مدرک را کنار خودش نشان می‌دهد. |
-| کارشناس پرونده را پیدا و بررسی می‌کند | صف فیلترپذیر و قابل جست‌وجوست. پرونده جزئیات و مدارک را یک‌جا نشان می‌دهد. ثبت نتیجه، پیام قابل ارسال به بیمه‌شده را جدا از یادداشت داخلی پیش‌نمایش می‌دهد. |
+| Member finds a discrepancy and submits a request | A shared form opens from a history row with prefilled info, or from the "New Request" button for an unrecorded period. A summary is shown before submission. |
+| Member understands what is missing | The timeline shows the current step and next action. The document checklist separates required from optional items and displays each document's error next to it. |
+| Caseworker finds and reviews a case | The queue is filterable and searchable. The case view displays details and documents together. Recording an outcome previews the message sent to the member separately from the internal note. |
 
-## الگوها و معیار پذیرش
+## Patterns and Acceptance Criteria
 
-- **جدول و خلاصهٔ سابقه، سطح 1.** فیلتر سال و نمایش متنی مغایرت؛ شروع درخواست با ماه و کارگاه از پیش پرشده. حالت‌ها: عادی, بارگذاری یا ارسال, بدون داده, خطا.
-- **ثبت و مرور درخواست مغایرت، سطح 2.** دو نقطهٔ شروع به یک فرم مشترک می‌رسند. ورود عمومی برای سابقهٔ ثبت‌نشده هم کار می‌کند. مرور پیش از ارسال و بازگشت بدون از دست دادن داده‌های نشست آموزشی. حالت‌ها: عادی, بارگذاری یا ارسال, خطا.
-- **چک‌لیست تکمیل مدارک، سطح 2.** موارد ضروری از اختیاری جدا می‌شوند، خطای هر فایل کنار همان مورد دیده می‌شود و موارد پذیرفته‌شده حفظ می‌شوند. ارسال تکمیلی فقط با آماده بودن مدارک ضروری فعال می‌شود. حالت‌ها: عادی, بارگذاری یا ارسال, بدون داده, خطا.
-- **خط زمانی و اقدام بعدی، سطح 1.** گام جاری، تاریخ شمسی و توضیح قابل فهم به بیمه‌شده نشان داده می‌شود. هنگام نیاز به مدرک، اقدام اصلی به چک‌لیست می‌رسد. حالت‌ها: عادی, بارگذاری یا ارسال, بدون داده, خطا.
-- **صف بررسی کارشناسان، سطح 1.** جست‌وجو با کد پیگیری و فیلتر وضعیت؛ ترتیب اولیه قدیمی‌ترین درخواست‌های باز، با امکان تغییر ترتیب. انتخاب هر ردیف جزئیات همان پرونده را باز می‌کند. حالت‌ها: عادی, بارگذاری یا ارسال, بدون داده, خطا.
-- **خلاصهٔ پرونده و مدارک، سطح 1.** درخواست، وضعیت مدارک و یادداشت داخلی را در بخش‌های مجزا نشان می‌دهد. خلاصهٔ وضعیت در ابتدای الگو دیده می‌شود. حالت‌ها: عادی, بارگذاری یا ارسال, بدون داده, خطا.
-- **ثبت نتیجهٔ بررسی، سطح 2.** کارشناس درخواست تکمیل، تأیید یا رد را انتخاب می‌کند. پیش‌نمایش، متن ارسالی به بیمه‌شده را جدا از یادداشت داخلی نشان می‌دهد؛ رد نیاز به دلیل و درخواست تکمیل نیاز به موارد موردنیاز دارد. حالت‌ها: عادی, بارگذاری یا ارسال, خطا.
+- **History Table & Summary, Tier 1.** Year filter and text discrepancy display; initiate request with prefilled month and employer. States: default, loading or submitting, empty, error.
+- **Discrepancy Intake & Review Form, Tier 2.** Two entry points converge on one shared form. General entry also works for unrecorded history. Review before submit and go back without losing pilot session data. States: default, loading or submitting, error.
+- **Document Completion Checklist, Tier 2.** Required items are separated from optional ones, per-file errors appear next to the item, and accepted items are preserved. Supplementary submission is enabled only when required documents are ready. States: default, loading or submitting, empty, error.
+- **Timeline & Next Action, Tier 1.** Current step, Jalali date, and plain-language explanation are shown to the member. When documents are needed, the primary action links to the checklist. States: default, loading or submitting, empty, error.
+- **Caseworker Review Queue, Tier 1.** Search by tracking code and status filter; default sort is oldest open requests first, with sort switching. Selecting any row opens that case's details. States: default, loading or submitting, empty, error.
+- **Case & Document Summary, Tier 1.** Displays request, document statuses, and internal note in separate sections. Status summary appears at the top of the pattern. States: default, loading or submitting, empty, error.
+- **Review Outcome Composer, Tier 2.** Caseworker selects Request Completion, Approve, or Reject. Preview shows the message to the member separately from the internal note; rejection requires a reason, and completion request requires specifying needed items. States: default, loading or submitting, error.
 
-نشان وضعیت همیشه متن دارد. گالری استفاده با صفحه‌کلید و نمایش باریک روی موبایل را برای مشاهده ارائه می‌کند. داده، پرونده، شناسه و مدارک نمونه‌اند و قواعد قانونی یا اتصال واقعی سرویس‌ها در این مرحله پیاده‌سازی نمی‌شوند. پس از تأیید، خروجی شامل گالری، برنامهٔ اجرایی پایه و بستهٔ قابل مصرف برای ایجنت UI/UX خواهد بود.
+Status badges always include text. The gallery provides keyboard navigation and a narrow mobile preview for inspection. Data, cases, IDs, and documents are samples; legal rules and live service connections are not implemented at this stage. Upon approval, deliverables include the gallery, runnable base app, and consumer package for the UI/UX agent.
 
-
-نسخهٔ ۱۱ تأمین اجتماعی (schema نسخهٔ ۴). گالری در `/` و `/gallery` قرار دارد و قالب مرجع از `/starter` باز می‌شود. در گالری هر الگو انتخاب حالت و نمای مقایسه دارد.
+Social Insurance v11 (schema v4). The gallery is at `/` and `/gallery`, and the reference template opens at `/starter`. Every pattern in the gallery has a state selector and comparison view.
 
 <!-- theme-palette:start -->
-## رنگ‌های پیشنهادی هر تم
+## Recommended Theme Colors
 
-| تم | رنگ اصلی | رنگ تأکیدی |
+| Theme | Primary Color | Accent Color |
 | --- | --- | --- |
-| روشن | #196d73 | #08434a |
+| Light | #196d73 | #08434a |
 <!-- theme-palette:end -->
 
 <!-- coverage-matrix:start -->
-## ماتریس پوشش نیازها
+## Requirements Coverage Matrix
 
-| شناسه نیاز | مرجع بریف | نیاز | پوشش |
+| Requirement ID | Brief Reference | Requirement | Coverage |
 | --- | --- | --- | --- |
-| app-shell | Product Brief، نیازهای نقش‌ها و پنل‌ها | پوستهٔ عمومی با هدر و ناوبری سازگار با نقش و عرض صفحه. | app-shell |
-| insurance-history | examples/social-insurance-pm/product-brief.md | فیلتر سال و نمایش متنی مغایرت؛ شروع درخواست با ماه و کارگاه از پیش پرشده. | insurance-history |
-| discrepancy-intake | examples/social-insurance-pm/product-brief.md | دو نقطهٔ شروع به یک فرم مشترک می‌رسند. ورود عمومی برای سابقهٔ ثبت‌نشده هم کار می‌کند. مرور پیش از ارسال و بازگشت بدون از دست دادن داده‌های نشست آموزشی. | discrepancy-intake |
-| document-completion | examples/social-insurance-pm/product-brief.md | موارد ضروری از اختیاری جدا می‌شوند، خطای هر فایل کنار همان مورد دیده می‌شود و موارد پذیرفته‌شده حفظ می‌شوند. ارسال تکمیلی فقط با آماده بودن مدارک ضروری فعال می‌شود. | document-completion |
-| request-timeline | examples/social-insurance-pm/product-brief.md | گام جاری، تاریخ شمسی و توضیح قابل فهم به بیمه‌شده نشان داده می‌شود. هنگام نیاز به مدرک، اقدام اصلی به چک‌لیست می‌رسد. | request-timeline |
-| review-work-queue | examples/social-insurance-pm/product-brief.md | جست‌وجو با کد پیگیری و فیلتر وضعیت؛ ترتیب اولیه قدیمی‌ترین درخواست‌های باز، با امکان تغییر ترتیب. انتخاب هر ردیف جزئیات همان پرونده را باز می‌کند. | review-work-queue |
-| case-review | examples/social-insurance-pm/product-brief.md | درخواست، وضعیت مدارک و یادداشت داخلی را در بخش‌های مجزا نشان می‌دهد. خلاصهٔ وضعیت در ابتدای الگو دیده می‌شود. | case-review |
-| review-outcome | examples/social-insurance-pm/product-brief.md | کارشناس درخواست تکمیل، تأیید یا رد را انتخاب می‌کند. پیش‌نمایش، متن ارسالی به بیمه‌شده را جدا از یادداشت داخلی نشان می‌دهد؛ رد نیاز به دلیل و درخواست تکمیل نیاز به موارد موردنیاز دارد. | review-outcome |
+| app-shell | Product Brief, role and panel needs | General shell with header and navigation adapted to role and viewport width. | app-shell |
+| insurance-history | examples/social-insurance-pm/product-brief.md | Year filter and text discrepancy display; initiate request with prefilled month and employer. | insurance-history |
+| discrepancy-intake | examples/social-insurance-pm/product-brief.md | Two entry points converge on one shared form. General entry also works for unrecorded history. Review before submit and go back without losing pilot session data. | discrepancy-intake |
+| document-completion | examples/social-insurance-pm/product-brief.md | Required items are separated from optional ones, per-file errors appear next to the item, and accepted items are preserved. Supplementary submission is enabled only when required documents are ready. | document-completion |
+| request-timeline | examples/social-insurance-pm/product-brief.md | Current step, Jalali date, and plain-language explanation are shown to the member. When documents are needed, the primary action links to the checklist. | request-timeline |
+| review-work-queue | examples/social-insurance-pm/product-brief.md | Search by tracking code and status filter; default sort is oldest open requests first, with sort switching. Selecting any row opens that case's details. | review-work-queue |
+| case-review | examples/social-insurance-pm/product-brief.md | Displays request, document statuses, and internal note in separate sections. Status summary appears at the top of the pattern. | case-review |
+| review-outcome | examples/social-insurance-pm/product-brief.md | Caseworker selects Request Completion, Approve, or Reject. Preview shows the message to the member separately from the internal note; rejection requires a reason, and completion request requires specifying needed items. | review-outcome |
 <!-- coverage-matrix:end -->
 
 <!-- design-principles:start -->
-## اصول طراحی
+## Design Principles
 
-- **شفافیت اقدام بعدی:** در هر وضعیت، اقدام بعدی بیمه‌شده را روشن نمایش دهید. (بریف فرضی، خواندن وضعیت و تکمیل مدارک)
-- **تفکیک یادداشت داخلی:** یادداشت داخلی کارشناس را از پیام قابل مشاهدهٔ بیمه‌شده جدا کنید. (بریف فرضی، وظایف میز کار کارشناس)
-- **مرور پیش از ثبت:** پیش از ثبت نهایی، امکان مرور و اصلاح اطلاعات را فراهم کنید. (بریف فرضی، گزارش مغایرت سابقه)
-- **تراکم متعادل و خوانا:** خوانایی و یافتن پرونده را با تراکم متعادل حفظ کنید. (مصاحبهٔ مدیر محصول، تراکم هر دو پنل و شیوهٔ کار صف)
+- **Next Action Clarity:** In every status, clearly display the member's next action. (Hypothetical brief, reading status and completing documents)
+- **Internal Note Separation:** Keep the caseworker's internal note separate from the member-visible message. (Hypothetical brief, caseworker workbench tasks)
+- **Review Before Submit:** Provide an opportunity to review and edit information before final submission. (Hypothetical brief, contribution discrepancy report)
+- **Balanced & Readable Density:** Preserve readability and case discovery with balanced density. (PM interview, density for both panels and queue workflow)
 <!-- design-principles:end -->

@@ -2,8 +2,8 @@
   "schemaVersion": 4,
   "project": {
     "slug": "power-grid",
-    "displayName": "مدیریت حوادث شبکه برق",
-    "subtitle": "دیسپاچینگ، عملیات میدانی و استعلام خاموشی"
+    "displayName": "Power Grid Incident Management",
+    "subtitle": "Dispatching, Field Operations, and Outage Inquiry"
   },
   "runId": "power-grid-plan-v1",
   "designSystem": "core",

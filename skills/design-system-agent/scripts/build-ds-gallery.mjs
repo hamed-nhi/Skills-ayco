@@ -121,7 +121,7 @@ try {
   await writeFile(path.join(app, "page.tsx"), 'export { default } from "./gallery/page";\n');
   const layoutFile = path.join(app, "layout.tsx");
   const layoutText = await readFile(layoutFile, "utf8");
-  await writeFile(layoutFile, 'import identity from "./identity.json";\n' + layoutText.replace(/title: \{ default: .*? \},/, "title: identity.displayName,").replace('description: "پروژهٔ پایه"', "description: identity.subtitle"));
+  await writeFile(layoutFile, 'import identity from "./identity.json";\n' + layoutText.replace(/title: \{ default: .*? \},/, "title: identity.displayName,").replace('description: "Starter Project"', "description: identity.subtitle"));
   const galleryRoute = path.join(gallery, "src", "app", "gallery");
   await cp(path.join(root, "templates", "ds-gallery", "src", "app", "gallery"), galleryRoute, { recursive: true });
   await cp(path.join(authored, "showcases.tsx"), path.join(galleryRoute, "showcases.tsx"));

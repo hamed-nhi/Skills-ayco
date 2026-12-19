@@ -59,7 +59,7 @@ export function Dropdown({
   searchable = false,
   searchValue,
   onSearchChange,
-  searchLabel = "جستجو",
+  searchLabel = "Search",
   screen = "desktop",
   className,
   children,

@@ -34,8 +34,8 @@ export function PrefillReviewForm<T extends Values>({ initialValues, fields, lab
   return (
     <div className={styles.stack}>
       <Stepper aria-label={labels.steps}>
-        <StepperItem label="۱" title={labels.edit} status={stage === "edit" ? "current" : "completed"} />
-        <StepperItem label="۲" title={labels.review} status={stage === "edit" ? "upcoming" : stage === "review" ? "current" : "completed"} />
+        <StepperItem label="1" title={labels.edit} status={stage === "edit" ? "current" : "completed"} />
+        <StepperItem label="2" title={labels.review} status={stage === "edit" ? "upcoming" : stage === "review" ? "current" : "completed"} />
       </Stepper>
       {stage === "edit" && <form className={styles.stack} onSubmit={(event) => {
         event.preventDefault();

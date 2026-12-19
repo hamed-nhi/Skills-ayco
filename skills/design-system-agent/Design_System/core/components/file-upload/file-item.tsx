@@ -43,9 +43,9 @@ export type FileItemErrorProps = FileItemShared & {
 export type FileItemProps = FileItemUploadedProps | FileItemUploadingProps | FileItemErrorProps;
 
 const STATUS_LABEL = {
-  uploading: "در حال بارگزاری",
-  uploaded: "بارگزاری شده",
-  error: "خطا در بارگزاری",
+  uploading: "Uploading",
+  uploaded: "Uploaded",
+  error: "Upload error",
 } as const;
 
 export function FileItem(props: FileItemProps) {
@@ -75,7 +75,7 @@ export function FileItem(props: FileItemProps) {
       <TwotoneInfoCircle />
     );
   const retryAriaLabel =
-    props.status === "error" ? (props.retryAriaLabel ?? "تلاش دوباره") : undefined;
+    props.status === "error" ? (props.retryAriaLabel ?? "Retry") : undefined;
   const onRetry = props.status === "error" ? props.onRetry : undefined;
 
   return (

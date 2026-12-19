@@ -55,7 +55,7 @@ Once the PM responds to Step A:
 - Cross-check their answers against the `Product Brief`, supplementary documents, and catalog constraints.
 - If any contradiction exists across documents (e.g., Brief vs. Discovery/PRD/Backlog), surface it explicitly, ask the PM to resolve it, and record both citations and the resolution under `conflicts`.
 - If any ambiguity or missing constraint remains, ask **one focused, non-technical question at a time** framed in product/UX outcomes until all open decisions are resolved.
-- **Delegation Rule:** If the PM explicitly delegates a decision (e.g., *"you decide"* / «واگذار به ایجنت»), propose a concrete justified default, record it in `discoverySummary.followUps` and `decisions-log.md`, and highlight it in the Phase 1 approval summary for explicit sign-off.
+- **Delegation Rule:** If the PM explicitly delegates a decision (e.g., *"you decide"* / *"delegate to agent"*), propose a concrete justified default, record it in `discoverySummary.followUps` and `decisions-log.md`, and highlight it in the Phase 1 approval summary for explicit sign-off.
 - **No Silent Assumptions & Strict Scope:** Never fabricate a default for an unasked dimension, and never ask out-of-scope product-backlog or business-logic questions that belong to the PM or UI/UX phase.
 
 ### Discovery → Output Traceability Contract
@@ -90,10 +90,10 @@ Every PM answer and resolved conflict **must** materialize in concrete downstrea
 
 ## 6. Copy Tone, Guidelines & Gallery Quality Contract
 
-### A. Persian Copy Tone & Guideline Deduplication
-- **Consistent Polite Formal Plural Imperatives:** Write ALL `designPrinciples` and `usageGuidelines` (`do` and `avoid`) using consistent polite formal Persian plural imperatives (e.g., «مشخص کنید»، «نمایش دهید»، «قرار ندهید»، «فعال نکنید»).
-- **Complete Verb Phrases on Both Sides:** Every `do` AND every `avoid` entry in `usageGuidelines` MUST be a complete imperative sentence ending in a verb—never a bare noun phrase (e.g., write «زمان بازگشت تأییدنشده را قطعی اعلام نکنید», NOT «نمایش زمان ساختگی»; never «تکیه صرف بر رنگ»).
-- **Deduplicate Against Universal Core Guidelines:** The gallery always renders two universal core guidelines: «سلسله‌مراتب دکمه‌ها» and «وضعیت و بازخورد» (which already covers not relying solely on color). Do **NOT** generate a dynamic `usageGuidelines` entry that repeats "تکیه صرف بر رنگ" or button hierarchy; instead surface distinct, project-specific rules (e.g., safety lock clarity, unknown-time transparency, outdoor/night readability).
+### A. Copy Tone & Guideline Deduplication
+- **Consistent Polite Formal Plural Imperatives:** Write ALL `designPrinciples` and `usageGuidelines` (`do` and `avoid`) using consistent, polite formal imperative phrasing (e.g., "Specify...", "Display...", "Do not place...", "Do not enable...").
+- **Complete Verb Phrases on Both Sides:** Every `do` AND every `avoid` entry in `usageGuidelines` MUST be a complete imperative sentence starting with a verb—never a bare noun phrase (e.g., write "Do not announce an unconfirmed recovery time as final", NOT "Displaying placeholder time"; never "Relying solely on color").
+- **Deduplicate Against Universal Core Guidelines:** The gallery always renders two universal core guidelines: "Button Hierarchy" and "Status & Feedback" (which already covers not relying solely on color). Do **NOT** generate a dynamic `usageGuidelines` entry that repeats "relying solely on color" or button hierarchy; instead surface distinct, project-specific rules (e.g., safety lock clarity, unknown-time transparency, outdoor/night readability).
 
 ### B. Binding Gallery, RTL & Mobile (`390px`) Quality Rules
 - **Standard Scope Map + Five Gallery Sections in Exact Order:**
@@ -105,7 +105,7 @@ Every PM answer and resolved conflict **must** materialize in concrete downstrea
   5. Usage guidelines (`guidelines`) — universal core rules plus deduplicated project-specific Do/Don't cards with semantic tint, border, vector mark, and complete verb phrases.
 - **Catalog Primitives & Logical CSS Only:** Use active catalog primitives for every interactive control in `authored/` (no raw `<button>`, `<input>`, `<select>`, `<textarea>`, `<a>`). Use catalog CSS tokens for colors (no literal hex/rgb/named colors) and logical CSS properties for direction (no physical `left`/`right` or `text-align: left|right`).
 - **RTL & Directional Accuracy:**
-  - In RTL `Pagination`, `صفحه قبل` (previous) places a right-pointing arrow (`→`) on its outer right edge, and `صفحه بعد` (next) places a left-pointing arrow (`←`) on its outer left edge.
+  - In RTL `Pagination`, `Previous page` places a right-pointing arrow (`→`) on its outer right edge, and `Next page` places a left-pointing arrow (`←`) on its outer left edge.
   - Align text columns and definition values at inline-start, precede RTL status labels with their icon, reset definition margins, use Persian numerals with `data-ds-step-number` + `<bdi>` for Persian step captions, and keep internal notes visually distinct with an icon, tinted surface, and explicit audience text.
 - **Control Geometry & Mobile (`390px`) Hygiene:**
   - Group comparable controls with `data-ds-control-row` (and `data-ds-control-row="catalog-button"` when pairing an input with a catalog `Button`), matching heights/alignment without altering the catalog Button's padding/height. Place textareas in full-width rows.

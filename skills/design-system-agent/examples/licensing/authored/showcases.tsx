@@ -4,14 +4,14 @@ import { BulkReferral, QueueTable } from "@/design-system/patterns";
 import type { Showcase } from "./page";
 
 const rows = [
-  { id: "permit-a", title: "مجوز تأسیس مرکز", pending: true },
-  { id: "permit-b", title: "تمدید پروانه", pending: false },
+  { id: "permit-a", title: "Facility Establishment Permit", pending: true },
+  { id: "permit-b", title: "License Renewal", pending: false },
 ];
 
 export const showcases = [
   {
     id: "queue-table",
-    title: "جدول فیلترپذیر صف",
+    title: "Filterable Queue Table",
     states: {
       default: <QueueTable rows={rows} state="default" />,
       loading: <QueueTable rows={[]} state="loading" />,
@@ -21,7 +21,7 @@ export const showcases = [
   },
   {
     id: "bulk-referral",
-    title: "ارجاع گروهی",
+    title: "Bulk Assignment",
     states: {
       default: <BulkReferral rows={rows} state="default" onRefer={(ids) => ids.filter((id) => id === "permit-b")} />,
       loading: <BulkReferral rows={[]} state="loading" onRefer={() => []} />,

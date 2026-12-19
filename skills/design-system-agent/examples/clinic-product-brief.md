@@ -1,7 +1,7 @@
-# سلامت‌یار — معرفی محصول
+# SalamatYar — Product Brief
 
-سلامت‌یار سامانهٔ تحت وب فارسی و راست‌به‌چپ برای پذیرش، نوبت‌دهی، پروندهٔ سلامت و امور مالی کلینیک‌های سرپایی است. کاربران اصلی، منشی‌های پذیرش و پزشکان هستند. منشی بیشتر روز پشت رایانهٔ رومیزی کار می‌کند و باید هنگام شلوغی بتواند وضعیت بیماران را سریع بخواند و زمان آزاد پزشک را تشخیص دهد.
+SalamatYar is a web-based clinic management system for reception, appointment scheduling, health records, and billing in outpatient clinics. The primary users are receptionists and physicians. Receptionists spend most of the day at a desktop computer and need to quickly scan patient statuses and identify available physician time slots during busy hours.
 
-صف پذیرش باید وضعیت و زمان نوبت را به‌شکل قابل اسکن نشان دهد. زمان‌های نوبت باید به‌وضوح به سه وضعیت آزاد، رزروشده و انتخاب‌شده قابل تفکیک باشند. برای این دو الگو حالت‌های عادی، بارگذاری، بدون داده و خطا لازم است. رنگ به‌تنهایی نباید وضعیت را منتقل کند و انتخاب با صفحه‌کلید باید ممکن باشد.
+The reception queue must display appointment status and time in a scannable format. Appointment slots must be clearly distinguishable across three states: available, booked, and selected. Both patterns require default, loading, empty, and error states. Color alone must not convey status, and keyboard selection must be supported.
 
-این تحویل فقط الگوهای تکرارپذیر و تم محصول را پوشش می‌دهد. داده‌های گالری ساختگی‌اند و به سامانهٔ درمانی یا سرویس پیامک متصل نیستند.
+This deliverable covers only reusable patterns and the product theme. Gallery data is mock data and is not connected to any clinical system or SMS service.

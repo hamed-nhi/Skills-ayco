@@ -10,7 +10,7 @@ export function BlockedAction({ state, copy, onRetry, blockers, label, actionLab
   if (state !== "default") return <PatternFeedback {...{state,copy,onRetry}} />;
   return <div className={styles.blockedPanel}>
     <h4>{label}</h4>
-    <StatusBadge tone={blockers.length ? "danger" : "success"}>{blockers.length ? "اقدام قفل است" : "مانعی ثبت نشده است"}</StatusBadge>
+    <StatusBadge tone={blockers.length ? "danger" : "success"}>{blockers.length ? "Action Locked" : "No Blockers Recorded"}</StatusBadge>
     <ul className={styles.blockedList}>{blockers.map((item,index)=><li key={index}>{item}</li>)}</ul>
     <div className={styles.blockedChecklist}>{checklist.map(item=><CheckboxField key={item} label={item} disabled />)}</div>
     <Button disabled={blockers.length > 0}>{actionLabel}</Button>

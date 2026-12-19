@@ -86,7 +86,7 @@ export function ToastItem({ toast, onDismiss }: ToastItemProps) {
       <button
         type="button"
         onClick={() => onDismiss(toast.id)}
-        aria-label="بستن اعلان"
+        aria-label="Dismiss notification"
         className="shrink-0 cursor-pointer rounded-md p-1 text-text-muted transition-colors hover:bg-surface-hover hover:text-text-primary"
       >
         <XIcon className="h-3.5 w-3.5" weight="bold" />

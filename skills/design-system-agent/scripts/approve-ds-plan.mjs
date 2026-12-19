@@ -15,11 +15,11 @@ try {
   }
   const markdown = path.join(path.dirname(file), "ds-plan.md");
   const current = await readFile(markdown, "utf8").catch(error => {
-    if (error.code === "ENOENT") return "# برنامهٔ دیزاین‌سیستم\n";
+    if (error.code === "ENOENT") return "# Design System Plan\n";
     throw error;
   });
-  const status = `**وضعیت برنامه: تأییدشده** · ${plan.approval.approvedAt} · \`${plan.approval.planHash}\``;
-  const content = current.replace(/^(?:\*\*وضعیت برنامه:[^\r\n]*?\*\*|وضعیت برنامه:|وضعیت برنامه در بخش `approval`).*\r?\n(?:\r?\n)?/mu, "");
+  const status = `**Plan Status: Approved** · ${plan.approval.approvedAt} · \`${plan.approval.planHash}\``;
+  const content = current.replace(/^(?:\*\*Plan Status:[^\r\n]*?\*\*|Plan Status:|Plan status in `approval` section).*\r?\n(?:\r?\n)?/imu, "");
   const headingEnd = content.startsWith("# ") ? (content.indexOf("\n") + 1 || content.length) : 0;
   await writeFile(markdown, content.slice(0, headingEnd).trimEnd() + (headingEnd ? "\n\n" : "") + status + "\n\n" + content.slice(headingEnd).trimStart());
   console.log(`Approved ${plan.project.slug ?? plan.project} ${plan.approval.planHash}`);

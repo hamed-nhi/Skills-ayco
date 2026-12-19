@@ -30,7 +30,7 @@ export function ToastViewport({ className, children, ...rest }: ToastViewportPro
   const classNames = className ? `${styles.viewport ?? ""} ${className}` : styles.viewport;
 
   return (
-    <div {...rest} className={classNames} role="region" aria-label="اعلان‌ها">
+    <div {...rest} className={classNames} role="region" aria-label="Notifications">
       {children}
     </div>
   );

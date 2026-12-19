@@ -1,23 +1,24 @@
 # ==============================================================================
 # Architecture Structural Model — Single Source of Truth (Template v3)
 # ==============================================================================
-# این فایل تنها منبع حقیقت ساختاری کلان (SSOT) محصول است: ماژول‌ها، مرزهای صریح،
-# Sliceها، موجودیت‌ها، روابط Context Map، ماشین‌های وضعیت، FKها، هاست‌ها
-# (شامل inProcessModules)، یکپارچگی‌های خروجی، مرزهای امنیت، زیرساخت و ADRها.
+# This file is the single macro-structural source of truth (SSOT) of the
+# product: modules, explicit boundaries, Slices, entities, Context Map
+# relationships, state machines, FKs, hosts (including inProcessModules),
+# outbound integrations, security boundaries, infrastructure, and ADRs.
 #
-# قواعد کلیدی نسخهٔ ۳:
-#   - معماری کل محصول یک‌باره و کلان بسته می‌شود (بدون طراحی Incremental).
-#   - وجود کلید `plannedDependencies` یا وضعیت `Candidate` خطای اعتبارسنجی است.
-#   - قبل از Commit باید با `scripts/validate_model.py --strict` بدون خطا و هشدار پاس شود.
-#   - فایل‌های `src-tree.md`، `scaffold-commands.md`، `features/*.md` و `README.md`
-#     به‌صورت ۱۰۰٪ خودکار با `--render` از همین فایل تولید می‌شوند.
+# Key rules of v3:
+#   - The entire product architecture is locked in all at once (no Incremental design).
+#   - Presence of `plannedDependencies` or `status: Candidate` is a validation error.
+#   - Before Commit, it must pass `scripts/validate_model.py --strict` with zero errors and warnings.
+#   - `src-tree.md`, `scaffold-commands.md`, `features/*.md`, and `README.md`
+#     are 100% auto-generated from this file via `--render`.
 # ==============================================================================
 
 meta:
-  solution: ExampleSolution              # شناسهٔ منطقی پروژه (PascalCase)؛ مسیر پکیج در Python به‌شکل snake_case
-  projectSlug: example-solution          # نام پوشه زیر output/<projectSlug>/
-  profile: python-fastapi-modular-vsa            # شناسهٔ پروفایل سبک در پوشهٔ profiles/
-  mode: macro-foundation                 # طراحی کلان یک‌باره در ابتدای پروژه
+  solution: ExampleSolution              # Logical project ID (PascalCase); Python package path is snake_case
+  projectSlug: example-solution          # Folder name under output/<projectSlug>/
+  profile: python-fastapi-modular-vsa    # Style profile ID in profiles/
+  mode: macro-foundation                 # One-shot macro design at project inception
   version: "1.0.0"
   updated: "2026-01-01"
   outputPath: "output/example-solution/docs/architecture/"
@@ -25,47 +26,47 @@ meta:
 hosts:
   - name: api
     kind: api                            # api | edge | worker | migrator
-    description: "هاست اصلی API برای پنل کاربران"
+    description: "Primary API host for the user portal"
     modules: [Catalog, Orders]
   - name: edge_api
     kind: edge
-    description: "هاست لبه برای دریافت درخواست‌های سامانه‌های شریک بیرونی"
+    description: "Edge host for receiving requests from external partner systems"
     modules: [PartnerGateway]
-    inProcessModules: [Catalog, Orders]  # ماژول‌های دامنه‌ای که ماژول Edge به‌صورت sync در همین فرایند صدا می‌زند
+    inProcessModules: [Catalog, Orders]  # Domain modules called synchronously in-process by the Edge module
   - name: worker
     kind: worker
-    description: "پردازش پس‌زمینه و توزیع Outbox"
+    description: "Background processing and Outbox dispatch"
     modules: [Orders]
   - name: migrator
     kind: migrator
-    description: "اجرای ترتیبی migrationها طبق لایهٔ توپولوژیک"
+    description: "Sequential migration execution ordered by topological layer"
     modules: [Catalog, Orders]
 
 modules:
   - name: Catalog
-    faName: "کاتالوگ اقلام"
-    status: Confirmed                    # در نسخهٔ نهایی فقط Confirmed مجاز است (Provisional صرفاً با --allow-draft)
+    faName: "Item Catalog"
+    status: Confirmed                    # In final version only Confirmed is allowed (Provisional only with --allow-draft)
     subdomain: supporting                # core | supporting | generic
     layer: 1
-    purpose: "تعریف، نگهداری و ارائهٔ اقلام کاتالوگ"
+    purpose: "Define, maintain, and provide catalog items"
     boundaries:
       owns:
-        - "ثبت، نگهداری و ارائهٔ مشخصات اقلام کاتالوگ"
-        - "تضمین یکتایی کد قلم و وضعیت فعال‌سازی"
+        - "Registering, maintaining, and serving catalog item specifications"
+        - "Guaranteeing item code uniqueness and activation status"
       excludes:
-        - "ثبت سفارش و پیگیری چرخهٔ عمر سفارش (بر عهدهٔ Orders)"
-        - "ترجمهٔ قرارداد نسخه‌دار شرکای بیرونی (بر عهدهٔ PartnerGateway)"
+        - "Order placement and order lifecycle tracking (owned by Orders)"
+        - "Translating versioned external partner contracts (owned by PartnerGateway)"
       invariants:
-        - "کد هر قلم کاتالوگ در کل سامانه یکتا است"
+        - "Each catalog item code is unique across the entire system"
       allowedCallers:
-        - "api (کاربر پنل)"
-        - "Orders (از طریق CatalogQueries)"
-        - "PartnerGateway (از طریق CatalogQueries)"
+        - "api (portal user)"
+        - "Orders (via CatalogQueries)"
+        - "PartnerGateway (via CatalogQueries)"
     dataOwning: true
-    schema: catalog                      # اجباری برای dataOwning=true؛ باید snake_case نام ماژول باشد
+    schema: catalog                      # Required for dataOwning=true; must be snake_case of module name
     isEdge: false
-    exposesContracts: true               # فقط اگر مصرف‌کننده دارد (Consumer-driven)
-    blockingQuestions: []                # شناسه‌های Q-XXX باز Blocking (اگر پر باشد، Confirmed خطا می‌دهد)
+    exposesContracts: true               # Only if it has consumers (Consumer-driven)
+    blockingQuestions: []                # Open blocking Q-XXX IDs (if non-empty, Confirmed causes an error)
     contracts:
       facade: CatalogQueries
       commands: []
@@ -78,43 +79,43 @@ modules:
         table: catalog_items
         kind: AggregateRoot              # AggregateRoot | Entity | Outbox | AuditLedger | ReadModel
         status: Confirmed
-        description: "قلم کاتالوگ با کد یکتا و وضعیت فعال‌سازی"
+        description: "Catalog item with unique code and activation status"
         sources: [Brief#2, PITCH-001]
     slices:
       - name: RegisterCatalogItem
         type: command                    # command | read | edge
-        actor: "کاربر پنل"
-        summary: "ثبت قلم جدید در کاتالوگ با بررسی یکتایی کد"
+        actor: "Portal User"
+        summary: "Register a new catalog item while enforcing code uniqueness"
         status: Confirmed
         traces: [Brief#2, PITCH-001]
       - name: GetCatalogItem
         type: read
-        actor: "کاربر پنل"
-        summary: "دریافت جزئیات یک قلم کاتالوگ"
+        actor: "Portal User"
+        summary: "Retrieve details of a catalog item"
         status: Confirmed
         traces: [Brief#2, PITCH-001]
     sources: [Brief#2, PITCH-001]
 
   - name: Orders
-    faName: "سفارش‌ها"
+    faName: "Orders"
     status: Confirmed
     subdomain: core
     layer: 2
-    purpose: "ثبت و مدیریت چرخهٔ عمر سفارش کاربران و شرکا"
+    purpose: "Place and manage order lifecycles for users and partners"
     boundaries:
       owns:
-        - "ثبت، پردازش، ارسال و لغو سفارش"
-        - "مدیریت کامل State Machine چرخهٔ عمر سفارش و Outbox رخدادها"
+        - "Submitting, processing, shipping, and cancelling orders"
+        - "Full management of the Order lifecycle State Machine and event Outbox"
       excludes:
-        - "تعریف یا ویرایش مشخصات اقلام کاتالوگ (بر عهدهٔ Catalog)"
-        - "اعتبارسنجی گواهی/امضا و ترجمهٔ قرارداد بیرونی شریک (بر عهدهٔ PartnerGateway)"
+        - "Defining or editing catalog item specifications (owned by Catalog)"
+        - "Validating partner certificates/signatures and translating external partner contracts (owned by PartnerGateway)"
       invariants:
-        - "سفارش فقط برای قلم معتبر و فعال کاتالوگ ثبت می‌شود"
-        - "گذار وضعیت سفارش صرفاً مطابق جدول گذار OrderLifecycle مجاز است"
+        - "An order can only be placed for a valid and active catalog item"
+        - "Order state transitions are only permitted according to the OrderLifecycle transition table"
       allowedCallers:
-        - "api (کاربر پنل)"
-        - "worker (توزیع Outbox)"
-        - "PartnerGateway (از طریق OrderCommands)"
+        - "api (portal user)"
+        - "worker (Outbox dispatch)"
+        - "PartnerGateway (via OrderCommands)"
     dataOwning: true
     schema: orders
     isEdge: false
@@ -129,95 +130,95 @@ modules:
     outboundIntegrations:
       - target: "ShippingCarrierApi"
         protocol: "HTTPS / JSON"
-        purpose: "ارسال اطلاعات مرسوله پس از تکمیل سفارش"
+        purpose: "Send shipment details after order completion"
     entities:
       - name: Order
         table: orders
         kind: AggregateRoot
         status: Confirmed
-        description: "سفارش ثبت‌شده برای یک قلم کاتالوگ با ماشین وضعیت صریح"
+        description: "Order placed for a catalog item with an explicit state machine"
         sources: [Brief#3, PITCH-001]
       - name: OrdersOutboxMessage
         table: outbox_messages
         kind: Outbox
         status: Confirmed
-        description: "صف اتمیک انتشار رخدادهای سفارش"
+        description: "Atomic queue for publishing order events"
         sources: [ADR-0001]
     slices:
       - name: SubmitOrder
         type: command
-        actor: "کاربر پنل"
-        summary: "بررسی موجودیت قلم از طریق کاتالوگ و ثبت سفارش به‌همراه outbox"
+        actor: "Portal User"
+        summary: "Verify item availability via Catalog and submit order along with outbox"
         status: Confirmed
         traces: [Brief#3, PITCH-001]
       - name: SubmitPartnerOrder
-        type: edge                       # بدون delivery/؛ فقط از طریق OrderCommands توسط ماژول Edge صدا زده می‌شود
+        type: edge                       # No delivery/; called only via OrderCommands by the Edge module
         actor: "PartnerGateway"
-        summary: "ثبت سفارش دریافتی از شریک بیرونی پس از ترجمهٔ ACL"
+        summary: "Submit an order received from an external partner after ACL translation"
         status: Confirmed
         traces: [Discovery#3.2, PITCH-001]
       - name: StartOrderProcessing
         type: command
-        actor: "اپراتور عملیاتی"
-        summary: "شروع پردازش سفارش ثبت‌شده"
+        actor: "Operations Operator"
+        summary: "Start processing a submitted order"
         status: Confirmed
         traces: [Brief#3, PITCH-001]
       - name: ShipOrder
         type: command
-        actor: "اپراتور عملیاتی"
-        summary: "تکمیل و ارسال سفارش در حال پردازش از طریق آداپتور خروجی"
+        actor: "Operations Operator"
+        summary: "Complete and ship an order in processing via the outbound adapter"
         status: Confirmed
         traces: [Brief#3, PITCH-001]
       - name: CancelOrder
         type: command
-        actor: "کاربر پنل / اپراتور"
-        summary: "لغو سفارش پیش از ارسال نهایی"
+        actor: "Portal User / Operator"
+        summary: "Cancel an order before final shipment"
         status: Confirmed
         traces: [Brief#3, PITCH-001]
       - name: DispatchOrderOutbox
         type: command
-        workerOnly: true                 # فقط از Worker اجرا می‌شود؛ روی Api عمومی باز نمی‌شود
+        workerOnly: true                 # Executed only from Worker; not exposed on public Api
         actor: "worker"
-        summary: "ارسال پایدار رویدادهای صف Outbox سفارش‌ها در پس‌زمینه"
+        summary: "Durably dispatch events from the orders Outbox queue in the background"
         status: Confirmed
         traces: [ADR-0001]
     sources: [Brief#3, PITCH-001]
 
   - name: PartnerGateway
-    faName: "درگاه شرکا"
+    faName: "Partner Gateway"
     status: Confirmed
     subdomain: generic
     layer: 3
-    purpose: "تبدیل قرارداد نسخه‌دار شرکای بیرونی به قرارداد داخلی سامانه"
+    purpose: "Translate versioned external partner contracts into internal system contracts"
     boundaries:
       owns:
-        - "پذیرش درخواست‌های بیرونی با قرارداد نسخه‌دار منجمد، احراز اعتماد شریک و نگاشت خطاهای بیرونی"
-        - "ترجمه (ACL) میان مدل بیرونی شریک و Contracts داخلی"
+        - "Accepting external requests with frozen versioned contracts, verifying partner trust, and mapping external errors"
+        - "Translation (ACL) between external partner models and internal Contracts"
       excludes:
-        - "نگهداری هرگونه داده یا جدول دامنه‌ای"
-        - "اعمال قواعد کسب‌وکار کاتالوگ یا سفارش"
+        - "Persisting any domain data or tables"
+        - "Enforcing Catalog or Orders business rules"
       invariants:
-        - "قرارداد نسخه‌دار بیرونی بدون شکستن نسخه‌های قبلی حفظ می‌شود"
-        - "هیچ توکن، امضا یا دادهٔ حساس شریک در لاگ خام ثبت نمی‌شود"
+        - "Versioned external contracts are preserved without breaking prior versions"
+        - "No partner tokens, signatures, or sensitive data are written to raw logs"
       allowedCallers:
-        - "edge_api (سامانه‌های شریک بیرونی)"
+        - "edge_api (external partner systems)"
     dataOwning: false
-    dataLessJustification: "ماژول لبهٔ یکپارچگی بیرونی؛ هیچ دادهٔ دامنه‌ای نگهداری نمی‌کند و صرفاً از Contracts داخلی مصرف می‌کند."
+    dataLessJustification: "External integration edge module; stores no domain data and only consumes internal Contracts."
     isEdge: true
     exposesContracts: false
     blockingQuestions: []
     entities: []
     slices:
       - name: ReceivePartnerCatalogLookup
-        type: command                    # درون ماژول isEdge: true، endpointهای ورودی شریک از نوع command/read هستند
-        actor: "سامانهٔ شریک بیرونی"
-        summary: "پاسخ به استعلام کاتالوگ از طرف سامانهٔ شریک با قرارداد منجمد"
+        type: command                    # Inside an isEdge: true module, partner ingress endpoints use command/read
+        actor: "External Partner System"
+        summary: "Respond to catalog lookup from partner system using frozen contract"
         status: Confirmed
         traces: [Discovery#3.2, PITCH-001]
       - name: ReceivePartnerOrderSubmission
         type: command
-        actor: "سامانهٔ شریک بیرونی"
-        summary: "پذیرش، اعتبارسنجی اعتماد و ترجمهٔ سفارش بیرونی به OrderCommands"
+        actor: "External Partner System"
+        summary: "Accept, verify trust, and translate external order into OrderCommands"
         status: Confirmed
         traces: [Discovery#3.2, PITCH-001]
     sources: [Discovery#3.2, ADR-0002]
@@ -237,14 +238,14 @@ stateMachines:
         trigger: Submit
         to: Submitted
         slice: SubmitOrder
-        guards: ["قلم کاتالوگ فعال و معتبر است"]
+        guards: ["Catalog item is active and valid"]
         emits: OrderSubmittedEvent
         errorCode: Orders.InvalidStateTransition
       - from: Draft
         trigger: SubmitFromPartner
         to: Submitted
         slice: SubmitPartnerOrder
-        guards: ["درخواست شریک معتبر و قلم کاتالوگ فعال است"]
+        guards: ["Partner request is valid and catalog item is active"]
         emits: OrderSubmittedEvent
         errorCode: Orders.InvalidStateTransition
       - from: Draft
@@ -272,14 +273,14 @@ stateMachines:
         trigger: Ship
         to: Shipped
         slice: ShipOrder
-        guards: ["اطلاعات ارسال کامل است"]
+        guards: ["Shipping details are complete"]
         emits: OrderShippedEvent
         errorCode: Orders.InvalidStateTransition
       - from: Processing
         trigger: Cancel
         to: Cancelled
         slice: CancelOrder
-        guards: ["هنوز به شرکت حمل تحویل نشده است"]
+        guards: ["Not yet handed over to shipping carrier"]
         emits: OrderCancelledEvent
         errorCode: Orders.InvalidStateTransition
     sources: [Brief#3, PITCH-001]
@@ -294,8 +295,8 @@ dependencies:
     delivery: sync                       # sync | async-outbox
     pattern: OHS-PL                      # OHS-PL | Customer-Supplier | ACL | Conformist
     member: "CatalogQueries.get_item_by_id"
-    translation: "Orders DTO را مستقیماً مصرف و فقط UUID و مقادیر لازم را نگه می‌دارد."
-    reason: "بررسی وجود و وضعیت قلم پیش از ثبت سفارش"
+    translation: "Orders consumes the DTO directly and retains only the UUID and required values."
+    reason: "Verify item existence and status before placing an order"
     sources: [Brief#3, PITCH-001]
   - consumer: PartnerGateway
     producer: Catalog
@@ -303,8 +304,8 @@ dependencies:
     delivery: sync
     pattern: ACL
     member: "CatalogQueries.get_item_by_id"
-    translation: "PartnerGateway مبدل نسخه‌دار قرارداد منجمد شریک را به CatalogQueries ترجمه می‌کند."
-    reason: "استعلام قلم کاتالوگ برای شریک بیرونی بدون نشت قرارداد بیرونی به دامنه"
+    translation: "PartnerGateway translates the partner's frozen versioned contract adapter to CatalogQueries."
+    reason: "Query catalog item for external partner without leaking external contract into the domain"
     sources: [Discovery#3.2]
   - consumer: PartnerGateway
     producer: Orders
@@ -312,8 +313,8 @@ dependencies:
     delivery: sync
     pattern: ACL
     member: "OrderCommands.submit_partner_order"
-    translation: "PartnerGateway پیام سفارش شریک را به درخواست داخلی Orders ترجمه می‌کند."
-    reason: "ثبت سفارش بیرونی بدون درگیر کردن دامنه با قرارداد نسخه‌دار شریک"
+    translation: "PartnerGateway translates the partner order message into an internal Orders request."
+    reason: "Submit external order without coupling the domain to the partner's versioned contract"
     sources: [Discovery#3.2, PITCH-001]
 
 foreignKeys:
@@ -323,8 +324,8 @@ foreignKeys:
     toModule: Catalog
     toTable: catalog_items
     toColumn: id
-    onDelete: RESTRICT                   # همیشه RESTRICT — CASCADE بین‌ماژولی ممنوع
-    reason: "تضمین یکپارچگی ارجاعی بدون کاپلینگ کد"
+    onDelete: RESTRICT                   # Always RESTRICT — cross-module CASCADE is prohibited
+    reason: "Ensure referential integrity without code coupling"
 
 # ------------------------------------------------------------------------------
 # Security & Trust Boundaries (G7-SEC)
@@ -332,58 +333,58 @@ foreignKeys:
 security:
   humanAccess:
     host: api
-    identityProvider: "OIDC / SSO سازمانی (تعیین جزئیات با تیم دواپس)"
-    policy: "دسترسی کاربران انسانی مبتنی بر نقش (RBAC) در هاست Api؛ رد درخواست بدون نشست یا نقش معتبر."
+    identityProvider: "Enterprise OIDC / SSO (details to be finalized with DevOps team)"
+    policy: "Role-based access control (RBAC) for human users on the Api host; reject requests without a valid session or role."
     sources: [Discovery#5]
   partnerTrust:
     owner: PartnerGateway
     host: edge_api
-    policy: "اعتبارسنجی گواهی/امضا و تازگی پیام شریک پیش از ورود به دامنه؛ رد و ثبت علت بدون افشای اعتبارنامه در لاگ."
-    rejectionAudit: "ثبت رویداد رد امنیتی لبه در دفتر ممیزی امنیتی (Admin Only) پیش از ورود به ماژول‌های دامنه"
+    policy: "Validate partner certificate/signature and message freshness before entering the domain; reject and log reason without exposing credentials."
+    rejectionAudit: "Record edge security rejection events in the security audit ledger (Admin Only) before entering domain modules"
     sources: [Discovery#3.2]
   audit:
     owner: api
-    policy: "تفکیک رویدادهای امنیتی خام از نمای عملیاتی؛ دسترسی به گزارش ممیزی امنیتی محدود به نقش مدیر مجاز."
+    policy: "Separate raw security events from operational views; restrict access to security audit reports to authorized admin roles."
     sources: [Discovery#5]
 
 # ------------------------------------------------------------------------------
 # Feasible Infrastructure & Deployment Proposal (G7-INFRA)
 # ------------------------------------------------------------------------------
-# اقلام approved فعلی Inventory: python | postgresql | clickhouse
-# هر سرویس خارج از Inventory باید با `status: NeedsOperatorApproval` و `questionId: Q-XXX` ثبت شود.
+# Currently approved Inventory items: python | postgresql | clickhouse
+# Any service outside the Inventory must be recorded with `status: NeedsOperatorApproval` and `questionId: Q-XXX`.
 # ------------------------------------------------------------------------------
 infrastructure:
   topology: single-server                # single-server | multi-server
   postgresMode: external                 # bundled | external
   airGapped: true
-  scaleProfile: "حجم تراکنش متوسط؛ گزارش‌گیری سبک بدون نیاز OLAP در فاز اول"
+  scaleProfile: "Moderate transaction volume; lightweight reporting without OLAP needed in phase one"
   components:
     - inventoryId: python
-      role: "پلتفرم اجرایی استاندارد همهٔ هاست‌ها"
+      role: "Standard execution runtime for all hosts"
       status: Approved                   # Proposed | Approved | NeedsOperatorApproval
-      rationale: "استاندارد پایهٔ پروفایل Python انتخاب‌شده"
+      rationale: "Baseline standard of the selected Python profile"
       sources: [Discovery#5, ADR-0002]
     - inventoryId: postgresql
-      role: "پایگاه دادهٔ اصلی ماژول‌ها (Schema-per-Module)"
+      role: "Primary database for modules (Schema-per-Module)"
       status: Approved
-      rationale: "استاندارد پایهٔ پروفایل Python انتخاب‌شده برای کل ماژول‌های data-owning"
+      rationale: "Baseline standard of the selected Python profile for all data-owning modules"
       sources: [Discovery#5, ADR-0002]
-    # نمونهٔ پیشنهاد سرویس خارج از Inventory فعلی (در انتظار تأیید اپراتور/دواپس):
+    # Example proposal for a service outside the current Inventory (awaiting operator/DevOps approval):
     # - inventoryId: distributed-cache
-    #   role: "کش توزیع‌شده برای نشست‌ها یا rate limiting"
+    #   role: "Distributed cache for sessions or rate limiting"
     #   status: NeedsOperatorApproval
     #   questionId: Q-003
-    #   rationale: "هنوز در فهرست رسمی فناوری‌های سازمان ثبت نشده است"
+    #   rationale: "Not yet registered in the official organizational technology list"
     #   sources: [Discovery#5]
 
 adrs:
   - id: ADR-0001
-    title: "انتخاب سبک معماری ماژولار دو‌سطحی و الگوی Pure Domain State Machine"
+    title: "Adopting Two-Level Modular Architecture and Pure Domain State Machine Pattern"
     status: Accepted                     # Proposed | Accepted | Superseded | Deprecated
     file: "decisions/ADR-0001-modular-baseline.md"
     relatedModules: [Catalog, Orders, PartnerGateway]
   - id: ADR-0002
-    title: "تفکیک هاست‌ها، درگاه لبه و چیدمان زیرساختی پایه"
+    title: "Host Separation, Edge Gateway, and Baseline Infrastructure Layout"
     status: Accepted
     file: "decisions/ADR-0002-hosts-and-infrastructure.md"
     relatedModules: [Catalog, Orders, PartnerGateway]

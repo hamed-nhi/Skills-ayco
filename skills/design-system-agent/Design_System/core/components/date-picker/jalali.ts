@@ -25,28 +25,28 @@ export interface JalaliMonthYear {
 }
 
 export const JALALI_MONTHS = [
-  "فروردین",
-  "اردیبهشت",
-  "خرداد",
-  "تیر",
-  "مرداد",
-  "شهریور",
-  "مهر",
-  "آبان",
-  "آذر",
-  "دی",
-  "بهمن",
-  "اسفند",
+  "Farvardin",
+  "Ordibehesht",
+  "Khordad",
+  "Tir",
+  "Mordad",
+  "Shahrivar",
+  "Mehr",
+  "Aban",
+  "Azar",
+  "Dey",
+  "Bahman",
+  "Esfand",
 ] as const;
 
 export const JALALI_WEEKDAYS = [
-  "شنبه",
-  "یکشنبه",
-  "دوشنبه",
-  "سه‌شنبه",
-  "چهارشنبه",
-  "پنج‌شنبه",
-  "جمعه",
+  "Sat",
+  "Sun",
+  "Mon",
+  "Tue",
+  "Wed",
+  "Thu",
+  "Fri",
 ] as const;
 
 export const JALALI_YEAR_WINDOW = 12;
@@ -366,14 +366,14 @@ export function formatJalaliRange(range: JalaliDateRange): string {
     const startText = formatJalaliDate(range.start);
     const endMonth = jalaliMonthName(range.end.month);
     if (!endMonth) {
-      return `${startText} تا ${formatJalaliDate(range.end)}`;
+      return `${startText} to ${formatJalaliDate(range.end)}`;
     }
 
     if (range.start.year === range.end.year) {
-      return `${startText} تا ${toFaDigits(range.end.day)} ${endMonth}`;
+      return `${startText} to ${toFaDigits(range.end.day)} ${endMonth}`;
     }
 
-    return `${startText} تا ${formatJalaliDate(range.end)}`;
+    return `${startText} to ${formatJalaliDate(range.end)}`;
   }
 
   if (range.start) {
@@ -405,18 +405,18 @@ export const DATE_PICKER_RANGE_PRESETS: readonly DatePickerRangePreset[] = [
 ];
 
 export const DEFAULT_SINGLE_PRESET_LABELS: Record<DatePickerSinglePreset, string> = {
-  custom: "سفارشی",
-  yesterday: "دیروز",
-  tomorrow: "فردا",
-  "next-week": "هفته بعد",
+  custom: "Custom",
+  yesterday: "Yesterday",
+  tomorrow: "Tomorrow",
+  "next-week": "Next week",
 };
 
 export const DEFAULT_RANGE_PRESET_LABELS: Record<DatePickerRangePreset, string> = {
-  custom: "سفارشی",
-  "one-day": "یک روز",
-  "two-days": "دو روز",
-  "one-week": "یک هفته",
-  "one-month": "یک ماه",
+  custom: "Custom",
+  "one-day": "1 day",
+  "two-days": "2 days",
+  "one-week": "1 week",
+  "one-month": "1 month",
 };
 
 export function jalaliSinglePresetDate(

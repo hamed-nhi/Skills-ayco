@@ -19,8 +19,8 @@ export type PaginationProps = HTMLAttributes<HTMLElement> & {
 
 export function Pagination({
   screen = "desktop",
-  previousLabel = "صفحه قبل",
-  nextLabel = "صفحه بعد",
+  previousLabel = "Previous page",
+  nextLabel = "Next page",
   previousDisabled,
   nextDisabled,
   onPrevious,

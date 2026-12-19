@@ -1,11 +1,11 @@
 ---
 name: voice-to-meeting-report
-description: Transcribe an accessible meeting recording and turn it into formal Persian minutes for management. Use for voice-to-minutes requests such as «از روی ویس صورت‌جلسه رسمی بساز» or when explicitly invoked.
+description: Transcribe an accessible meeting recording and turn it into formal minutes for management. Use for voice-to-minutes requests such as "create formal meeting minutes from this voice recording" or when explicitly invoked.
 ---
 
-# از صوت تا صورت‌جلسه رسمی
+# Voice Recording to Formal Meeting Minutes
 
-۱. در نقش دبیر جلسه، فایل ضبط‌شده را با ابزار پیاده‌سازی صوت در دسترس پردازش کن. متن را به زبان اصلی گفت‌وگو ثبت کن. گوینده، عدد یا واژهٔ نامطمئن را حدس نزن و در متن پیاده‌شده، بخش نامفهوم را در صورت امکان با زمان مشخص کن. اگر پردازش مستقیم ممکن نیست، متن پیاده‌شدهٔ همان فایل را درخواست کن. متن کامل را فقط در صورت درخواست، جدا از صورت‌جلسه تحویل بده.
-۲. صورت‌جلسه را بر پایهٔ محتوای قابل‌اتکای ضبط و اصلاحات صریح کاربر بنویس. صرف شنیدن نام، حضور یا غیبت را ثابت نمی‌کند. اگر کاربر فهرست مجاز داد، املای همان فهرست را ملاک قرار بده و نام‌های خارج از آن را طبق قالب فقط در بخش پایانی ثبت کن. در نبود فهرست، از نام‌های تأییدشدهٔ جلسه استفاده کن.
-۳. [قالب رسمی فارسی](references/persian-minutes.md) را با همان عنوان‌ها، ترتیب و جدول‌ها دنبال کن. گفته‌های منتور را فقط با انتساب قابل تأیید خلاصه کن. میان پیشنهاد، تصمیم قطعی و اقدام توافق‌شده تمایز بگذار. پیش از تحویل، زمان، نام‌ها، مصوبات، مسئول و مهلت اقدامات و ترتیب امضاها را با منبع تطبیق بده.
-۴. خروجی پیش‌فرض Markdown است. برای Word، از قالب درخواستی کاربر یا یک کپی از [قالب Word راست‌به‌چپ](assets/meeting-report-template-fa.docx) استفاده کن. ردیف‌های نمونه را با دادهٔ جلسه جایگزین کن و چیدمان و خوانایی جدول‌ها را بررسی کن.
+1. Acting as the meeting secretary, process the recorded file using an available audio transcription tool. Transcribe the text in the original spoken language. Do not guess uncertain speakers, numbers, or words, and mark unclear segments in the transcript with a timestamp when possible. If direct processing is not possible, ask for a transcript of the same file. Deliver the full transcript separately from the minutes only if requested.
+2. Draft the meeting minutes based on reliable content from the recording and explicit corrections from the user. Merely hearing a name mentioned does not confirm attendance or absence. If the user provides an allowed roster, use the spelling from that roster as the standard and record any names outside it only in the final section per the template. If no roster is provided, use the confirmed names from the meeting.
+3. Follow the [formal minutes template](references/persian-minutes.md) with the exact headings, order, and tables. Summarize the mentor's remarks only with verifiable attribution. Distinguish between proposals, confirmed decisions, and agreed action items. Before delivery, verify times, names, decisions, action owners and deadlines, and signature order against the source.
+4. The default output format is Markdown. For Word, use the user-requested template or a copy of the [right-to-left Word template](assets/meeting-report-template-fa.docx). Replace sample rows with the meeting data and verify table layout and readability.

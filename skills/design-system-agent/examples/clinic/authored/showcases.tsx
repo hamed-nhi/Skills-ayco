@@ -5,15 +5,15 @@ import { PatientQueueBoard, TimeSlotSelector } from "@/design-system/patterns";
 import type { Showcase } from "./page";
 
 const rows = [
-  { id: "visit-1", label: "مراجعهٔ نمونه ۱", time: "۰۹:۰۰", waiting: true },
-  { id: "visit-2", label: "مراجعهٔ نمونه ۲", time: "۰۹:۳۰", waiting: false },
+  { id: "visit-1", label: "Sample Visit 1", time: "09:00", waiting: true },
+  { id: "visit-2", label: "Sample Visit 2", time: "09:30", waiting: false },
 ];
 const slots = [
-  { id: "0900", time: "۰۹:۰۰", booked: false },
-  { id: "0930", time: "۰۹:۳۰", booked: true },
-  { id: "1000", time: "۱۰:۰۰", booked: false },
+  { id: "0900", time: "09:00", booked: false },
+  { id: "0930", time: "09:30", booked: true },
+  { id: "1000", time: "10:00", booked: false },
 ];
-const day = "شنبه ۲۱ آذر";
+const day = "Saturday, Azar 21";
 
 function TimeSlotDemo() {
   const [selectedId, setSelectedId] = useState<string | null>("0900");
@@ -23,11 +23,11 @@ function TimeSlotDemo() {
 export const showcases = [
   {
     id: "patient-queue",
-    title: "صف پذیرش بیمار",
+    title: "Patient Reception Queue",
     states: {
       default: <PatientQueueBoard rows={rows} state="default" onAction={(action, ids) => {
-        const label = action === "sms-preview" ? "پیش‌نمایش پیامک" : "پیش‌نمایش لغو";
-        return `${label} برای ${ids.length.toLocaleString("fa-IR")} مراجعه آماده شد.`;
+        const label = action === "sms-preview" ? "SMS preview" : "Cancellation preview";
+        return `${label} prepared for ${ids.length.toLocaleString("en-US")} visit(s).`;
       }} />,
       loading: <PatientQueueBoard rows={[]} state="loading" onAction={() => ""} />,
       empty: <PatientQueueBoard rows={[]} state="empty" onAction={() => ""} />,
@@ -36,7 +36,7 @@ export const showcases = [
   },
   {
     id: "time-slot-selector",
-    title: "انتخاب ساعت نوبت",
+    title: "Appointment Time Slot Selector",
     states: {
       default: <TimeSlotDemo />,
       loading: <TimeSlotSelector day={day} slots={[]} state="loading" selectedId={null} onSelect={() => {}} />,

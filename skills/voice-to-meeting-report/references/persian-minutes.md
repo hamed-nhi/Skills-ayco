@@ -1,61 +1,61 @@
-# قالب فارسی صورت‌جلسه رسمی
+# Formal Meeting Minutes Template
 
-صورت‌جلسه را برای مخاطب مدیریتی، کوتاه و با فارسی رسمی و روان بنویس. احوال‌پرسی و تعارف را حذف کن. هر بولت یا خانهٔ جدول حداکثر یک تا دو جملهٔ کوتاه داشته باشد. اعداد، نام پروژه‌ها، تیم‌ها، ابزارها و اصطلاحات فنی را طبق منبع ثبت کن.
+Write the meeting minutes concisely for an executive audience in formal, clear language. Omit greetings and pleasantries. Keep each bullet point or table cell to a maximum of one or two short sentences. Record numbers, project names, team names, tools, and technical terms exactly as stated in the source.
 
-- برای تاریخ و ساعتِ تأییدشده از قالب شمسی «سال-ماه-روز» و «HH:MM تا HH:MM» استفاده کن. هر فیلد نامشخص را با «[تاریخ]» یا «[ساعت]» مشخص کن. طبقه‌بندی پیش‌فرض «داخلی — مدیریتی / فنی» است. اگر کاربر طبقه‌بندی دیگری تعیین کرد، همان را درج کن.
-- حاضرین تأییدشده را با ویرگول جدا کن و در بخش امضا به همان ترتیب بیاور. در صورت نیاز از «آقای» یا «خانم» استفاده کن. نقش منتور را فقط برای فردی که نقش او تأیید شده به شکل «[نام] (منتور)» درج کن. اگر کاربر فهرست مجاز داد، نام‌های خارج از آن را فقط در بخش پایانی «نام‌های خارج از لیست» بیاور.
-- برای بخش ضروری فاقد محتوا بنویس «در این جلسه مطرح نشد». برای مسئول یا مهلت نامشخصِ یک اقدام بنویس «تعیین نشد». جدول مقایسه فقط برای مقایسهٔ صریح و اصول حاکم فقط در صورت طرح در جلسه درج شوند. عنوان انگلیسی اصل را در صورت ذکر در منبع بیاور.
-- بخش‌ها را با عنوان و ترتیب زیر بنویس. در خروجی Markdown از جدول Markdown استفاده کن. برجسته‌سازی را به عنوان بولت‌ها، برچسب‌های مشخص‌شده در قالب و کلیدواژه‌های مصوبات محدود کن. پس از صورت‌جلسه فقط در صورت نیاز بخش نام‌های خارج از فهرست را اضافه کن.
+- For confirmed dates and times, use the format `YYYY-MM-DD` and `HH:MM to HH:MM`. Mark any unknown field as `[Date]` or `[Time]`. The default classification is `"Internal — Management / Technical"`. If the user specifies a different classification, use that instead.
+- Separate confirmed attendees with commas and list them in the same order in the signatures section. Use courtesy titles (`Mr.` / `Ms.`) if needed. Only include the mentor role for an individual whose role is confirmed, formatted as `[Name] (Mentor)`. If the user provides an allowed roster, list any names outside it only in a final `"Names Outside the Roster"` section.
+- For any required section with no content, write `"Not discussed in this meeting"`. For an unspecified owner or deadline of an action item, write `"Not specified"`. Include the comparison table only when an explicit comparison was made, and include guiding principles only if discussed in the meeting. Preserve original English terms when mentioned in the source.
+- Write the sections with the exact headings and order below. In Markdown output, use Markdown tables. Limit bold formatting to bullet titles, template labels, and key decision keywords. Add the `"Names Outside the Roster"` section after the minutes only when needed.
 
 ```markdown
-# صورت‌جلسه رسمی: [عنوان موضوع اصلی جلسه]
+# Formal Meeting Minutes: [Main Meeting Topic]
 
-| تاریخ | زمان | طبقه‌بندی |
+| Date | Time | Classification |
 |---|---|---|
-| [تاریخ] | [ساعت] | داخلی — مدیریتی / فنی |
+| [Date] | [Time] | Internal — Management / Technical |
 
-## ۱. شناسنامه جلسه
+## 1. Meeting Metadata
 
 | | |
 |---|---|
-| حاضرین | [نام حاضران تأییدشده] |
-| ذی‌نفعان غایب | [افراد تأییدشده] |
-| موضوع | [هدف جلسه در یک تا دو خط] |
+| Attendees | [Confirmed attendee names] |
+| Absent Stakeholders | [Confirmed individuals] |
+| Topic | [Meeting objective in one to two lines] |
 
-**چکیده کلیدی:** [هدف، چالش اصلی و نتیجهٔ جلسه در سه تا چهار خط]
+**Key Summary:** [Meeting objective, main challenge, and outcome in three to four lines]
 
-## ۲. نکات کلیدی بحث
+## 2. Key Discussion Points
 
-| چالش مطرح‌شده | جمع‌بندی منتور |
+| Challenge Raised | Mentor's Summary |
 |---|---|
-| [چالش] | [استدلال و جمع‌بندی مطرح‌شده] |
+| [Challenge] | [Reasoning and summary of discussion] |
 
-## ۳. مفاهیم و چارچوب‌های مطرح‌شده
+## 3. Concepts and Frameworks Discussed
 
-- **[نام مفهوم]:** [توضیح کوتاه]
+- **[Concept Name]:** [Brief explanation]
 
-| معیار | [مفهوم الف] | [مفهوم ب] |
+| Criterion | [Concept A] | [Concept B] |
 |---|---|---|
-| [معیار] | […] | […] |
+| [Criterion] | […] | […] |
 
-**اصول حاکم:**
-- **[نام اصل]:** [توضیح کوتاه]
+**Guiding Principles:**
+- **[Principle Name]:** [Brief explanation]
 
-## ۴. مصوبات
+## 4. Decisions
 
-۱. [تصمیم قطعی]
+1. [Confirmed decision]
 
-## ۵. ریسک‌ها و نکات باز
+## 5. Risks and Open Issues
 
-- **[عنوان ریسک یا ابهام]:** [توضیح کوتاه]
+- **[Risk or Ambiguity Title]:** [Brief explanation]
 
-## ۶. اقدامات
+## 6. Action Items
 
-| ردیف | اقدام | مسئول | مهلت |
+| # | Action | Owner | Deadline |
 |---|---|---|---|
-| ۱ | [اقدام و خروجی مورد انتظار] | [مسئول] | [مهلت یا پیش‌شرط] |
+| 1 | [Action and expected deliverable] | [Owner] | [Deadline or prerequisite] |
 
-## امضای حاضرین
+## Attendees' Signatures
 
-[نام حاضرین، به همان ترتیب بخش ۱]
+[Attendee names, in the same order as Section 1]
 ```

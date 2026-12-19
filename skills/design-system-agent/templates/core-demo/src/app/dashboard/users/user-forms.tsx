@@ -11,14 +11,14 @@ const initial: UserActionState = {};
 export function ProvisionForm({ idempotencyKey }: { idempotencyKey: string }) {
   const [state, submit, pending] = useActionState(provisionUserAction, initial);
   return (
-    <form action={submit} className={`${styles.userForm} ${styles.createForm}`} aria-label="ثبت کاربر">
+    <form action={submit} className={`${styles.userForm} ${styles.createForm}`} aria-label="Create user">
       <input type="hidden" name="idempotencyKey" value={idempotencyKey} />
-      <AdminField label="ایمیل" type="email" name="email" defaultValue={state.email} required maxLength={254} dir="ltr" />
-      <AdminField label="نام نمایشی" name="displayName" defaultValue={state.displayName} maxLength={256} />
+      <AdminField label="Email" type="email" name="email" defaultValue={state.email} required maxLength={254} dir="ltr" />
+      <AdminField label="Display name" name="displayName" defaultValue={state.displayName} maxLength={256} />
       {state.error && <p role="alert">{state.error}</p>}
       <div className={styles.formActions}>
-        <Link className={styles.secondaryLink} href="/dashboard/users">اپایهاف</Link>
-        <AdminButton type="submit" disabled={pending}>{pending ? "در حال ثبت…" : "ثبت کاربر"}</AdminButton>
+        <Link className={styles.secondaryLink} href="/dashboard/users">Cancel</Link>
+        <AdminButton type="submit" disabled={pending}>{pending ? "Creating…" : "Create user"}</AdminButton>
       </div>
     </form>
   );

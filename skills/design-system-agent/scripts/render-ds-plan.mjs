@@ -45,21 +45,21 @@ export async function renderPlan(file) {
   if (plan.schemaVersion !== 4) throw new Error("Coverage rendering requires a version 4 plan");
   const markdown = path.join(path.dirname(file), "ds-plan.md");
   const current = await readFile(markdown, "utf8").catch(error => {
-    if (error.code === "ENOENT") return "# برنامهٔ دیزاین‌سیستم\n";
+    if (error.code === "ENOENT") return "# Design System Plan\n";
     throw error;
   });
   const escape = value => String(value).replaceAll("|", "\\|").replace(/\r?\n/g, " ");
   const colors = await themePalette(plan);
-  const palette = ["<!-- theme-palette:start -->", "## رنگ‌های پیشنهادی هر تم", "", "| تم | رنگ اصلی | رنگ تأکیدی |", "| --- | --- | --- |",
-    ...Object.entries(colors).map(([theme, values]) => `| ${theme === "light" ? "روشن" : "تیره"} | ${values.primary} | ${values.accent} |`),
+  const palette = ["<!-- theme-palette:start -->", "## Suggested Theme Colors", "", "| Theme | Primary Color | Accent Color |", "| --- | --- | --- |",
+    ...Object.entries(colors).map(([theme, values]) => `| ${theme === "light" ? "Light" : "Dark"} | ${values.primary} | ${values.accent} |`),
     "<!-- theme-palette:end -->"].join("\n");
   const paletteMarker = /<!-- theme-palette:start -->[\s\S]*?<!-- theme-palette:end -->/;
   let result = paletteMarker.test(current) ? current.replace(paletteMarker, palette) : current.trimEnd() + "\n\n" + palette + "\n";
-  const rows = plan.coverageMatrix.map(row => `| ${escape(row.requirementId)} | ${escape(row.briefRef)} | ${escape(row.need)} | ${row.coveredBy.map(escape).join("، ")} |`);
-  const section = ["<!-- coverage-matrix:start -->", "## ماتریس پوشش نیازها", "", "| شناسه نیاز | مرجع بریف | نیاز | پوشش |", "| --- | --- | --- | --- |", ...rows, "<!-- coverage-matrix:end -->"].join("\n");
+  const rows = plan.coverageMatrix.map(row => `| ${escape(row.requirementId)} | ${escape(row.briefRef)} | ${escape(row.need)} | ${row.coveredBy.map(escape).join(", ")} |`);
+  const section = ["<!-- coverage-matrix:start -->", "## Requirements Coverage Matrix", "", "| Requirement ID | Brief Ref | Need | Covered By |", "| --- | --- | --- | --- |", ...rows, "<!-- coverage-matrix:end -->"].join("\n");
   const marker = /<!-- coverage-matrix:start -->[\s\S]*?<!-- coverage-matrix:end -->/;
   result = marker.test(result) ? result.replace(marker, section) : result.trimEnd() + "\n\n" + section + "\n";
-  const principles = ["<!-- design-principles:start -->", "## اصول طراحی", "", ...(plan.designPrinciples ?? []).map(({title, decision, source}) => `- **${escape(title)}:** ${escape(decision)} (${escape(source)})`), "<!-- design-principles:end -->"].join("\n");
+  const principles = ["<!-- design-principles:start -->", "## Design Principles", "", ...(plan.designPrinciples ?? []).map(({title, decision, source}) => `- **${escape(title)}:** ${escape(decision)} (${escape(source)})`), "<!-- design-principles:end -->"].join("\n");
   const principleMarker = /<!-- design-principles:start -->[\s\S]*?<!-- design-principles:end -->/;
   result = principleMarker.test(result) ? result.replace(principleMarker, principles) : result.trimEnd() + "\n\n" + principles + "\n";
   await writeFile(markdown, result);

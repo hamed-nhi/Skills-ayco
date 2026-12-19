@@ -1,52 +1,52 @@
-# پیشنهاد چیدمان زیرساخت و استقرار (Deployment & Feasible Infrastructure Proposal)
+# Deployment & Feasible Infrastructure Proposal
 
-> **منبع حقیقت مدل:** `docs/architecture/architecture.model.yaml` (بخش `infrastructure` و `hosts`)
-> **موجودی مرجع سازمان:** `profiles/infrastructure-inventory.yaml`
-> **نقش این سند:** ارائهٔ پیشنهاد مستدل چیدمان زیرساختی متناسب با مقیاس و ماهیت داده‌محوری پروژه، **صرفاً از میان ابزارهای مجاز سازمان**، برای بررسی و تأیید نهایی **اپراتور معماری** و **تیم دواپس**.
-
----
-
-## ۱. وضعیت موجودی زیرساخت سازمان (Inventory Status)
-
-- **وضعیت لیست مرجع:** `approved-complete` *(نسخهٔ `0.4.0` — ۱۰ قلم `approved`)*
-- **اقلام تأییدشدهٔ فعلی:** `python`، `postgresql`، `sql-server`، `clickhouse`، `power-bi`، `redis`، `rabbitmq`، `silo`، `keycloak`، `nextjs-typescript`.
-- **قاعده:** هر سرویس خارج از این فهرست فقط با وضعیت `NeedsOperatorApproval` و `questionId` (`Q-XXX`) پیشنهاد می‌شود تا توسط اپراتور معماری و تیم دواپس تعیین تکلیف گردد.
+> **Model Source of Truth:** `docs/architecture/architecture.model.yaml` (`infrastructure` and `hosts` sections)
+> **Organizational Reference Inventory:** `profiles/infrastructure-inventory.yaml`
+> **Role of This Document:** Present a reasoned infrastructure layout proposal tailored to the project's scale and data-intensity, **strictly from approved organizational tools**, for review and final approval by the **Architecture Operator** and **DevOps Team**.
 
 ---
 
-## ۲. جمع‌بندی مقیاس، استقرار و توپولوژی
+## 1. Organizational Infrastructure Inventory Status
 
-| محور | وضعیت / برآورد | منبع / فرض | اثر روی تصمیم |
+- **Reference List Status:** `approved-complete` *(version `0.4.0` — 10 `approved` items)*
+- **Currently Approved Items:** `python`, `postgresql`, `sql-server`, `clickhouse`, `power-bi`, `redis`, `rabbitmq`, `silo`, `keycloak`, `nextjs-typescript`.
+- **Rule:** Any service outside this list is proposed only with status `NeedsOperatorApproval` and a `questionId` (`Q-XXX`) to be resolved by the architecture operator and DevOps team.
+
+---
+
+## 2. Scale, Deployment, and Topology Summary
+
+| Axis | Status / Estimate | Source / Assumption | Impact on Decision |
 | :--- | :--- | :--- | :--- |
-| **حجم داده / رویداد و نیاز تحلیلی** | `{خلاصهٔ سبک از اسناد ورودی — مثلاً تراکنش عملیاتی متوسط بدون نیاز OLAP}` | `{Discovery#4}` | `{تک‌نود Postgres کافی است / نیاز به ClickHouse هست}` |
-| **محدودیت شبکه و انتشار** | `{مثلاً On-Premise / Air-Gapped}` | `{Discovery#5}` | `{بستهٔ نصب آفلاین و تفکیک edge_api}` |
-| **توپولوژی پیشنهادی سرور** | `{single-server | multi-server}` | `{ADR-0002 / Q-XXX}` | `{اجرا روی یک سرور یا تفکیک DMZ/DB}` |
-| **نحوهٔ میزبانی PostgreSQL** | `{bundled | external}` | `{ADR-0002 / Q-XXX}` | `{همراه Compose یا مدیریت‌شده توسط دواپس}` |
+| **Data / Event Volume & Analytical Need** | `{Concise summary from input docs — e.g., moderate operational transactions without OLAP need}` | `{Discovery#4}` | `{Single Postgres node suffices / ClickHouse needed}` |
+| **Network & Release Constraint** | `{e.g., On-Premise / Air-Gapped}` | `{Discovery#5}` | `{Offline installation package and separate edge_api}` |
+| **Proposed Server Topology** | `{single-server | multi-server}` | `{ADR-0002 / Q-XXX}` | `{Run on one server or separate DMZ/DB}` |
+| **PostgreSQL Hosting Mode** | `{bundled | external}` | `{ADR-0002 / Q-XXX}` | `{Bundled with Compose or managed by DevOps}` |
 
 ---
 
-## ۳. چیدمان زیرساختی پیشنهادی
+## 3. Proposed Infrastructure Layout
 
-| سرویس (`inventoryId`) | نقش در این پروژه | وضعیت | دلیل انتخاب | سؤال باز (`questionId`) |
+| Service (`inventoryId`) | Role in This Project | Status | Rationale | Open Question (`questionId`) |
 | :--- | :--- | :---: | :--- | :---: |
-| `python` | پلتفرم اجرایی همهٔ هاست‌ها | `Approved` | استاندارد پایهٔ پروفایل شرکت | `—` |
-| `postgresql` | پایگاه دادهٔ اصلی ماژول‌ها (Schema-per-Module) | `Approved` | استاندارد پایهٔ پروفایل شرکت | `—` |
-| `{clickhouse}` | `{اختیاری: تحلیل لاگ/رویداد حجیم}` | `{Proposed / ردشده}` | `{دلیل}` | `{Q-XXX یا —}` |
-| `{سرویس خارج از لیست}` | `{مثلاً Read Replica / OpenSearch / Reverse Proxy mTLS}` | `NeedsOperatorApproval` | `{خارج از Inventory فعلی سازمان}` | `{Q-XXX}` |
+| `python` | Execution runtime for all hosts | `Approved` | Baseline standard of company profile | `—` |
+| `postgresql` | Primary database for modules (Schema-per-Module) | `Approved` | Baseline standard of company profile | `—` |
+| `{clickhouse}` | `{Optional: high-volume log/event analytics}` | `{Proposed / Rejected}` | `{Reason}` | `{Q-XXX or —}` |
+| `{Out-of-list Service}` | `{e.g., Read Replica / OpenSearch / Reverse Proxy mTLS}` | `NeedsOperatorApproval` | `{Outside current organizational Inventory}` | `{Q-XXX}` |
 
 ---
 
-## ۴. نمای استقرار (Deployment Topology)
+## 4. Deployment Topology
 
 ```mermaid
 flowchart TB
-    subgraph AppNode["سرور اپلیکیشن (Python)"]
+    subgraph AppNode["Application Server (Python)"]
         API["api"]
         EDGE["edge_api"]
         WRK["worker"]
         MIG["migrator (One-Shot)"]
     end
-    subgraph DataNode["لایهٔ داده (External / Bundled)"]
+    subgraph DataNode["Data Layer (External / Bundled)"]
         PG[("PostgreSQL<br/>(Schema-per-Module)")]
     end
     API --> PG
@@ -57,8 +57,8 @@ flowchart TB
 
 ---
 
-## ۵. موارد نیازمند تأیید اپراتور معماری و تیم دواپس
+## 5. Items Requiring Architecture Operator and DevOps Approval
 
-- [ ] تأیید نهایی توپولوژی (`single-server` در برابر `multi-server`) و حالت `PostgreSQL` (`bundled` در برابر `external`)
-- [ ] تعیین تکلیف اقلام `NeedsOperatorApproval` (در صورت وجود) در `open-questions.md`
-- [ ] تأیید نهایی چیدمان توسط اپراتور معماری در MR
+- [ ] Final approval of topology (`single-server` vs. `multi-server`) and `PostgreSQL` mode (`bundled` vs. `external`)
+- [ ] Resolution of `NeedsOperatorApproval` items (if any) in `open-questions.md`
+- [ ] Final layout approval by the architecture operator in MR

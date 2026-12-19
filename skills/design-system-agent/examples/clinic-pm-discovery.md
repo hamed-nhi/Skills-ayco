@@ -1,24 +1,24 @@
-# سلامت‌یار — مصاحبهٔ شبیه‌سازی‌شدهٔ مدیر محصول
+# SalamatYar — Simulated Product Manager Interview
 
-## گام A — گزینه‌های اولیه
+## Step A — Initial Options
 
-| تصمیم | گزینه‌ها |
+| Decision | Options |
 | --- | --- |
-| پالت | سبزآبی با تأکید زمردی برای هویت متمایز، آبی و خاکستری برای فضای رسمی، یا زمینهٔ خنثی با یک رنگ تأکیدی برای برجستگی کمتر برند |
-| تم | روشن برای هماهنگی با محیط روشن، تاریک برای محیط کم‌نور، یا هر دو حالت با هزینهٔ اعتبارسنجی بیشتر |
-| ناوبری | منوی کناری برای دسترسی دائم به چند بخش، یا نوار بالا برای حفظ عرض جداول |
-| تراکم | فشرده برای ردیف‌های بیشتر، متعادل برای اسکن و کلیک آسان‌تر، یا باز برای نمایش جزئیات بیشتر هر مورد |
-| هندسه | گوشه‌های ملایم یا گوشه‌های تیزتر برای قاب‌بندی واضح |
+| Palette | Teal with emerald accent for a distinct identity, blue and gray for a formal tone, or a neutral surface with a single accent color for lower brand prominence |
+| Theme | Light for bright environments, dark for low-light environments, or both modes at higher validation cost |
+| Navigation | Side menu for persistent access to multiple sections, or top bar to preserve table width |
+| Density | Compact for more rows, balanced for easier scanning and clicking, or spacious to show more details per item |
+| Geometry | Soft corners or sharper corners for clear framing |
 
-مدیر محصول پالت سبزآبی با تأکید زمردی، تم روشن، منوی کناری، تراکم متعادل و گوشه‌های ملایم را انتخاب کرد.
+The Product Manager selected the teal palette with emerald accent, light theme, side menu, balanced density, and soft corners.
 
-## گام B — پرسش‌های تکمیلی
+## Step B — Follow-up Questions
 
-1. **ایجنت:** در صف، انتخاب چند ردیف برای کدام عملیات لازم است و نتیجه چطور نشان داده شود؟  
-   **مدیر محصول:** پیش‌نمایش پیامک و لغو گروهی. بعد از هر عملیات، تعداد انتخاب‌ها و نتیجه در نوار وضعیت دیده شود. در گالری هیچ پیامک یا لغوی اعمال نشود.
-2. **ایجنت:** نمایش تقویم نوبت‌دهی و رفتار زمان‌های رزروشده چگونه باشد؟  
-   **مدیر محصول:** روز شمسی از بیرون به الگو داده شود. ساعت رزروشده با برچسب متنی دیده شود و انتخاب‌پذیر نباشد. انتخاب ساعت آزاد فقط به مصرف‌کننده گزارش شود.
+1. **Agent:** In the queue, which operations require multi-row selection, and how should the result be displayed?  
+   **Product Manager:** SMS preview and bulk cancellation. After each operation, the selection count and outcome should appear in the status bar. No actual SMS or cancellation should be executed in the gallery.
+2. **Agent:** How should the appointment calendar and booked slots behave?  
+   **Product Manager:** The Jalali date should be passed into the pattern from outside. Booked slots must display a text label and not be selectable. Selecting an open slot should only be reported to the consumer.
 
-## تأیید نمونه
+## Sample Approval
 
-مدیر محصول در سناریوی ساختگی، تم و هر دو الگوی ثبت‌شده در برنامه، از جمله رفتار انتخاب گروهی، را برای اجرای آزمایشی تأیید کرد.
+In the mock scenario, the Product Manager approved the theme and both registered patterns—including the bulk selection behavior—for a pilot run.

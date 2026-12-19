@@ -24,11 +24,11 @@ export function Pagination({
 
   if (totalCount <= 0) return null;
 
-  // محاسبه محدوده رکوردهای در حال نمایش
+  // Calculate the range of records currently displayed
   const startItem = (currentPage - 1) * pageSize + 1;
   const endItem = Math.min(currentPage * pageSize, totalCount);
 
-  // محاسبه بازه شماره صفحات
+  // Calculate page number range
   const getPageNumbers = () => {
     const pages: (number | string)[] = [];
     if (totalPages <= 5) {
@@ -46,7 +46,7 @@ export function Pagination({
   };
 
   const sizeOptions = pageSizeOptions.map(opt => ({
-    label: `${opt} عدد`,
+    label: `${opt} items`,
     value: opt,
   }));
 
@@ -58,19 +58,19 @@ export function Pagination({
       {/* ── Summary & Page Size Picker ─────────────────────────────────────────── */}
       <div className="flex items-center gap-3">
         <span className="text-[11px] text-text-muted">
-          نمایش <strong className="text-text-primary">{startItem}</strong> تا{' '}
-          <strong className="text-text-primary">{endItem}</strong> از مجموع{' '}
-          <strong className="text-text-primary">{totalCount}</strong> سند
+          Showing <strong className="text-text-primary">{startItem}</strong> to{' '}
+          <strong className="text-text-primary">{endItem}</strong> of{' '}
+          <strong className="text-text-primary">{totalCount}</strong> items
         </span>
 
         {onPageSizeChange && (
           <div className="flex items-center gap-1.5 text-[11px]">
-            <span className="text-text-muted">تعداد:</span>
+            <span className="text-text-muted">Count:</span>
             <Select<number>
               value={pageSize}
               onChange={onPageSizeChange}
               options={sizeOptions}
-              ariaLabel="تعداد اسناد در صفحه"
+              ariaLabel="Items per page"
             />
           </div>
         )}
@@ -83,7 +83,7 @@ export function Pagination({
           type="button"
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage <= 1}
-          aria-label="صفحه قبلی"
+          aria-label="Previous page"
           className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-default bg-surface-elevated text-text-secondary hover:bg-surface-hover hover:text-text-primary transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
         >
           <CaretLeftIcon className="h-4 w-4" weight="bold" />
@@ -126,7 +126,7 @@ export function Pagination({
           type="button"
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage >= totalPages}
-          aria-label="صفحه بعدی"
+          aria-label="Next page"
           className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-default bg-surface-elevated text-text-secondary hover:bg-surface-hover hover:text-text-primary transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
         >
           <CaretRightIcon className="h-4 w-4" weight="bold" />

@@ -1085,7 +1085,7 @@ def generate_mermaid(model: dict[str, Any]) -> str:
 
 def markdown_cell(value: Any) -> str:
     if isinstance(value, list):
-        value = "، ".join(str(item) for item in value)
+        value = ", ".join(str(item) for item in value)
     if value is None or value == "":
         return "—"
     return " ".join(str(value).split()).replace("|", "&#124;")
@@ -1093,10 +1093,10 @@ def markdown_cell(value: Any) -> str:
 
 def generate_states(model: dict[str, Any], *, detailed: bool = False) -> str:
     sms = model.get("stateMachines") or []
-    title = "# ماشین‌های وضعیت دامنه\n\n"
+    title = "# Domain State Machines\n\n"
     if not sms:
         if detailed:
-            return title + "مدل هیچ ماشین وضعیتی تعریف نکرده است."
+            return title + "The model does not define any state machines."
         return "<!-- No stateMachines defined in model. -->"
 
     blocks: list[str] = []
@@ -1113,13 +1113,13 @@ def generate_states(model: dict[str, Any], *, detailed: bool = False) -> str:
             lines = [
                 f"### {sm_name}",
                 "",
-                f"مالک `{owner}`، موجودیت `{agg}`، آغاز `{initial}`، پایان {final_states}.",
+                f"Owner `{owner}`, Aggregate `{agg}`, Initial `{initial}`, Terminal {final_states}.",
             ]
         else:
             lines = [
                 f"### {sm_name} ({owner}.{agg})",
                 "",
-                f"[جدول گذارها و شرط‌ها](state-machines.md#{sm_name.lower()})",
+                f"[Transitions and Guards Table](state-machines.md#{sm_name.lower()})",
             ]
         lines.extend(["", "```mermaid", "stateDiagram-v2", "    direction LR"])
         if initial:
@@ -1136,13 +1136,13 @@ def generate_states(model: dict[str, Any], *, detailed: bool = False) -> str:
         if detailed:
             lines.extend([
                 "",
-                "| از | محرک | به | Slice | شرط گذار | رویداد خروجی | کد خطا |",
+                "| From | Trigger | To | Slice | Guard | Emits | Error Code |",
                 "| --- | --- | --- | --- | --- | --- | --- |",
             ])
             fields = ("from", "trigger", "to", "slice", "guards", "emits", "errorCode")
             for tr in transitions:
                 lines.append("| " + " | ".join(markdown_cell(tr.get(key)) for key in fields) + " |")
-            lines.extend(["", f"منابع {markdown_cell(sm.get('sources'))}."])
+            lines.extend(["", f"Sources: {markdown_cell(sm.get('sources'))}."])
         blocks.append("\n".join(lines))
 
     return (title if detailed else "") + "\n\n".join(blocks)
@@ -1278,39 +1278,39 @@ def _render_feature_module(model: dict[str, Any], module: dict[str, Any], profil
     blocking_qs = module.get("blockingQuestions") or []
 
     lines: list[str] = [
-        f"# مشخصات ماژول: {name} ({fa_name})",
+        f"# Module Specification: {name} ({fa_name})",
         "",
-        f"> **تولید خودکار (Zero-Drift):** این فایل مستقیماً از `{out_files['model']}` توسط `validate_model.py --render` ساخته شده است. دستی ویرایش نکنید.",
+        f"> **Auto-generated (Zero-Drift):** This file is generated directly from `{out_files['model']}` by `validate_model.py --render`. Do not edit manually.",
         "",
-        "## ۱. خلاصهٔ ماژول",
+        "## 1. Module Summary",
         "",
-        f"- **وضعیت:** `{status}`",
-        f"- **زیردامنه (`Subdomain`):** `{subdomain}`",
-        f"- **لایهٔ توپولوژیک:** `{layer}`",
-        f"- **مسئولیت یک‌جمله‌ای (SRP):** {purpose}",
+        f"- **Status:** `{status}`",
+        f"- **Subdomain:** `{subdomain}`",
+        f"- **Topological Layer:** `{layer}`",
+        f"- **Single-Sentence Responsibility (SRP):** {purpose}",
         (
-            f"- **مالکیت داده:** بله (schema: `{schema}`)"
+            f"- **Data Ownership:** Yes (schema: `{schema}`)"
             if data_owning
-            else f"- **مالکیت داده:** خیر (Data-Less: {dataless_just})"
+            else f"- **Data Ownership:** No (Data-Less: {dataless_just})"
         ),
         (
-            f"- **دارای `contracts/`:** بله (`{facade}`)"
+            f"- **Exposes `contracts/`:** Yes (`{facade}`)"
             if exposes
-            else "- **دارای `contracts/`:** خیر (Consumer-only)"
+            else "- **Exposes `contracts/`:** No (Consumer-only)"
         ),
-        f"- **هاست(ها):** {', '.join(f'`{h}`' for h in hosts_for_mod) if hosts_for_mod else '—'}",
-        f"- **منابع:** {markdown_cell(module.get('sources'))}",
+        f"- **Host(s):** {', '.join(f'`{h}`' for h in hosts_for_mod) if hosts_for_mod else '—'}",
+        f"- **Sources:** {markdown_cell(module.get('sources'))}",
         "",
-        "## ۲. مرزهای صریح ماژول (Boundaries)",
+        "## 2. Explicit Module Boundaries",
         "",
     ]
 
     boundaries = module.get("boundaries") if isinstance(module.get("boundaries"), dict) else {}
     for label, key in (
-        ("مالک است (`Owns`)", "owns"),
-        ("صراحتاً بیرون مرز است (`Excludes`)", "excludes"),
-        ("قواعد یکپارچگی (`Invariants`)", "invariants"),
-        ("فراخوانندگان مجاز (`Allowed Callers`)", "allowedCallers"),
+        ("Owns", "owns"),
+        ("Excludes", "excludes"),
+        ("Invariants", "invariants"),
+        ("Allowed Callers", "allowedCallers"),
     ):
         items = boundaries.get(key) or []
         lines.append(f"- **{label}:**")
@@ -1322,9 +1322,9 @@ def _render_feature_module(model: dict[str, Any], module: dict[str, Any], profil
 
     lines.extend([
         "",
-        "## ۳. Sliceهای مجاز",
+        "## 3. Allowed Slices",
         "",
-        "| نام Slice | نوع | پوشه‌ها | بازیگر | خلاصهٔ کارکرد | وضعیت | ردیابی (`Traces`) |",
+        "| Slice Name | Type | Folders | Actor | Summary | Status | Traces |",
         "| :--- | :---: | :--- | :--- | :--- | :---: | :--- |",
     ])
     slices = module.get("slices") or []
@@ -1335,7 +1335,7 @@ def _render_feature_module(model: dict[str, Any], module: dict[str, Any], profil
             is_wo = bool(sl.get("workerOnly"))
             if is_wo:
                 has_worker_only = True
-            type_label = f"`{stype}` (فقط Worker)" if is_wo else f"`{stype}`"
+            type_label = f"`{stype}` (Worker-only)" if is_wo else f"`{stype}`"
             folders = ", ".join(slice_folders(sl, profile))
             lines.append(
                 f"| `{sl.get('name', '')}` | {type_label} | `{folders}` | {markdown_cell(sl.get('actor'))} | {markdown_cell(sl.get('summary'))} | `{sl.get('status', 'Confirmed')}` | {markdown_cell(sl.get('traces'))} |"
@@ -1345,18 +1345,18 @@ def _render_feature_module(model: dict[str, Any], module: dict[str, Any], profil
     if has_worker_only:
         lines.extend([
             "",
-            "> **نکتهٔ امنیتی:** اسلایس‌های با برچسب `فقط Worker` نباید به‌عنوان Endpoint عمومی HTTP روی هاست `Api` مپ شوند.",
+            "> **Security Note:** Slices labeled `Worker-only` must not be mapped as public HTTP endpoints on the `Api` host.",
         ])
 
     lines.extend([
         "",
-        "## ۴. موجودیت‌ها و جداول مالکیت‌دار",
+        "## 4. Owned Entities and Tables",
         "",
     ])
     entities = module.get("entities") or []
     if entities:
         lines.extend([
-            "| موجودیت دامنه (Python) | جدول (`schema.table`) | نوع | توضیح | منبع |",
+            "| Domain Entity (Python) | Table (`schema.table`) | Kind | Description | Source |",
             "| :--- | :--- | :---: | :--- | :--- |",
         ])
         for ent in entities:
@@ -1365,16 +1365,16 @@ def _render_feature_module(model: dict[str, Any], module: dict[str, Any], profil
                 f"| `{ent.get('name', '')}` | `{tbl}` | `{ent.get('kind', 'Entity')}` | {markdown_cell(ent.get('description'))} | {markdown_cell(ent.get('sources'))} |"
             )
     else:
-        lines.append("این ماژول مالک هیچ جدولی نیست (Data-Less).")
+        lines.append("This module owns no tables (Data-Less).")
 
     lines.extend([
         "",
-        f"## ۵. ماشین‌های وضعیت ([{out_files['stateMachines']}](../{out_files['stateMachines']}))",
+        f"## 5. State Machines ([{out_files['stateMachines']}](../{out_files['stateMachines']}))",
         "",
     ])
     if owned_sms:
         lines.extend([
-            "| نام State Machine | موجودیت | وضعیت شروع | وضعیت‌های پایانی | Sliceهای گذار |",
+            "| State Machine | Aggregate | Initial State | Terminal States | Transition Slices |",
             "| :--- | :--- | :---: | :--- | :--- |",
         ])
         for sm in owned_sms:
@@ -1384,12 +1384,12 @@ def _render_feature_module(model: dict[str, Any], module: dict[str, Any], profil
                 f"| [{sm_name}](../{out_files['stateMachines']}#{sm_name.lower()}) | `{sm.get('aggregate', '')}` | `{sm.get('initialState', '')}` | {markdown_cell(sm.get('terminalStates'))} | {markdown_cell(tr_slices)} |"
             )
     else:
-        lines.append("ماشین وضعیتی در این ماژول تعریف نشده است.")
+        lines.append("No state machines are defined in this module.")
 
     if outbound:
         lines.extend([
             "",
-            "## ۶. یکپارچگی‌های خروجی (`infrastructure/clients/` و `options/`)",
+            "## 6. Outbound Integrations (`infrastructure/clients/` and `options/`)",
             "",
         ])
         for item in outbound:
@@ -1397,7 +1397,7 @@ def _render_feature_module(model: dict[str, Any], module: dict[str, Any], profil
 
     lines.extend([
         "",
-        "## ۷. سطح عمومی (`contracts/`)",
+        "## 7. Public Surface (`contracts/`)",
         "",
     ])
     if exposes:
@@ -1406,18 +1406,18 @@ def _render_feature_module(model: dict[str, Any], module: dict[str, Any], profil
             f"- **Commands:** {markdown_cell(contracts.get('commands'))}",
             f"- **Read Contracts (Queries):** {markdown_cell(contracts.get('queries'))}",
             f"- **Published Integration Events:** {markdown_cell(contracts.get('events'))}",
-            f"- **مصرف‌کنندگان فعلی (`Consumers`):** {markdown_cell(consumers)}",
+            f"- **Current Consumers:** {markdown_cell(consumers)}",
         ])
     else:
-        lines.append("این ماژول `contracts/` منتشر نمی‌کند (Consumer-only).")
+        lines.append("This module does not publish `contracts/` (Consumer-only).")
 
     lines.extend([
         "",
-        "## ۸. وابستگی‌های مجاز این ماژول (به‌عنوان `Consumer`)",
+        "## 8. Allowed Dependencies of This Module (as `Consumer`)",
         "",
-        "| Producer (لایه) | نوع | Delivery | الگوی Context Map | عضو `contracts/` | ترجمه / ACL | دلیل |",
+        "| Producer (Layer) | Kind | Delivery | Context Map Pattern | `contracts/` Member | Translation / ACL | Reason |",
         "| :--- | :---: | :---: | :---: | :--- | :--- | :--- |",
-        "| `SharedKernel` | فنی | — | — | `Result`, `Error`, `IClock`, `CorrelationId` | — | primitive فنی |",
+        "| `SharedKernel` | Technical | — | — | `Result`, `Error`, `IClock`, `CorrelationId` | — | Technical primitive |",
     ])
     modules_by_name = {m["name"]: m for m in (model.get("modules") or []) if isinstance(m, dict) and m.get("name")}
     for d in consumed_deps:
@@ -1429,7 +1429,7 @@ def _render_feature_module(model: dict[str, Any], module: dict[str, Any], profil
 
     lines.extend([
         "",
-        "## ۹. ADRها و ارجاعات مرتبط",
+        "## 9. Related ADRs and References",
         "",
     ])
     if related_adrs:
@@ -1443,9 +1443,9 @@ def _render_feature_module(model: dict[str, Any], module: dict[str, Any], profil
                 lines.append(f"- `{adr_id}`: {title} (`{adr.get('status', '')}`)")
     else:
         lines.append("- —")
-    lines.append(f"- سؤال‌های باز (`blockingQuestions`): {markdown_cell(blocking_qs)}")
+    lines.append(f"- Open Questions (`blockingQuestions`): {markdown_cell(blocking_qs)}")
     lines.append(
-        f"- اسناد کلان: [`{out_files['contextMap']}`](../{out_files['contextMap']}) · "
+        f"- Macro Documents: [`{out_files['contextMap']}`](../{out_files['contextMap']}) · "
         f"[`{out_files['moduleCatalog']}`](../{out_files['moduleCatalog']}) · "
         f"[`{out_files['entityOwnership']}`](../{out_files['entityOwnership']}) · "
         f"[`{out_files['stateMachines']}`](../{out_files['stateMachines']}) · "
@@ -1470,35 +1470,35 @@ def _render_readme(model: dict[str, Any], profile: dict[str, Any]) -> str:
     adrs = model.get("adrs") or []
 
     lines: list[str] = [
-        f"# مستندات معماری کلان — {solution}",
+        f"# Macro Architecture Documentation — {solution}",
         "",
-        f"> **تولید خودکار (Zero-Drift):** این فهرست مستقیماً از `{out_files['model']}` توسط `validate_model.py --render` ساخته شده است.",
+        f"> **Auto-generated (Zero-Drift):** This index is generated directly from `{out_files['model']}` by `validate_model.py --render`.",
         "",
-        f"- **پروفایل:** `{profile.get('id', '')}`",
-        f"- **حالت طراحی:** `{meta.get('mode', 'macro-foundation')}`",
-        f"- **خلاصه:** {len(modules)} ماژول · {total_slices} Slice · {total_tables} جدول · {total_sms} ماشین وضعیت · {total_hosts} هاست · {len(adrs)} ADR",
+        f"- **Profile:** `{profile.get('id', '')}`",
+        f"- **Design Mode:** `{meta.get('mode', 'macro-foundation')}`",
+        f"- **Summary:** {len(modules)} modules · {total_slices} slices · {total_tables} tables · {total_sms} state machines · {total_hosts} hosts · {len(adrs)} ADRs",
         "",
-        "## ۱. اسناد هسته‌ای معماری",
+        "## 1. Core Architecture Documents",
         "",
-        "| فایل | نقش |",
+        "| File | Role |",
         "| :--- | :--- |",
-        f"| [`{out_files['model']}`]({out_files['model']}) | مدل ساختاری واحد و ماشین‌خوان (SSOT) |",
-        f"| [`{out_files['contextMap']}`]({out_files['contextMap']}) | نمای زمینه (C4 L1/L2)، امنیت/مرز اعتماد، NFRها و واژه‌نامه |",
-        f"| [`{out_files['moduleCatalog']}`]({out_files['moduleCatalog']}) | کاتالوگ ماژول‌ها، لایه‌ها (مرجع تست‌های معماری)، مرزها و نقشهٔ وابستگی |",
-        f"| [`{out_files['entityOwnership']}`]({out_files['entityOwnership']}) | مالکیت یکتای موجودیت/جدول، Schema، ترتیب Migration و FKهای `RESTRICT` |",
-        f"| [`{out_files['stateMachines']}`]({out_files['stateMachines']}) | نمودار و جدول گذار تمام ماشین‌های وضعیت + رفتار خطا و تکرارپذیری |",
-        f"| [`{out_files['deploymentInfrastructure']}`]({out_files['deploymentInfrastructure']}) | پیشنهاد زیرساخت و استقرار از روی Inventory سازمان برای تأیید اپراتور/دواپس |",
-        f"| [`{out_files['openQuestions']}`]({out_files['openQuestions']}) | دفتر سؤال‌های باز (`Q-XXX`) و فرض‌های صریح (`A-XXX`) |",
+        f"| [`{out_files['model']}`]({out_files['model']}) | Single machine-readable structural model (SSOT) |",
+        f"| [`{out_files['contextMap']}`]({out_files['contextMap']}) | Context view (C4 L1/L2), security/trust boundaries, NFRs, and glossary |",
+        f"| [`{out_files['moduleCatalog']}`]({out_files['moduleCatalog']}) | Module catalog, layers (architecture test reference), boundaries, and dependency map |",
+        f"| [`{out_files['entityOwnership']}`]({out_files['entityOwnership']}) | Unique entity/table ownership, schema, migration order, and `RESTRICT` FKs |",
+        f"| [`{out_files['stateMachines']}`]({out_files['stateMachines']}) | Diagrams and transition tables for all state machines + error and idempotency behavior |",
+        f"| [`{out_files['deploymentInfrastructure']}`]({out_files['deploymentInfrastructure']}) | Infrastructure and deployment proposal from organization inventory for operator/DevOps approval |",
+        f"| [`{out_files['openQuestions']}`]({out_files['openQuestions']}) | Register of open questions (`Q-XXX`) and explicit assumptions (`A-XXX`) |",
         "",
-        "## ۲. اسناد خودکار (تولیدشده با `--render`)",
+        "## 2. Auto-generated Documents (generated via `--render`)",
         "",
-        "| فایل | نقش |",
+        "| File | Role |",
         "| :--- | :--- |",
-        f"| [`{out_files['srcTree']}`]({out_files['srcTree']}) | درخت فیزیکی پروژه و ماژول‌ها (مطابق مدل تأییدشده) |",
-        f"| [`{out_files['scaffoldCommands']}`]({out_files['scaffoldCommands']}) | دستورات و مراحل راه‌اندازی Python به ترتیب لایهٔ توپولوژیک |",
-        f"| `{out_files['featuresDir']}/` | مشخصات خودکار تک‌تک ماژول‌ها |",
+        f"| [`{out_files['srcTree']}`]({out_files['srcTree']}) | Physical project and module directory tree (per approved model) |",
+        f"| [`{out_files['scaffoldCommands']}`]({out_files['scaffoldCommands']}) | Python setup commands and steps in topological layer order |",
+        f"| `{out_files['featuresDir']}/` | Auto-generated specifications for individual modules |",
         "",
-        "### مشخصات ماژول‌ها",
+        "### Module Specifications",
         "",
     ]
     for m in modules:
@@ -1506,7 +1506,7 @@ def _render_readme(model: dict[str, Any], profile: dict[str, Any]) -> str:
         lines.append(f"- [`{mname}`]({out_files['featuresDir']}/{mname}.md) — L{m.get('layer', '?')} · `{m.get('subdomain', '')}` · {m.get('purpose', '')}")
 
     if adrs:
-        lines.extend(["", "## ۳. تصمیم‌های معماری (ADRs)", ""])
+        lines.extend(["", "## 3. Architecture Decision Records (ADRs)", ""])
         for adr in adrs:
             adr_file = adr.get("file", "")
             lines.append(f"- [`{adr.get('id', '')}`]({adr_file}) — {adr.get('title', '')} (`{adr.get('status', '')}`)")
@@ -1526,10 +1526,10 @@ def render_outputs(model: dict[str, Any], profile: dict[str, Any], out_dir: Path
 
     src_tree_path = out_dir / out_files["srcTree"]
     src_tree_content = "\n".join([
-        "# درخت پوشه‌های ساختار فیزیکی (Source Tree)",
+        "# Physical Structure Directory Tree (Source Tree)",
         "",
-        f"> **تولید خودکار (Zero-Drift):** این فایل مستقیماً از `{out_files['model']}` توسط `validate_model.py --render` ساخته شده است. دستی ویرایش نکنید.",
-        "> پوشه‌های خالی عمدی (مانند زیرپوشه‌های `domain/`) باید یک فایل `.gitkeep` داشته باشند.",
+        f"> **Auto-generated (Zero-Drift):** This file is generated directly from `{out_files['model']}` by `validate_model.py --render`. Do not edit manually.",
+        "> Intentionally empty directories (such as `domain/` sub-folders) must contain a `.gitkeep` file.",
         "",
         generate_tree(model, profile),
         "",
@@ -1539,9 +1539,9 @@ def render_outputs(model: dict[str, Any], profile: dict[str, Any], out_dir: Path
 
     scaffold_path = out_dir / out_files["scaffoldCommands"]
     scaffold_content = "\n".join([
-        "# دستورهای ساخت اسکلت (Scaffold Commands)",
+        "# Scaffold Commands",
         "",
-        f"> **تولید خودکار (Zero-Drift):** این فایل مستقیماً از `{out_files['model']}` توسط `validate_model.py --render` ساخته شده است. دستی ویرایش نکنید.",
+        f"> **Auto-generated (Zero-Drift):** This file is generated directly from `{out_files['model']}` by `validate_model.py --render`. Do not edit manually.",
         "",
         "```bash",
         generate_scaffold(model, profile),

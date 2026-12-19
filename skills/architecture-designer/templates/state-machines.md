@@ -1,28 +1,27 @@
-# ماشین‌های وضعیت دامنه (Domain State Machines)
+# Domain State Machines
 
-> **منبع حقیقت:** `docs/architecture/architecture.model.yaml` (بخش `stateMachines`)
-> **هدف:** تعریف دقیق، یکپارچه و بدون ابهام چرخهٔ عمر تمام موجودیت‌های جریان‌محور، جلوگیری از `if/else`های
-> پراکنده در `Orchestrator`ها و تضمین سلامت گراف وضعیت‌ها پیش از تولید کد.
-> **الگوی پایتون:** گذارها را با جدول صریح و Enum در دامنه پیاده کن و تغییر وضعیت را به گذار معتبر محدود کن.
-> (بدون کتابخانهٔ بیرونی و بدون `throw Exception` برای گذارهای نامعتبر — بازگشت `Result`).
+> **Source of Truth:** `docs/architecture/architecture.model.yaml` (`stateMachines` section)
+> **Goal:** Define the lifecycle of all flow-driven entities precisely, consistently, and unambiguously; prevent scattered `if/else` logic in `Orchestrator`s; and verify state graph integrity before code generation.
+> **Python Pattern:** Implement transitions with an explicit table and Enum in the domain, and restrict state changes to valid transitions.
+> (No external libraries and no `throw Exception` for invalid transitions — return a typed `Result`).
 
 ---
 
-## ۱. فهرست ماشین‌های وضعیت محصول
+## 1. Product State Machine Inventory
 
-| نام State Machine | ماژول مالک | موجودیت / Aggregate | وضعیت شروع | وضعیت‌های پایانی (`Terminal`) | تعداد وضعیت / گذار | منبع |
+| State Machine Name | Owning Module | Entity / Aggregate | Initial State | `Terminal` States | States / Transitions Count | Source |
 | :--- | :--- | :--- | :---: | :--- | :---: | :--- |
 | `OrderLifecycle` | `Orders` | `Order` | `Draft` | `Shipped`, `Cancelled` | 5 / 7 | `{Brief#3, PITCH-001}` |
 
 ---
 
-## ۲. جزئیات هر ماشین وضعیت
+## 2. State Machine Details
 
-> برای تولید مستقیم بخش نمودار و جدول گذارها از روی مدل می‌توانید از `python scripts/validate_model.py architecture.model.yaml --state-machines` استفاده کنید.
+> To generate the diagram and transition table directly from the model, you can run `python scripts/validate_model.py architecture.model.yaml --state-machines`.
 
 ### OrderLifecycle
 
-مالک `Orders`، موجودیت `Order`، آغاز `Draft`، پایان `Shipped` و `Cancelled`.
+Owner `Orders`, Entity `Order`, Initial `Draft`, Terminal `Shipped` and `Cancelled`.
 
 ```mermaid
 stateDiagram-v2
@@ -39,30 +38,30 @@ stateDiagram-v2
     Cancelled --> [*]
 ```
 
-#### ماتریس گذارهای مجاز
+#### Allowed Transition Matrix
 
-| از وضعیت (`From`) | محرک (`Trigger`) | به وضعیت (`To`) | Slice محرک | پیش‌شرط / Guard | رویداد خروجی (`Emits`) | کد خطای گذار نامعتبر |
+| `From` State | `Trigger` | `To` State | Triggering Slice | Precondition / Guard | Outbound Event (`Emits`) | Invalid Transition Error Code |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `Draft` | `Submit` | `Submitted` | `SubmitOrder` | قلم کاتالوگ فعال و معتبر است | `OrderSubmittedEvent` | `Orders.InvalidStateTransition` |
-| `Draft` | `SubmitFromPartner` | `Submitted` | `SubmitPartnerOrder` | درخواست شریک معتبر و قلم کاتالوگ فعال است | `OrderSubmittedEvent` | `Orders.InvalidStateTransition` |
+| `Draft` | `Submit` | `Submitted` | `SubmitOrder` | Catalog item is active and valid | `OrderSubmittedEvent` | `Orders.InvalidStateTransition` |
+| `Draft` | `SubmitFromPartner` | `Submitted` | `SubmitPartnerOrder` | Partner request is valid and catalog item is active | `OrderSubmittedEvent` | `Orders.InvalidStateTransition` |
 | `Draft` | `Cancel` | `Cancelled` | `CancelOrder` | — | `OrderCancelledEvent` | `Orders.InvalidStateTransition` |
 | `Submitted` | `StartProcessing` | `Processing` | `StartOrderProcessing` | — | `OrderProcessingStartedEvent` | `Orders.InvalidStateTransition` |
 | `Submitted` | `Cancel` | `Cancelled` | `CancelOrder` | — | `OrderCancelledEvent` | `Orders.InvalidStateTransition` |
-| `Processing` | `Ship` | `Shipped` | `ShipOrder` | اطلاعات ارسال کامل است | `OrderShippedEvent` | `Orders.InvalidStateTransition` |
-| `Processing` | `Cancel` | `Cancelled` | `CancelOrder` | هنوز به شرکت حمل تحویل نشده است | `OrderCancelledEvent` | `Orders.InvalidStateTransition` |
+| `Processing` | `Ship` | `Shipped` | `ShipOrder` | Shipping details are complete | `OrderShippedEvent` | `Orders.InvalidStateTransition` |
+| `Processing` | `Cancel` | `Cancelled` | `CancelOrder` | Not yet handed over to shipping carrier | `OrderCancelledEvent` | `Orders.InvalidStateTransition` |
 
-#### نگاشت فایل‌ها برای ایجنت پیاده‌سازی (`arch.generic.md`)
+#### File Mapping for Implementation Agent (`arch.generic.md`)
 
 - `src/orders/domain/aggregates/order.py`
 - `src/orders/domain/value_objects/order_state.py`
 - `src/orders/domain/events.py`
 ---
 
-## ۳. قواعد رفتار خطا، تکرارپذیری (Idempotency) و پیام‌های خارج از ترتیب
+## 3. Error Behavior, Idempotency, and Out-of-Order Message Rules
 
-| رخداد | رفتار مجاز روی وضعیت و سابقه |
+| Event | Allowed Behavior on State and History |
 | :--- | :--- |
-| **پیام تکراری (Duplicate)** | `{ثبت ارجاع به سابقه و بازگرداندن آخرین وضعیت؛ بدون ایجاد گذار دوباره}` |
-| **پیام خارج از ترتیب (Out-of-Order)** | `{حفظ آخرین وضعیت معتبر و ثبت رخداد برای پیگیری/بازپخش؛ ممنوعیت عقب‌گرد وضعیت پایانی}` |
-| **خطای موقت یا Timeout سامانهٔ بیرونی** | `{ثبت علت و زمان‌بندی تلاش مجدد در صف پایدار (Outbox/Worker) بدون از دست رفتن پیام پذیرفته‌شده}` |
-| **رد قطعی / نقض قرارداد** | `{گذار صریح به وضعیت نیازمند اصلاح یا رد درخواست و ثبت خطای typed بدون بازفرستادن خودکار}` |
+| **Duplicate Message** | `{Record reference to history and return latest state; without triggering another transition}` |
+| **Out-of-Order Message** | `{Preserve latest valid state and log event for tracking/replay; prohibit rolling back a terminal state}` |
+| **Transient Error or External System Timeout** | `{Record cause and schedule retry in durable queue (Outbox/Worker) without losing the accepted message}` |
+| **Hard Rejection / Contract Violation** | `{Explicit transition to a state requiring correction or reject request and record typed error without automatic retry}` |

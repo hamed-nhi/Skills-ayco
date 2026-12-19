@@ -82,7 +82,7 @@ export type TableHeadProps = ThHTMLAttributes<HTMLTableCellElement> & {
 
 export function TableHead({
   filter = false,
-  filterAriaLabel = "فیلتر ستون",
+  filterAriaLabel = "Filter column",
   filterDisabled = false,
   onFilter,
   sortDirection,
@@ -129,7 +129,7 @@ export type TableActionsHeadProps = Omit<TableHeadProps, "filter" | "children"> 
   label?: string;
 };
 
-export function TableActionsHead({ label = "عملیات", className, ...rest }: TableActionsHeadProps) {
+export function TableActionsHead({ label = "Actions", className, ...rest }: TableActionsHeadProps) {
   const classNames = className ? `${styles.actionsHead ?? ""} ${className}` : styles.actionsHead;
 
   return (

@@ -8,61 +8,61 @@ import { showcases } from "./showcases";
 import styles from "./gallery.module.css";
 export type {Showcase} from "./ShowcaseFrame";
 
-const layers = [["scope","خروجی‌های ایجنت و پوشش دیزاین‌سیستم"],["principles","اصول و هویت محصول"],["foundation","پایه‌ها و توکن‌ها"],["primitives","اجزای پایه"],["patterns","الگوها و سناریوهای محصول"],["guidelines","راهنمای مصرف"]] as const;
+const layers = [["scope","Agent Outputs & Design System Coverage"],["principles","Principles & Product Identity"],["foundation","Foundations & Tokens"],["primitives","Core Primitives"],["patterns","Patterns & Product Scenarios"],["guidelines","Usage Guidelines"]] as const;
 const standardLayers: {title: string; status: string; tone: "success" | "info" | "neutral"; summary: string}[] = [
-  {title:"۱. شناخت نیاز و هم‌راستایی محصول", status:"پوشش کامل", tone:"success", summary:"استخراج نیازهای ظاهری، حل تناقض بین اسناد و مصاحبه با مدیر محصول."},
-  {title:"۲. اصول طراحی و هویت برند", status:"پوشش نسبی", tone:"info", summary:"اصول طراحی، نام و رنگ محصول؛ بدون طراحی لوگو و تصویرسازی."},
-  {title:"۳. پایه‌ها و توکن‌ها", status:"پوشش نسبی", tone:"info", summary:"رنگ، تم، فونت، فاصله، گوشه و سایه؛ بدون توکن حرکت و انیمیشن."},
-  {title:"۴. اجزای پایه و دسترس‌پذیری", status:"پوشش کامل", tone:"success", summary:"۳۴ جزء آمادهٔ پایه، پوستهٔ ناوبری، راست‌به‌چپ (RTL) و بررسی خوانایی."},
-  {title:"۵. الگوهای ترکیبی و حالت‌ها", status:"پوشش کامل", tone:"success", summary:"الگوهای آماده در ۴ حالت عادی، بارگذاری، خالی و خطا و نمای موبایل."},
-  {title:"۶. راهنمای مصرف و قرارداد فنی", status:"پوشش کامل", tone:"success", summary:"قاعده‌های باید/نباید، قرارداد ماشینی اتصال و راهنمای استفاده."},
-  {title:"۷. کنترل کیفیت و تحویل", status:"پوشش نسبی", tone:"info", summary:"تأیید برنامه، ۶ بررسی خودکار و بستهٔ ZIP؛ بدون همگام‌سازی Figma."},
+  {title:"1. Requirements Discovery & Product Alignment", status:"Full coverage", tone:"success", summary:"Extracting visual requirements, resolving doc conflicts, and interviewing the product manager."},
+  {title:"2. Design Principles & Brand Identity", status:"Partial coverage", tone:"info", summary:"Design principles, product name, and colors; excludes logo and illustration design."},
+  {title:"3. Foundations & Tokens", status:"Partial coverage", tone:"info", summary:"Color, theme, typography, spacing, radius, and elevation; excludes motion and animation tokens."},
+  {title:"4. Core Primitives & Accessibility", status:"Full coverage", tone:"success", summary:"34 ready-to-use base primitives, navigation shell, RTL support, and contrast checks."},
+  {title:"5. Composed Patterns & States", status:"Full coverage", tone:"success", summary:"Ready-made patterns across 4 states (default, loading, empty, error) and mobile view."},
+  {title:"6. Usage Guidelines & Technical Contract", status:"Full coverage", tone:"success", summary:"Do/Avoid rules, machine-readable integration contract, and usage guide."},
+  {title:"7. Quality Assurance & Delivery", status:"Partial coverage", tone:"info", summary:"Plan approval, 6 automated checks, and ZIP bundle; excludes Figma sync."},
 ];
 const agentOutputs: {title: string; inside: string; nextAgent: string}[] = [
   {
-    title:"۱. برنامهٔ مصوب (ds-plan.json و ds-plan.md)",
-    inside:"تصمیم‌های مصاحبه با مدیر محصول، رنگ‌های هر تم، اصول طراحی، فهرست الگوها، حل تناقض‌های اسناد و کد تأیید برنامه.",
-    nextAgent:"به ایجنت بعدی دقیقاً می‌گوید چه تصمیم‌هایی گرفته شده و چرا، تا طراحی صفحات با هدف محصول هم‌راستا بماند.",
+    title:"1. Approved Plan (ds-plan.json & ds-plan.md)",
+    inside:"Product manager interview decisions, per-theme colors, design principles, pattern list, doc conflict resolutions, and plan approval hash.",
+    nextAgent:"Tells the next agent exactly which decisions were made and why, keeping page design aligned with product goals.",
   },
   {
-    title:"۲. کتابخانهٔ کد دیزاین‌سیستم (design-system/)",
-    inside:"اجزای آمادهٔ پایه، استایل رنگ و تم روشن/تیره، فونت فارسی، آیکون‌ها، الگوهای عمومی محصول و فایل توکن‌های استاندارد.",
-    nextAgent:"بلوک‌های سازندهٔ آمادهٔ استفاده را می‌دهد؛ ایجنت UI/UX به‌جای ساخت دوبارهٔ دکمه، جدول یا فرم، مستقیم از همین‌ها صفحه می‌سازد.",
+    title:"2. Design System Code Library (design-system/)",
+    inside:"Ready-to-use base primitives, color and light/dark theme styles, typography, icons, common product patterns, and standard token files.",
+    nextAgent:"Provides ready-made building blocks so the UI/UX agent builds pages directly from them instead of recreating buttons, tables, or forms.",
   },
   {
-    title:"۳. قرارداد فنی اتصال (ds-contract.json)",
-    inside:"مسیر نصب، نام کوتاه مسیرها، وابستگی‌های لازم، ترتیب بارگذاری استایل‌ها و فهرست دقیق نام اجزا و الگوهای قابل استفاده.",
-    nextAgent:"حدس‌زدن فنی را حذف می‌کند؛ ایجنت بعدی بدون خطا می‌داند هر جزء را با چه نامی و از چه مسیری وارد پروژه کند.",
+    title:"3. Technical Integration Contract (ds-contract.json)",
+    inside:"Install path, path aliases, required dependencies, stylesheet load order, and the exact list of available component and pattern names.",
+    nextAgent:"Eliminates technical guesswork so the next agent knows the exact name and import path for every component without errors.",
   },
   {
-    title:"۴. راهنمای مصرف و سابقهٔ تصمیم‌ها (USAGE.md و decisions-log.md)",
-    inside:"روش سادهٔ استفاده از هر الگو، ورودی‌هایی که باید پر شوند و دلیل انتخاب هر تصمیم مهم (مثل قفل ایمنی یا تم).",
-    nextAgent:"کمک می‌کند ایجنت بعدی الگوها را درست به‌کار ببرد و تصمیم‌های قبلی محصول را در صفحات جدید نقض نکند.",
+    title:"4. Usage Guide & Decisions Log (USAGE.md & decisions-log.md)",
+    inside:"Simple instructions for each pattern, required props, and the rationale behind key decisions (such as safety locks or theming).",
+    nextAgent:"Helps the next agent use patterns correctly and avoid violating prior product decisions on new pages.",
   },
   {
-    title:"۵. گالری تعاملی و پروژهٔ شروع (core-app/)",
-    inside:"همین گالری زنده با همهٔ حالت‌های عادی، بارگذاری، خالی و خطا به‌همراه پروژهٔ آمادهٔ پایه (ورود آزمایشی، داشبورد، کاربران و نقش‌ها در /starter).",
-    nextAgent:"هم مرجع بصری زنده است تا شکل واقعی و نمای موبایل دیده شود و هم نقطهٔ شروع آماده برای ساخت صفحات جدید.",
+    title:"5. Interactive Gallery & Starter App (core-app/)",
+    inside:"This live gallery with all default, loading, empty, and error states alongside a ready-made starter app (demo login, dashboard, users, and roles at /starter).",
+    nextAgent:"Serves as both a live visual reference for real appearance and mobile view, and a ready starting point for building new pages.",
   },
   {
-    title:"۶. گزارش سلامت و کیفیت (verification.json)",
-    inside:"نتیجهٔ بررسی خودکار بیلد، خوانایی رنگ‌ها، سازگاری با موبایل، راست‌به‌چپ (RTL)، دسترس‌پذیری و نبود خطا یا اخطار کد.",
-    nextAgent:"اطمینان می‌دهد پایه‌ای که تحویل گرفته شده سالم و آزموده‌شده است؛ اگر موردی ناقص باشد، دقیقاً مشکل را نشان می‌دهد.",
+    title:"6. Health & Quality Report (verification.json)",
+    inside:"Results of automated checks for build, color contrast, mobile responsiveness, RTL support, accessibility, and zero code errors or warnings.",
+    nextAgent:"Ensures the delivered foundation is healthy and tested; if anything is incomplete, it pinpoints the exact issue.",
   },
   {
-    title:"۷. بستهٔ نهایی ZIP و اسکریپت نصب (install-design-system.mjs)",
-    inside:"همهٔ فایل‌های بالا در یک بستهٔ یکجا و نسخه‌دار، به‌همراه اسکریپت نصب و به‌روزرسانی امن.",
-    nextAgent:"تحویل تمیز و قابل حمل به پروژهٔ بعدی را ممکن می‌کند و هنگام به‌روزرسانی، تغییرات اختصاصی پروژهٔ مصرف‌کننده را پاک نمی‌کند.",
+    title:"7. Final ZIP Bundle & Install Script (install-design-system.mjs)",
+    inside:"All of the above files in a single versioned package, along with a safe install and update script.",
+    nextAgent:"Enables clean, portable handoff to the next project and preserves consumer project customizations during updates.",
   },
 ];
-const colors = {primary:"رنگ اصلی", accent:"تأکید",surface:"سطح",border:"مرز",neutral:"خنثی",info:"اطلاع",success:"موفقیت",warning:"هشدار",danger:"خطر",foreground:"متن اصلی",secondaryText:"متن فرعی",strongSuccess:"موفقیت پررنگ",strongWarning:"هشدار پررنگ",strongDanger:"خطر پررنگ"};
-const typeScale = {heading:"عنوان",body:"متن اصلی",caption:"توضیح کوتاه"};
-const typeSamples = {heading:identity.displayName,body:identity.subtitle,caption:"آخرین به‌روزرسانی"};
+const colors = {primary:"Primary", accent:"Accent",surface:"Surface",border:"Border",neutral:"Neutral",info:"Info",success:"Success",warning:"Warning",danger:"Danger",foreground:"Foreground",secondaryText:"Secondary text",strongSuccess:"Strong success",strongWarning:"Strong warning",strongDanger:"Strong danger"};
+const typeScale = {heading:"Heading",body:"Body",caption:"Caption"};
+const typeSamples = {heading:identity.displayName,body:identity.subtitle,caption:"Last updated"};
 const tones = ["neutral", "info", "success", "warning", "danger"] as const;
-const scaleLabels: Record<string, string> = {spacing:"مقیاس فاصله‌گذاری",radius:"گردی گوشه‌ها",elevation:"سایه و ارتفاع",grid:"شبکه و نقطهٔ شکست"};
+const scaleLabels: Record<string, string> = {spacing:"Spacing scale",radius:"Border radius",elevation:"Elevation & shadow",grid:"Grid & breakpoints"};
 const guidance = [
-  ["سلسله‌مراتب دکمه‌ها", "برای هر تصمیم یک اقدام اصلی نمایش دهید.", "دو دکمهٔ هم‌اهمیت برای یک تصمیم قرار ندهید."],
-  ["وضعیت و بازخورد", "معنای وضعیت را با متن و نشانه در کنار رنگ منتقل کنید.", "کاربر را برای فهم خطا یا موفقیت به رنگ وابسته نکنید."],
+  ["Button hierarchy", "Show one primary action per decision.", "Do not place two equally emphasized buttons for a single decision."],
+  ["Status and feedback", "Convey status meaning with text and badges alongside color.", "Do not rely on color alone for the user to understand errors or success."],
 ];
 type ShellPlan = { showcaseId: string; previews: {label: string; layout: "sidebar" | "top"; footer: boolean; collapsible: boolean}[] };
 const shellPlan = identity.appShell as ShellPlan | null;
@@ -75,10 +75,10 @@ function ShellPreview({ label, layout, footer, collapsible }: ShellPlan["preview
   return <div data-ds-shell-preview={layout} data-ds-shell-footer={footer} data-ds-shell-collapsible={collapsible}>
     <h4>{label}</h4>
     <AppShell brand={identity.displayName} layout={layout === "sidebar" ? "side" : "top"} menuLabel={label} activeHref="#primitives"
-      links={expanded ? [{href:"#primitives", label:"نمای کلی"}, {href:"#patterns", label:"الگوها"}] : []}
-      footer={footer ? <Link href="#guidelines">راهنما</Link> : undefined}
-      actions={collapsible ? <Button appearance="outlined" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>نمایش منو</Button> : undefined}>
-      <p>ناحیهٔ محتوا و نمونهٔ ناوبری {label}</p>
+      links={expanded ? [{href:"#primitives", label:"Overview"}, {href:"#patterns", label:"Patterns"}] : []}
+      footer={footer ? <Link href="#guidelines">Guidelines</Link> : undefined}
+      actions={collapsible ? <Button appearance="outlined" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>Toggle menu</Button> : undefined}>
+      <p>Content area and {label} navigation sample</p>
     </AppShell>
   </div>;
 }
@@ -95,7 +95,7 @@ function luminance(value: string) {
 function contrast(foreground: string, background: string) {
   const a = luminance(foreground);
   const b = luminance(background);
-  return a === undefined || b === undefined ? "نیازمند اندازه‌گیری" : ((Math.max(a,b) + 0.05) / (Math.min(a,b) + 0.05)).toFixed(2) + ":1";
+  return a === undefined || b === undefined ? "Needs measurement" : ((Math.max(a,b) + 0.05) / (Math.min(a,b) + 0.05)).toFixed(2) + ":1";
 }
 function entries<K extends string,V>(map:Record<K,V>){return Object.entries(map) as [K,V][];}
 function jump(id:string){window.location.hash=id;}
@@ -103,7 +103,7 @@ export default function Gallery() {
   const [theme,setTheme] = useState<"light" | "dark">(identity.themeMode === "dark" ? "dark" : "light");
   const [active,setActive]=useState<string>("scope");
   const [page,setPage]=useState(1);
-  const [selection,setSelection]=useState("همه");
+  const [selection,setSelection]=useState("All");
   const [tab,setTab]=useState(0);
   const [toast,setToast]=useState(false);
   const dialog=useRef<HTMLDialogElement>(null);
@@ -130,41 +130,41 @@ export default function Gallery() {
   const values = (identity.themeValues as Record<string, typeof identity.values>)[theme] ?? identity.values;
   return <div dir="rtl" data-theme={theme} className={styles.shell}>
     <aside className={styles.sidebar}><strong>{identity.displayName}</strong>
-      <nav aria-label="بخش‌های دیزاین‌سیستم">{layers.map(([id,label])=><Link key={id} aria-current={active===id?"location":undefined} href={"#"+id}>{label}</Link>)}</nav>
-      <Link className={styles.starter} href="/starter">قالب مرجع پایه ↗</Link>
+      <nav aria-label="Design system sections">{layers.map(([id,label])=><Link key={id} aria-current={active===id?"location":undefined} href={"#"+id}>{label}</Link>)}</nav>
+      <Link className={styles.starter} href="/starter">Starter template ↗</Link>
     </aside>
     <main className={styles.gallery}>
-      <header><h1>دیزاین‌سیستم {identity.displayName}</h1><p>{identity.subtitle}</p>
-        {identity.themeMode === "dual" && <div role="group" aria-label="حالت نمایش" className={styles.controls}><Button appearance={theme === "light" ? "filled" : "outlined"} aria-pressed={theme === "light"} onClick={() => setTheme("light")}>حالت روشن</Button><Button appearance={theme === "dark" ? "filled" : "outlined"} aria-pressed={theme === "dark"} onClick={() => setTheme("dark")}>حالت تیره</Button></div>}
+      <header><h1>{identity.displayName} Design System</h1><p>{identity.subtitle}</p>
+        {identity.themeMode === "dual" && <div role="group" aria-label="Display mode" className={styles.controls}><Button appearance={theme === "light" ? "filled" : "outlined"} aria-pressed={theme === "light"} onClick={() => setTheme("light")}>Light mode</Button><Button appearance={theme === "dark" ? "filled" : "outlined"} aria-pressed={theme === "dark"} onClick={() => setTheme("dark")}>Dark mode</Button></div>}
         <div className={styles.controls}>
-          <StatusBadge tone="success">برنامه تأیید شده</StatusBadge>
-          {revisionVersion && <span>نسخه {revisionVersion.replace(/\d/g, digit => Number(digit).toLocaleString("fa-IR"))}</span>}
-          <time dateTime={identity.revision.approvedAt} data-approval-status={identity.revision.status}>{new Intl.DateTimeFormat("fa-IR", {dateStyle:"medium",timeZone:"Asia/Tehran"}).format(new Date(identity.revision.approvedAt))}</time>
+          <StatusBadge tone="success">Plan approved</StatusBadge>
+          {revisionVersion && <span>Version {revisionVersion}</span>}
+          <time dateTime={identity.revision.approvedAt} data-approval-status={identity.revision.status}>{new Intl.DateTimeFormat("en-US", {dateStyle:"medium"}).format(new Date(identity.revision.approvedAt))}</time>
         </div>
       </header>
       <section id="scope">
         <details className={`${styles.card} ${styles.scopeDisclosure}`}>
           <summary className={styles.scopeSummary}>
-            <span>خروجی‌های این ایجنت چیست و چه کمکی به ایجنت بعدی می‌کند؟</span>
-            <StatusBadge tone="info">۷ خروجی تحویلی · پوشش دیزاین‌سیستم</StatusBadge>
+            <span>What does this agent output and how does it help the next agent?</span>
+            <StatusBadge tone="info">7 Deliverables · Design System Coverage</StatusBadge>
           </summary>
           <div className={styles.scopeBody}>
             <div>
               <div className={styles.coverageBanner}>
-                <h3>خروجی‌های این ایجنت و فایدهٔ آن‌ها برای ایجنت بعدی (UI/UX)</h3>
-                <p>در ادامه به زبان ساده آمده که دقیقاً چه فایل‌هایی تولید می‌شود، داخل هرکدام چیست و چطور کار ایجنت بعدی را برای ساخت صفحات محصول ساده و مطمئن می‌کند:</p>
+                <h3>Agent Outputs and Their Value for the Next Agent (UI/UX)</h3>
+                <p>Below is a plain-language breakdown of exactly which files are generated, what each contains, and how it makes building product pages simpler and safer for the next agent:</p>
               </div>
               <div className={styles.coverageList}>
                 {agentOutputs.map(({title,inside,nextAgent})=><div className={styles.coverageRow} key={title}>
                   <div className={styles.coverageTitle}><strong>{title}</strong></div>
-                  <div className={styles.coverageInside}><strong>داخلش چیست؟</strong><p>{inside}</p></div>
-                  <div className={styles.coverageWhy}><strong>کمک به ایجنت بعدی (UI/UX)</strong><p>{nextAgent}</p></div>
+                  <div className={styles.coverageInside}><strong>What is inside?</strong><p>{inside}</p></div>
+                  <div className={styles.coverageWhy}><strong>How it helps the next agent (UI/UX)</strong><p>{nextAgent}</p></div>
                 </div>)}
               </div>
             </div>
             <div>
-              <h3>این ۷ خروجی در مقایسه با یک دیزاین‌سیستم استاندارد</h3>
-              <p className={styles.scopeLead}>برای مقایسهٔ شفاف، وضعیت پوشش هر لایهٔ استاندارد دیزاین‌سیستم در این ایجنت:</p>
+              <h3>These 7 Deliverables Compared to a Standard Design System</h3>
+              <p className={styles.scopeLead}>For transparent comparison, the coverage status of each standard design system layer in this agent:</p>
               <div className={styles.standardGrid}>
                 {standardLayers.map(({title,status,tone,summary})=><div className={styles.standardItem} key={title}>
                   <div className={styles.standardHead}><strong>{title}</strong><StatusBadge tone={tone}>{status}</StatusBadge></div>
@@ -172,8 +172,8 @@ export default function Gallery() {
                 </div>)}
               </div>
               <div className={styles.outOfScope}>
-                <strong>آنچه بیرون از کار این ایجنت است (مراحل بعدی)</strong>
-                <p>طراحی لوگو و تصویرسازی، کار با Figma، انیمیشن و صدا، ساخت صفحات نهایی محصول، اتصال واقعی به سرور و ورود کاربران، و بررسی با صفحه‌خوان واقعی.</p>
+                <strong>Out of Scope for This Agent (Next Steps)</strong>
+                <p>Logo and illustration design, Figma workflows, animation and sound, building final product pages, live backend and user auth integration, and testing with a real screen reader.</p>
               </div>
             </div>
           </div>
@@ -182,16 +182,16 @@ export default function Gallery() {
       <section id="principles"><h2>{layers[1][1]}</h2>
         <div className={styles.card}>
           {identity.principles.length ? <ul className={styles.principles}>{(identity.principles as {title:string;decision:string;source:string}[]).map(({title,decision,source})=>
-            <li key={decision}><strong>{title}: </strong>{decision}<small>{source}</small></li>)}</ul> : <p>اصول طراحی در برنامهٔ این نسخه ثبت نشده‌اند.</p>}
+            <li key={decision}><strong>{title}: </strong>{decision}<small>{source}</small></li>)}</ul> : <p>No design principles were recorded in this version's plan.</p>}
         </div>
       </section>
       <section id="foundation"><h2>{layers[2][1]}</h2>
-        <div className={styles.card}><h3>پالت رنگ و نقش کاربردی</h3><div className={styles.palette}>
+        <div className={styles.card}><h3>Color Palette & Semantic Roles</h3><div className={styles.palette}>
           {entries(colors).map(([role,label])=><div key={role}><span aria-hidden className={styles.chip} style={{backgroundColor:"var("+values[role].token+")"}}/>
             <strong>{label}</strong></div>)}
         </div></div>
         <div className={styles.card}>
-          <h3>تایپوگرافی و تراکم</h3>
+          <h3>Typography & Density</h3>
           <dl className={styles.typeSamples}>
             {entries(typeScale).map(([role,label])=><div key={role}>
               <dt>{label}</dt>
@@ -203,85 +203,85 @@ export default function Gallery() {
           {(identity.typographySpecimens as {label: string; sample: string}[]).map(({label,sample}) =>
             <div key={label} data-ds-typography-specimen className={styles.specimen}><h4>{label}</h4>
               <p style={{font:"var("+values.body.token+")"}}><bdi dir="auto">{sample}</bdi></p></div>)}
-          {identity.density && <p>تراکم {identity.density}</p>}
+          {identity.density && <p>Density: {identity.density}</p>}
         </div>
-        <div className={styles.card}><h3>فاصله، گوشه‌ها، سایه و شبکه</h3>
+        <div className={styles.card}><h3>Spacing, Radius, Elevation & Grid</h3>
           <div className={styles.foundationGrid}>
             {Object.entries(identity.scales as Record<string,{token:string;value:string}[]>).map(([group, tokens])=>
               <div key={group} data-foundation-group={group}><h4>{scaleLabels[group] ?? group}</h4>
                 <div className={styles.scale} data-scale={group} aria-hidden>{group==="grid"
                   ? Array.from({length:Number(tokens[0]?.value)},(_,index)=><span key={index}/>)
                   : null}</div>
-                {group === "grid" ? <small>{Number(tokens[0]?.value).toLocaleString("fa-IR")} ستون در دسکتاپ · چینش تطبیقی در عرض کمتر</small> :
+                {group === "grid" ? <small>{Number(tokens[0]?.value)} columns on desktop · responsive layout on smaller widths</small> :
                   <div className={styles.scale} data-scale={group}>{tokens.map(({token,value})=>
                     <figure key={token}><span aria-hidden style={group==="spacing" ? {inlineSize:"var("+token+")"} : group==="radius" ? {borderRadius:"var("+token+")"} : {boxShadow:"var("+token+")"}}/>
-                      <figcaption>{group === "elevation" ? ({"--ds-elevation-overlay":"لایهٔ شناور","--ds-elevation-raised":"سطح برجسته","--ds-elevation-flat":"سطح تخت"} as Record<string,string>)[token] ?? "سطح" : group === "radius" && token.endsWith("-full") ? "کپسولی" : `${parseFloat(value).toLocaleString("fa-IR")} پیکسل`}</figcaption>
+                      <figcaption>{group === "elevation" ? ({"--ds-elevation-overlay":"Overlay layer","--ds-elevation-raised":"Raised surface","--ds-elevation-flat":"Flat surface"} as Record<string,string>)[token] ?? "Surface" : group === "radius" && token.endsWith("-full") ? "Pill" : `${parseFloat(value)} px`}</figcaption>
                     </figure>)}</div>}
               </div>)}
           </div>
         </div>
         <details className={styles.card} id="design-specifications">
-          <summary>مشخصات فنی اجرا، توکن‌ها و کنتراست</summary>
+          <summary>Run Specifications, Tokens & Contrast</summary>
           <dl className={styles.specs}>
-            <div><dt>شناسهٔ اجرا</dt><dd><code dir="ltr">{identity.revision.runId}</code></dd></div>
-            <div><dt>هش برنامه</dt><dd><code dir="ltr">{identity.revision.planHash}</code></dd></div>
+            <div><dt>Run ID</dt><dd><code dir="ltr">{identity.revision.runId}</code></dd></div>
+            <div><dt>Plan Hash</dt><dd><code dir="ltr">{identity.revision.planHash}</code></dd></div>
           </dl>
           <dl className={styles.specs}>
-            {[...entries(colors), ...entries(typeScale), ["spacing","فاصلهٔ پایه"] as const].map(([role,label])=><div key={role}>
+            {[...entries(colors), ...entries(typeScale), ["spacing","Base spacing"] as const].map(([role,label])=><div key={role}>
               <dt>{label}</dt>
               <dd><code dir="ltr">{values[role].token}</code><code dir="ltr">{values[role].value}</code></dd>
             </div>)}
           </dl>
           <dl className={styles.specs}>{Object.entries(identity.scales as Record<string,{token:string;value:string}[]>).map(([group,tokens])=>
             <div key={group}><dt>{scaleLabels[group] ?? group}</dt><dd>{tokens.map(({token,value})=><code key={token} dir="ltr">{token} = {value}</code>)}</dd></div>)}</dl>
-          <h4>کنتراست متن روی سطح</h4>
-          <ul><li>متن اصلی <bdi dir="ltr">{contrast(values.foreground.value, values.surface.value)}</bdi></li>
-            <li>متن دکمه روی رنگ اصلی <bdi dir="ltr">{contrast(values.buttonText.value, values.primary.value)}</bdi></li>
-            <li>متن دکمه روی رنگ تأکید <bdi dir="ltr">{contrast(values.buttonText.value, values.accent.value)}</bdi></li>
-            <li>متن فرعی <bdi dir="ltr">{contrast(values.secondaryText.value, values.surface.value)}</bdi></li>
-            <li>متن موفقیت <bdi dir="ltr">{contrast(values.strongSuccess.value, values.success.value)}</bdi></li>
-            <li>متن هشدار <bdi dir="ltr">{contrast(values.warningText.value, values.warning.value)}</bdi></li>
-            <li>متن خطا <bdi dir="ltr">{contrast(values.strongDanger.value, values.danger.value)}</bdi></li></ul>
-          <p>حداقل نسبت برای متن معمولی در سطح AA برابر ۴٫۵ به ۱ است.</p>
+          <h4>Text-on-Surface Contrast</h4>
+          <ul><li>Primary text <bdi dir="ltr">{contrast(values.foreground.value, values.surface.value)}</bdi></li>
+            <li>Button text on primary <bdi dir="ltr">{contrast(values.buttonText.value, values.primary.value)}</bdi></li>
+            <li>Button text on accent <bdi dir="ltr">{contrast(values.buttonText.value, values.accent.value)}</bdi></li>
+            <li>Secondary text <bdi dir="ltr">{contrast(values.secondaryText.value, values.surface.value)}</bdi></li>
+            <li>Success text <bdi dir="ltr">{contrast(values.strongSuccess.value, values.success.value)}</bdi></li>
+            <li>Warning text <bdi dir="ltr">{contrast(values.warningText.value, values.warning.value)}</bdi></li>
+            <li>Danger text <bdi dir="ltr">{contrast(values.strongDanger.value, values.danger.value)}</bdi></li></ul>
+          <p>The minimum contrast ratio for normal text at WCAG AA is 4.5:1.</p>
         </details>
       </section>
       <section id="primitives"><h2>{layers[3][1]}</h2>
-        <ShowcaseFrame id="control-hierarchy" title="سلسله‌مراتب کنترل‌ها" states={{default:<div className={styles.controls}>
-          <Button size="medium">اقدام اصلی</Button><Button size="medium" appearance="outlined">اقدام دوم</Button>
-          <Button size="medium" appearance="text">اقدام کم‌تأکید</Button><Button size="medium" disabled>غیرفعال</Button><CheckboxField label="انتخاب"/></div>}}/>
-        <div className={styles.card}><h3>ورودی، انتخاب و بازخورد</h3>
-          <div className={styles.fieldSamples}><TextField labelPosition="above" label="عنوان" description="برای مشاهدهٔ فوکوس وارد فیلد شوید"/><TextField labelPosition="above" label="شناسه" error="شناسه را وارد کنید"/></div>
-          <h4>فهرست بازشو</h4>
-          <Dropdown trigger={<Button appearance="outlined">وضعیت · {selection} <span aria-hidden>▾</span></Button>}>{["همه","باز","بسته"].map(value=><DropdownOption key={value} selected={value===selection} onClick={()=>setSelection(value)}>{value}</DropdownOption>)}</Dropdown>
-          <h4>اعلان موقت</h4>
-          <Button appearance="outlined" onClick={()=>setToast(true)}>نمایش اعلان</Button>
-          {toast && <Toast className={styles.feedback} dismissLabel="بستن اعلان" onDismiss={()=>setToast(false)}>نمایش موارد · {selection}</Toast>}
-          <h4>صفحه‌بندی</h4>
-          <Pagination aria-label="صفحه‌بندی نتایج" previousDisabled={page===1} nextDisabled={page===3} onPrevious={()=>setPage(page-1)} onNext={()=>setPage(page+1)}>{[1,2,3].map(n=><PaginationPage selected={page===n} key={n} onClick={()=>setPage(n)}>{n.toLocaleString("fa-IR")}</PaginationPage>)}</Pagination>
+        <ShowcaseFrame id="control-hierarchy" title="Control Hierarchy" states={{default:<div className={styles.controls}>
+          <Button size="medium">Primary action</Button><Button size="medium" appearance="outlined">Secondary action</Button>
+          <Button size="medium" appearance="text">Low-emphasis action</Button><Button size="medium" disabled>Disabled</Button><CheckboxField label="Select"/></div>}}/>
+        <div className={styles.card}><h3>Input, Selection & Feedback</h3>
+          <div className={styles.fieldSamples}><TextField labelPosition="above" label="Title" description="Focus the field to inspect its focus ring"/><TextField labelPosition="above" label="ID" error="Enter an ID"/></div>
+          <h4>Dropdown Menu</h4>
+          <Dropdown trigger={<Button appearance="outlined">Status · {selection} <span aria-hidden>▾</span></Button>}>{["All","Open","Closed"].map(value=><DropdownOption key={value} selected={value===selection} onClick={()=>setSelection(value)}>{value}</DropdownOption>)}</Dropdown>
+          <h4>Toast Notification</h4>
+          <Button appearance="outlined" onClick={()=>setToast(true)}>Show notification</Button>
+          {toast && <Toast className={styles.feedback} dismissLabel="Dismiss notification" onDismiss={()=>setToast(false)}>Showing items · {selection}</Toast>}
+          <h4>Pagination</h4>
+          <Pagination aria-label="Results pagination" previousDisabled={page===1} nextDisabled={page===3} onPrevious={()=>setPage(page-1)} onNext={()=>setPage(page+1)}>{[1,2,3].map(n=><PaginationPage selected={page===n} key={n} onClick={()=>setPage(n)}>{n}</PaginationPage>)}</Pagination>
         </div>
-        <div className={styles.card}><h3>هشدارهای درون صفحه</h3>
+        <div className={styles.card}><h3>Inline Alerts</h3>
           <div className={styles.alerts}>{(["info","success","warning","danger"] as const).map((tone,i)=>
-            <div key={tone} data-tone={tone}><StatusBadge tone={tone}>{colors[tone]}</StatusBadge><p>{["نتایج به‌روزرسانی شدند.","تغییرات ذخیره شد.","مدارک را پیش از ارسال مرور کنید.","ثبت انجام نشد. دوباره تلاش کنید."][i]}</p></div>)}</div>
+            <div key={tone} data-tone={tone}><StatusBadge tone={tone}>{colors[tone]}</StatusBadge><p>{["Results have been updated.","Changes saved.","Review documents before submitting.","Submission failed. Please try again."][i]}</p></div>)}</div>
         </div>
-        <div className={styles.card}><h3>تب‌ها، پنجرهٔ گفت‌وگو و تاریخ‌گیر</h3>
-          <TabList aria-label="نمایش اطلاعات نمونه">{["نمای کلی","جزئیات"].map((label,index)=>
+        <div className={styles.card}><h3>Tabs, Dialog & Date Picker</h3>
+          <TabList aria-label="Sample information view">{["Overview","Details"].map((label,index)=>
             <Tab key={label} selected={index===tab} aria-pressed={index===tab} onClick={()=>setTab(index)}>{label}</Tab>)}</TabList>
-          <p role="status">{tab===0 ? "نمای کلی اطلاعات نمونه" : "جزئیات اطلاعات نمونه"}</p>
-          <Button appearance="outlined" onClick={()=>dialog.current?.showModal()}>باز کردن پنجرهٔ تأیید</Button>
+          <p role="status">{tab===0 ? "Sample information overview" : "Sample information details"}</p>
+          <Button appearance="outlined" onClick={()=>dialog.current?.showModal()}>Open confirmation dialog</Button>
           <dialog ref={dialog} className={styles.dialog} aria-labelledby="gallery-dialog-title">
-            <h4 id="gallery-dialog-title">تأیید تغییرات</h4><p>برای بازگشت به گالری، پنجره را ببندید.</p>
-            <Button onClick={()=>dialog.current?.close()}>بستن پنجره</Button>
+            <h4 id="gallery-dialog-title">Confirm Changes</h4><p>Close the dialog to return to the gallery.</p>
+            <Button onClick={()=>dialog.current?.close()}>Close dialog</Button>
           </dialog>
-          <h4>تاریخ‌گیر شمسی</h4><DatePicker/>
+          <h4>Date Picker</h4><DatePicker/>
         </div>
-        {shellPlan && <ShowcaseFrame id={shellPlan.showcaseId} title="پوستهٔ برنامه" states={{default:
+        {shellPlan && <ShowcaseFrame id={shellPlan.showcaseId} title="App Shell" states={{default:
           shellPlan.previews.map(preview => <ShellPreview key={preview.label} {...preview}/>)
         }}/>}
-        <ShowcaseFrame id="semantic-status" title="معنای وضعیت‌ها" states={{default:<div className={styles.controls}>{tones.map(tone=>
+        <ShowcaseFrame id="semantic-status" title="Semantic Statuses" states={{default:<div className={styles.controls}>{tones.map(tone=>
           <StatusBadge key={tone} tone={tone}>{colors[tone]}</StatusBadge>)}</div>}}/>
       </section>
       <section id="patterns"><h2>{layers[4][1]}</h2>
-        <Dropdown trigger={<Button appearance="outlined">رفتن به یک الگو <span aria-hidden>▾</span></Button>}>{patterns.map(({id,title})=><DropdownOption key={id} onClick={()=>jump(id+"-title")}>{title}</DropdownOption>)}</Dropdown>
+        <Dropdown trigger={<Button appearance="outlined">Jump to a pattern <span aria-hidden>▾</span></Button>}>{patterns.map(({id,title})=><DropdownOption key={id} onClick={()=>jump(id+"-title")}>{title}</DropdownOption>)}</Dropdown>
         {patterns.map(item=><ShowcaseFrame key={item.id} {...item} pageTheme={theme} allowThemePreview={identity.themeMode === "dual"} recommendedTheme={(identity.itemThemes as Record<string,"light"|"dark">)[item.id] ?? item.theme} viewport={(identity.viewports as Record<string,"desktop"|"mobile">)[item.id] ?? item.viewport}/>)}
       </section>
       <section id="guidelines"><h2>{layers[5][1]}</h2>
@@ -289,11 +289,11 @@ export default function Gallery() {
           .filter(rule => {
             const text = `${rule.title} ${rule.do} ${rule.avoid}`;
             const duplicatesCore = guidance.some(([coreTitle]) => coreTitle === rule.title) ||
-              (/تکیه صرف بر رنگ|وابسته.*رنگ|فقط.*رنگ/.test(text) && !/قفل|ایمنی|اکیپ|میدانی|شب/.test(text));
+              (/rely solely on color|color alone|depend.*color/i.test(text) && !/lock|safety|crew|field|night/i.test(text));
             return !duplicatesCore;
           })
           .map(rule => [rule.title, rule.do, rule.avoid])].map(([title,doThis,avoid])=><div className={styles.card} key={title}>
-          <h3>{title}</h3><dl className={styles.guidance}><div data-guidance="do"><dt><svg aria-hidden viewBox="0 0 16 16"><path d="m3 8 3 3 7-7"/></svg>باید</dt><dd>{doThis}</dd></div><div data-guidance="avoid"><dt><svg aria-hidden viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></svg>نباید</dt><dd>{avoid}</dd></div></dl>
+          <h3>{title}</h3><dl className={styles.guidance}><div data-guidance="do"><dt><svg aria-hidden viewBox="0 0 16 16"><path d="m3 8 3 3 7-7"/></svg>Do</dt><dd>{doThis}</dd></div><div data-guidance="avoid"><dt><svg aria-hidden viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></svg>Avoid</dt><dd>{avoid}</dd></div></dl>
         </div>)}
       </section>
     </main></div>;

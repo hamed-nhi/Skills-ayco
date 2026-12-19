@@ -5,20 +5,20 @@ import styles from "./dashboard.module.css";
 
 export function ListStatus({ status, users = false }: { status: AdminFailure["status"]; users?: boolean }) {
   if (status === "unconfigured") {
-    if (users) return <div><strong>اتصال به سرویس کاربران تنظیم نشده است</strong><p>از مدیر سامانه بخواهید اتصال را بررسی کند.</p></div>;
-    return <div><strong>اتصال به سرویس نقش‌ها تنظیم نشده است</strong><p>پس از تنظیم اتصال، نقش‌ها در این صفحه نمایش داده می‌شوند.</p></div>;
+    if (users) return <div><strong>Users service connection is not configured</strong><p>Ask your system administrator to check the connection.</p></div>;
+    return <div><strong>Roles service connection is not configured</strong><p>Once configured, roles will be displayed on this page.</p></div>;
   }
   if (status === "unauthenticated") {
-    return <p>سرویس مدیریت نشست را نپذیرفت. <Link href="/login/start">ورود دوباره</Link></p>;
+    return <p>The management service rejected the session. <Link href="/login/start">Sign in again</Link></p>;
   }
   if (status === "service-auth-rejected") {
-    return <p>اتصال به سرویس کاربران برقرار نشد. از مدیر سامانه بخواهید دسترسی سرویس را بررسی کند.</p>;
+    return <p>Could not connect to the users service. Ask your system administrator to check service access.</p>;
   }
-  if (status === "forbidden") return <p>شما مجوز مشاهدهٔ این فهرست را ندارید.</p>;
-  if (status === "not-found") return <p>رکورد درخواستی در دسترس نیست.</p>;
-  if (status === "invalid") return <p>سرویس 3i درخواست را نپذیرفت.</p>;
-  if (status === "rate-limited") return <p>درخواست‌های زیادی ارسال شده است. کمی بعد دوباره تلاش کنید.</p>;
-  return <p>دریافت فهرست ممکن نشد. کمی بعد دوباره تلاش کنید.</p>;
+  if (status === "forbidden") return <p>You do not have permission to view this list.</p>;
+  if (status === "not-found") return <p>The requested record is not available.</p>;
+  if (status === "invalid") return <p>The 3i service rejected the request.</p>;
+  if (status === "rate-limited") return <p>Too many requests have been sent. Please try again shortly.</p>;
+  return <p>Could not load the list. Please try again shortly.</p>;
 }
 
 export function ListReadState({ status, users }: { status: AdminFailure["status"]; users?: boolean }) {

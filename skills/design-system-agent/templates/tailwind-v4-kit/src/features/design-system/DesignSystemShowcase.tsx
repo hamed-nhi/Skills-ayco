@@ -40,14 +40,14 @@ export function DesignSystemShowcase() {
             </div>
             <div>
               <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-text-primary">
-                سیستم طراحی رابط کاربری (پیش‌نمایش توکن‌ها و اجزا)
+                UI Design System (Tokens & Components Preview)
               </h1>
               <p className="text-sm text-text-secondary mt-1">
-                پالت اختصاصی{' '}
+                Custom{' '}
                 <span className="text-accent-400 font-medium">
                   Warm Charcoal + Smoky Terracotta
-                </span>
-                ، تایپوگرافی هماهنگ، و الگوهای تعاملی چت‌بات
+                </span>{' '}
+                palette, harmonious typography, and interactive chatbot patterns
               </p>
             </div>
           </div>
@@ -58,10 +58,10 @@ export function DesignSystemShowcase() {
           <div>
             <h2 className="text-xl font-semibold text-text-primary flex items-center gap-2">
               <StackIcon className="h-5 w-5 text-accent-400" weight="duotone" />
-              ۱. پالت رنگ زغالی گرم و سطوح پس‌زمینه (Warm Charcoal Surfaces)
+              1. Warm Charcoal Palette & Background Surfaces
             </h2>
             <p className="text-sm text-text-secondary mt-1">
-              خاکستری‌های زغالی با ته‌رنگ ملایم قهوه‌ای/خاکی بدون رنگ مشکی مطلق برای هماهنگی با
+              Charcoal grays with subtle brown/earthy undertones—avoiding pure black—to harmonize with
               Terracotta
             </p>
           </div>
@@ -108,10 +108,10 @@ export function DesignSystemShowcase() {
           <div className="rounded-lg border border-border-default bg-surface-panel p-5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <h3 className="text-sm font-medium text-text-secondary">
-                طیف خاک رس پخته (Smoky Terracotta Accent & Button Fill System)
+                Smoky Terracotta Accent & Button Fill System
               </h3>
               <span className="text-xs text-accent-400">
-                توکن فیل دکمه پرایمری (#9c4d33) با متن سفید گرم (#f5f2eb) • کنتراست ۵.۳۳:۱ (WCAG AA)
+                Primary button fill token (#9c4d33) with warm white text (#f5f2eb) • Contrast 5.33:1 (WCAG AA)
               </span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-6 gap-3">
@@ -148,11 +148,11 @@ export function DesignSystemShowcase() {
           <div>
             <h2 className="text-xl font-semibold text-text-primary flex items-center gap-2">
               <SparkleIcon className="h-5 w-5 text-accent-400" weight="duotone" />
-              ۲. آزمون هماهنگی ترکیبی (Composed UI Test)
+              2. Composed UI Test
             </h2>
             <p className="text-sm text-text-secondary mt-1">
-              مشاهده هماهنگی رنگ کارت‌ها، بالن پیام‌ها، فیلد ورودی و دکمه Terracotta در کنار
-              پس‌زمینه زغالی
+              Visualizing card colors, message bubbles, input fields, and Terracotta buttons against
+              a charcoal background
             </p>
           </div>
 
@@ -166,15 +166,15 @@ export function DesignSystemShowcase() {
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold text-text-primary">
-                      دستیار هوشمند اسناد سازمانی
+                      Enterprise Document AI Assistant
                     </h3>
                     <p className="text-xs text-text-muted flex items-center gap-1 mt-0.5">
-                      <ClockIcon className="h-3 w-3" /> پاسخ استریم شده با پروتکل WebSocket
+                      <ClockIcon className="h-3 w-3" /> Streamed response via WebSocket protocol
                     </p>
                   </div>
                 </div>
                 <span className="inline-flex items-center rounded-full bg-accent-500/10 px-2.5 py-1 text-xs font-medium text-accent-400 border border-accent-500/20">
-                  چت فعال #۴۲
+                  Active Chat #42
                 </span>
               </div>
 
@@ -183,7 +183,7 @@ export function DesignSystemShowcase() {
                 {/* User Message */}
                 <div className="flex items-start gap-3 justify-end">
                   <div className="rounded-2xl rounded-tr-xs bg-surface-elevated border border-border-default p-4 max-w-lg text-sm text-text-primary leading-relaxed shadow-sm">
-                    لطفاً خلاصه دستورالعمل جدید پذیرش توان‌خواهان در سال جاری را توضیح دهید.
+                    Please summarize the new client onboarding guidelines for the current year.
                   </div>
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-hover text-text-secondary">
                     <UserIcon className="h-4 w-4" />
@@ -197,23 +197,23 @@ export function DesignSystemShowcase() {
                   </div>
                   <div className="space-y-3 rounded-2xl rounded-tl-xs bg-surface-subtle border border-border-subtle p-4 max-w-xl text-sm leading-relaxed">
                     <p className="text-text-primary">
-                      بر اساس آخرین سند پردازش‌شده در پایپ‌لاین Airflow (شماره سند ۲۰۴)، دستورالعمل
-                      پذیرش شامل ۳ مرحله محوری است:
+                      Based on the latest document processed in the Airflow pipeline (Document #204),
+                      the onboarding guidelines consist of 3 core stages:
                     </p>
                     <div className="rounded-lg bg-surface-panel p-3 border border-border-default space-y-1.5 text-xs">
                       <div className="font-semibold text-accent-400">
-                        ۱. ارزیابی اولیه مدارک پزشکی و توان‌بخشی
+                        1. Initial Review of Medical & Rehabilitation Records
                       </div>
                       <div className="text-text-secondary">
-                        بررسی سیستمی ظرفیت مراکز تحت پوشش بر اساس استان مربوطه
+                        System-wide capacity check of covered centers by region
                       </div>
                     </div>
                     <div className="flex items-center gap-2 pt-1 text-xs text-text-muted">
-                      <span>مصرف توکن: ۱۲۰</span>
+                      <span>Tokens used: 120</span>
                       <span>•</span>
                       <span className="text-success-text flex items-center gap-1">
-                        <CheckCircleIcon className="h-3.5 w-3.5" weight="fill" /> پایان موفق نوبت
-                        (end_turn)
+                        <CheckCircleIcon className="h-3.5 w-3.5" weight="fill" /> Turn completed
+                        successfully (end_turn)
                       </span>
                     </div>
                   </div>
@@ -224,7 +224,7 @@ export function DesignSystemShowcase() {
               <div className="flex items-center gap-2 pt-2 border-t border-border-subtle">
                 <input
                   type="text"
-                  placeholder="پیام جدید خود را بنویسید..."
+                  placeholder="Write your message..."
                   className="flex-1 rounded-lg bg-surface-base border border-border-default px-4 py-2.5 text-sm text-text-primary placeholder:text-text-placeholder focus:outline-none focus:border-border-accent focus:ring-1 focus:ring-accent-500/40 transition-colors"
                 />
                 <button
@@ -232,7 +232,7 @@ export function DesignSystemShowcase() {
                   className="inline-flex items-center gap-2 rounded-lg bg-accent-fill px-4 py-2.5 text-sm font-medium text-text-primary shadow-sm hover:bg-accent-fill-hover active:bg-accent-fill-active transition-colors cursor-pointer"
                 >
                   <PaperPlaneRightIcon className="h-4 w-4" weight="fill" />
-                  ارسال
+                  Send
                 </button>
               </div>
             </div>
@@ -243,36 +243,36 @@ export function DesignSystemShowcase() {
                 <div className="flex items-center justify-between border-b border-border-subtle pb-3">
                   <h3 className="text-sm font-semibold text-text-primary flex items-center gap-2">
                     <FileTextIcon className="h-4 w-4 text-accent-400" weight="duotone" />
-                    وضعیت سند سازمانی
+                    Enterprise Document Status
                   </h3>
                   <span className="text-xs text-text-muted">doc_id: 108</span>
                 </div>
 
                 <div className="space-y-3">
                   <div className="rounded-lg bg-surface-subtle p-3.5 border border-border-subtle space-y-1">
-                    <div className="text-xs font-medium text-text-secondary">نام فایل:</div>
+                    <div className="text-xs font-medium text-text-secondary">File name:</div>
                     <div className="text-sm font-semibold text-text-primary font-mono truncate">
                       enterprise_guideline_2026.pdf
                     </div>
                   </div>
 
                   <div className="rounded-lg bg-surface-subtle p-3.5 border border-border-subtle space-y-1">
-                    <div className="text-xs font-medium text-text-secondary">وضعیت پایپ‌لاین:</div>
+                    <div className="text-xs font-medium text-text-secondary">Pipeline status:</div>
                     <div className="flex items-center gap-2 text-sm text-success-text font-medium">
                       <span className="h-2 w-2 rounded-full bg-success-base" />
-                      پردازش شده
+                      Processed
                     </div>
                   </div>
 
                   <div className="rounded-lg bg-surface-subtle p-3.5 border border-border-subtle space-y-1">
-                    <div className="text-xs font-medium text-text-secondary">توضیحات:</div>
+                    <div className="text-xs font-medium text-text-secondary">Description:</div>
                     <Tooltip
-                      content="نسخه بازنگری‌شده دستورالعمل‌های اجرایی و شاخص‌های کلیدی عملکرد سازمانی مصوب سال جاری"
+                      content="Revised edition of operational guidelines and key organizational performance indicators approved for the current year"
                       position="top"
                       className="max-w-xs"
                     >
                       <div className="text-xs text-text-muted leading-relaxed line-clamp-2 cursor-help">
-                        نسخه بازنگری‌شده شاخص‌های توان‌بخشی و مقرری معلولان...
+                        Revised edition of rehabilitation indicators and support allowances...
                       </div>
                     </Tooltip>
                   </div>
@@ -284,13 +284,13 @@ export function DesignSystemShowcase() {
                   type="button"
                   className="flex-1 rounded-lg bg-surface-elevated text-text-primary text-xs font-medium py-2.5 border border-border-default hover:bg-surface-hover transition-colors cursor-pointer"
                 >
-                  مشاهده مارک‌داون
+                  View Markdown
                 </button>
                 <button
                   type="button"
                   className="rounded-lg bg-surface-elevated text-accent-400 text-xs font-medium px-3 py-2.5 border border-border-default hover:bg-surface-hover transition-colors cursor-pointer"
-                  title="نشان کردن"
-                  aria-label="نشان کردن"
+                  title="Bookmark"
+                  aria-label="Bookmark"
                 >
                   <BookmarkSimpleIcon className="h-4 w-4" weight="duotone" />
                 </button>
@@ -303,27 +303,27 @@ export function DesignSystemShowcase() {
         <section className="space-y-4">
           <div>
             <h2 className="text-xl font-semibold text-text-primary">
-              ۳. کامپوننت‌های تعاملی جدید (Pagination & Custom Select)
+              3. Interactive Components (Pagination & Custom Select)
             </h2>
             <p className="text-sm text-text-secondary mt-1">
-              پیجینیشن داده‌محور هماهنگ با استانداردهای DRF و دراپ‌داون کاستوم سازگار با دیزاین
-              سیستم Warm Charcoal
+              Data-driven pagination aligned with DRF standards and custom dropdown styled for the
+              Warm Charcoal design system
             </p>
           </div>
 
           <div className="rounded-xl border border-border-default bg-surface-panel p-6 space-y-5 shadow-md">
             <div className="flex flex-wrap items-center gap-4">
               <span className="text-xs text-text-secondary font-medium">
-                نمونه دراپ‌داون مرتب‌سازی:
+                Sort dropdown example:
               </span>
               <Select
                 value="-created_at"
                 onChange={() => {}}
                 options={[
-                  { label: 'جدیدترین اول', value: '-created_at' },
-                  { label: 'قدیمی‌ترین اول', value: 'created_at' },
-                  { label: 'بزرگترین فایل', value: '-file__file_size' },
-                  { label: 'کوچکترین فایل', value: 'file__file_size' },
+                  { label: 'Newest first', value: '-created_at' },
+                  { label: 'Oldest first', value: 'created_at' },
+                  { label: 'Largest file', value: '-file__file_size' },
+                  { label: 'Smallest file', value: 'file__file_size' },
                 ]}
               />
             </div>
@@ -344,10 +344,10 @@ export function DesignSystemShowcase() {
         <section className="space-y-6">
           <div>
             <h2 className="text-xl font-semibold text-text-primary">
-              ۴. مقیاس تایپوگرافی (Vazirmatn + Plus Jakarta Sans + JetBrains Mono)
+              4. Typography Scale (Vazirmatn + Plus Jakarta Sans + JetBrains Mono)
             </h2>
             <p className="text-sm text-text-secondary mt-1">
-              مقیاس با نسبت ۱.۲۵ (Major Third) با متون رنگی گرم (Warm Bone / Warm Stone)
+              Major Third (1.25) scale with warm text tones (Warm Bone / Warm Stone)
             </p>
           </div>
 
@@ -355,49 +355,49 @@ export function DesignSystemShowcase() {
             <div className="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
               <span className="text-xs text-text-muted font-mono w-28">text-4xl (36px)</span>
               <span className="text-4xl font-extrabold text-text-primary">
-                دستیار هوشمند سازمانی
+                Enterprise AI Assistant
               </span>
             </div>
             <div className="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
               <span className="text-xs text-text-muted font-mono w-28">text-3xl (30px)</span>
               <span className="text-3xl font-bold text-text-primary">
-                تحلیل اسناد و پاسخ‌گویی آنلاین
+                Document Analysis & Online Q&A
               </span>
             </div>
             <div className="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
               <span className="text-xs text-text-muted font-mono w-28">text-2xl (24px)</span>
               <span className="text-2xl font-bold text-text-primary">
-                مدیریت فایل‌ها و چت‌های فعال
+                File & Active Chat Management
               </span>
             </div>
             <div className="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
               <span className="text-xs text-text-muted font-mono w-28">text-xl (20px)</span>
               <span className="text-xl font-semibold text-text-primary">
-                جلسه گفت‌وگو درباره دستورالعمل‌های رفاهی
+                Discussion on Welfare Guidelines
               </span>
             </div>
             <div className="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
               <span className="text-xs text-text-muted font-mono w-28">text-lg (18px)</span>
               <span className="text-lg font-medium text-text-primary">
-                خلاصه گزارش پردازش اسناد آپلود شده
+                Summary of Uploaded Document Processing Report
               </span>
             </div>
             <div className="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
               <span className="text-xs text-text-muted font-mono w-28">text-base (16px)</span>
               <span className="text-base text-text-secondary leading-relaxed">
-                متن پیش‌فرض پیام‌های چت، فیلدهای ورودی و توضیحات اصلی رابط کاربری با آندرتون گرم و
-                خوانایی بالا.
+                Default body text for chat messages, input fields, and primary UI descriptions with
+                warm undertones and high legibility.
               </span>
             </div>
             <div className="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
               <span className="text-xs text-text-muted font-mono w-28">text-sm (14px)</span>
               <span className="text-sm text-text-secondary">
-                برچسب فیلدها، منوهای ناوبری سایدبار و دکمه‌های ثانویه
+                Field labels, sidebar navigation menus, and secondary buttons
               </span>
             </div>
             <div className="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
               <span className="text-xs text-text-muted font-mono w-28">text-xs (12px)</span>
-              <span className="text-xs text-text-muted">زمان ارسال ۱۴:۳۲ • وضعیت: پردازش شده</span>
+              <span className="text-xs text-text-muted">Sent at 14:32 • Status: Processed</span>
             </div>
             <div className="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
               <span className="text-xs text-text-muted font-mono w-28">font-mono</span>
@@ -412,23 +412,23 @@ export function DesignSystemShowcase() {
         <section className="space-y-6">
           <div>
             <h2 className="text-xl font-semibold text-text-primary">
-              ۴. دکمه‌ها و تعاملات (Terracotta Action Buttons)
+              5. Buttons & Interactions (Terracotta Action Buttons)
             </h2>
             <p className="text-sm text-text-secondary mt-1">
-              رفتار دکمه‌های اصلی Terracotta همراه با حالات Hover, Active, Disabled
+              Behavior of primary Terracotta buttons with Hover, Active, and Disabled states
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="rounded-lg border border-border-default bg-surface-panel p-5 space-y-4">
-              <h3 className="text-sm font-medium text-text-secondary">دکمه‌ها (Button Variants)</h3>
+              <h3 className="text-sm font-medium text-text-secondary">Button Variants</h3>
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-accent-fill text-text-primary text-sm font-medium hover:bg-accent-fill-hover active:bg-accent-fill-active transition-colors shadow-sm cursor-pointer"
                 >
                   <PaperPlaneRightIcon className="h-4 w-4" weight="fill" />
-                  ارسال پیام (Primary Terracotta)
+                  Send Message (Primary Terracotta)
                 </button>
 
                 <button
@@ -436,7 +436,7 @@ export function DesignSystemShowcase() {
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-surface-elevated text-text-primary text-sm font-medium border border-border-default hover:bg-surface-hover hover:border-border-hover transition-colors cursor-pointer"
                 >
                   <PaperclipIcon className="h-4 w-4 text-text-secondary" />
-                  پیوست فایل (Secondary)
+                  Attach File (Secondary)
                 </button>
 
                 <button
@@ -444,7 +444,7 @@ export function DesignSystemShowcase() {
                   className="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-transparent text-accent-400 text-sm font-medium hover:bg-accent-500/10 transition-colors cursor-pointer"
                 >
                   <BookmarkSimpleIcon className="h-4 w-4" weight="duotone" />
-                  نشان کردن
+                  Bookmark
                 </button>
               </div>
 
@@ -454,7 +454,7 @@ export function DesignSystemShowcase() {
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-error-subtle text-error-text border border-error-base/30 text-sm font-medium hover:bg-error-base/20 transition-colors cursor-pointer"
                 >
                   <StopIcon className="h-4 w-4" weight="fill" />
-                  توقف تولید (Stop)
+                  Stop Generation
                 </button>
 
                 <button
@@ -462,19 +462,19 @@ export function DesignSystemShowcase() {
                   disabled
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-surface-elevated/40 text-text-muted border border-border-subtle text-sm font-medium cursor-not-allowed opacity-60"
                 >
-                  غیرفعال (Disabled)
+                  Disabled
                 </button>
               </div>
             </div>
 
             {/* Inputs & Form Controls */}
             <div className="rounded-lg border border-border-default bg-surface-panel p-5 space-y-4">
-              <h3 className="text-sm font-medium text-text-secondary">فیلدهای ورودی (Inputs)</h3>
+              <h3 className="text-sm font-medium text-text-secondary">Inputs</h3>
               <div className="space-y-3">
                 <div className="relative">
                   <input
                     type="text"
-                    placeholder="جست‌وجو در چت‌ها و اسناد سازمانی..."
+                    placeholder="Search chats and enterprise documents..."
                     className="w-full bg-surface-base border border-border-default rounded-md px-4 py-2.5 pl-10 text-sm text-text-primary placeholder:text-text-placeholder focus:outline-none focus:border-border-accent focus:ring-1 focus:ring-accent-500/40 transition-colors"
                   />
                   <MagnifyingGlassIcon className="h-4 w-4 text-text-muted absolute left-3 top-3" />
@@ -483,13 +483,13 @@ export function DesignSystemShowcase() {
                 <div className="flex items-center gap-2">
                   <input
                     type="text"
-                    defaultValue="متن ورودی پیام به هوش مصنوعی"
+                    defaultValue="AI prompt input text"
                     className="flex-1 bg-surface-base border border-border-default rounded-md px-3.5 py-2 text-sm text-text-primary focus:outline-none focus:border-border-accent focus:ring-1 focus:ring-accent-500/40 transition-colors"
                   />
                   <button
                     type="button"
                     className="p-2.5 rounded-md bg-surface-elevated text-text-secondary border border-border-default hover:text-text-primary hover:bg-surface-hover transition-colors cursor-pointer"
-                    aria-label="ضبط صدا"
+                    aria-label="Record audio"
                   >
                     <MicrophoneIcon className="h-4 w-4" weight="duotone" />
                   </button>
@@ -503,11 +503,11 @@ export function DesignSystemShowcase() {
         <section className="space-y-6">
           <div>
             <h2 className="text-xl font-semibold text-text-primary">
-              ۵. پیام‌های وضعیت معنایی (Semantic Alerts)
+              6. Semantic Alerts
             </h2>
             <p className="text-sm text-text-secondary mt-1">
-              رنگ‌های معنایی گرم و متمایز از Terracotta (زرشکی برای خطا، زیتونی برای موفقیت، اکر
-              برای هشدار)
+              Warm semantic colors distinct from Terracotta (crimson for error, olive for success,
+              ochre for warning)
             </p>
           </div>
 
@@ -519,10 +519,10 @@ export function DesignSystemShowcase() {
               />
               <div>
                 <div className="text-sm font-semibold text-text-primary">
-                  عملیات با موفقیت انجام شد
+                  Operation completed successfully
                 </div>
                 <div className="text-xs text-success-text/90 mt-0.5">
-                  سند سازمانی با موفقیت در خط لوله Airflow بارگذاری و ثبت شد.
+                  The enterprise document was uploaded and registered in the Airflow pipeline.
                 </div>
               </div>
             </div>
@@ -531,10 +531,10 @@ export function DesignSystemShowcase() {
               <WarningIcon className="h-5 w-5 shrink-0 text-warning-text mt-0.5" weight="fill" />
               <div>
                 <div className="text-sm font-semibold text-text-primary">
-                  هشدار سقف پیام در دقیقه
+                  Rate limit warning
                 </div>
                 <div className="text-xs text-warning-text/90 mt-0.5">
-                  به محدودیت ۱۰ پیام در دقیقه نزدیک شده‌اید. لطفاً کمی صبور باشید.
+                  You are approaching the 10 messages per minute limit. Please wait a moment.
                 </div>
               </div>
             </div>
@@ -546,10 +546,10 @@ export function DesignSystemShowcase() {
               />
               <div>
                 <div className="text-sm font-semibold text-text-primary">
-                  خطای دسترسی یا عدم احراز هویت
+                  Access or authentication error
                 </div>
                 <div className="text-xs text-error-text/90 mt-0.5">
-                  توکن منقضی شده است یا دسترسی مجاز chat.use برای این حساب یافت نشد.
+                  Token has expired or the required chat.use permission was not found for this account.
                 </div>
               </div>
             </div>
@@ -557,9 +557,9 @@ export function DesignSystemShowcase() {
             <div className="flex items-start gap-3 rounded-lg border border-info-base/30 bg-info-subtle p-4 text-info-text">
               <InfoIcon className="h-5 w-5 shrink-0 text-info-text mt-0.5" weight="fill" />
               <div>
-                <div className="text-sm font-semibold text-text-primary">اطلاعیه اتصال وب‌سوکت</div>
+                <div className="text-sm font-semibold text-text-primary">WebSocket Connection Notice</div>
                 <div className="text-xs text-info-text/90 mt-0.5">
-                  کانکشن چت زنده با موفقیت برقرار شد.
+                  Live chat connection established successfully.
                 </div>
               </div>
             </div>
@@ -568,42 +568,42 @@ export function DesignSystemShowcase() {
           {/* Interactive Toast Triggers */}
           <div className="rounded-xl border border-border-default bg-surface-panel p-5 space-y-3">
             <h3 className="text-sm font-bold text-text-primary">
-              تست تعاملی سیستم اعلان‌های شناور (Toast Notification System)
+              Interactive Toast Notification System Test
             </h3>
             <p className="text-xs text-text-muted">
-              برای بررسی ظاهر و رفتار توست‌ها در موقعیت‌های مختلف کلیک کنید:
+              Click to inspect toast appearance and behavior in different states:
             </p>
             <div className="flex flex-wrap gap-2.5 pt-1">
               <Button
                 variant="primary"
                 size="sm"
-                onClick={() => toast.success('سند با موفقیت در سیستم بارگذاری شد.')}
+                onClick={() => toast.success('Document uploaded to the system successfully.')}
               >
-                تست Toast موفقیت
+                Test Success Toast
               </Button>
 
               <Button
                 variant="secondary"
                 size="sm"
-                onClick={() => toast.error('خطا در برقراری ارتباط با سرور چت رخ داد.')}
+                onClick={() => toast.error('Failed to connect to the chat server.')}
               >
-                تست Toast خطا
+                Test Error Toast
               </Button>
 
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => toast.warning('تعداد پیام‌های ارسالی بیش از حد مجاز است.')}
+                onClick={() => toast.warning('Message rate limit exceeded.')}
               >
-                تست Toast هشدار
+                Test Warning Toast
               </Button>
 
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => toast.info('در حال اتصال به خط لوله پردازش اسناد...')}
+                onClick={() => toast.info('Connecting to the document processing pipeline...')}
               >
-                تست Toast اطلاع‌رسانی
+                Test Info Toast
               </Button>
             </div>
           </div>
@@ -613,10 +613,10 @@ export function DesignSystemShowcase() {
         <section className="space-y-6">
           <div>
             <h2 className="text-xl font-semibold text-text-primary">
-              ۶. بسته آیکون استاندارد پروژه (Phosphor Icons)
+              7. Standard Icon Pack (Phosphor Icons)
             </h2>
             <p className="text-sm text-text-secondary mt-1">
-              آیکون‌های مدرن برداری با استایل Duotone و Fill برای عمق و زیبایی بصری
+              Modern vector icons with Duotone and Fill styles for visual depth and clarity
             </p>
           </div>
 
@@ -624,27 +624,27 @@ export function DesignSystemShowcase() {
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-6 text-center">
               <div className="flex flex-col items-center gap-2 p-3 rounded-md hover:bg-surface-hover transition-colors">
                 <ChatTextIcon className="h-6 w-6 text-accent-400" weight="duotone" />
-                <span className="text-xs text-text-secondary">چت‌ها</span>
+                <span className="text-xs text-text-secondary">Chats</span>
               </div>
               <div className="flex flex-col items-center gap-2 p-3 rounded-md hover:bg-surface-hover transition-colors">
                 <FileTextIcon className="h-6 w-6 text-accent-400" weight="duotone" />
-                <span className="text-xs text-text-secondary">اسناد و فایل‌ها</span>
+                <span className="text-xs text-text-secondary">Documents & Files</span>
               </div>
               <div className="flex flex-col items-center gap-2 p-3 rounded-md hover:bg-surface-hover transition-colors">
                 <BookmarkSimpleIcon className="h-6 w-6 text-accent-400" weight="duotone" />
-                <span className="text-xs text-text-secondary">نشان‌شده‌ها</span>
+                <span className="text-xs text-text-secondary">Bookmarks</span>
               </div>
               <div className="flex flex-col items-center gap-2 p-3 rounded-md hover:bg-surface-hover transition-colors">
                 <UsersIcon className="h-6 w-6 text-accent-400" weight="duotone" />
-                <span className="text-xs text-text-secondary">مدیریت کاربران (ادمین)</span>
+                <span className="text-xs text-text-secondary">User Management (Admin)</span>
               </div>
               <div className="flex flex-col items-center gap-2 p-3 rounded-md hover:bg-surface-hover transition-colors">
                 <ShieldCheckIcon className="h-6 w-6 text-accent-400" weight="duotone" />
-                <span className="text-xs text-text-secondary">دسترسی‌ها</span>
+                <span className="text-xs text-text-secondary">Permissions</span>
               </div>
               <div className="flex flex-col items-center gap-2 p-3 rounded-md hover:bg-surface-hover transition-colors">
                 <GearIcon className="h-6 w-6 text-accent-400" weight="duotone" />
-                <span className="text-xs text-text-secondary">تنظیمات</span>
+                <span className="text-xs text-text-secondary">Settings</span>
               </div>
             </div>
           </div>

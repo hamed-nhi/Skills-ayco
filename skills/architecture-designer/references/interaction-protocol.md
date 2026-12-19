@@ -1,134 +1,134 @@
-# پروتکل تعامل و رفع ابهام (Interaction Protocol)
+# Interaction & Disambiguation Protocol
 
-> هدف: بیرون کشیدن **اطلاعات کافی برای طراحی فونداسیون کلان یک‌باره** از کاربر/اپراتور، با **کمترین بار ذهنی**، **شفافیت کامل پیامد هر گزینه** و **بدون هیچ حدسی**.
-> شناسه‌های رسمی فقط سه نوع‌اند: `ADR-XXXX` (تصمیم معماری)، `Q-XXX` (سؤال باز)، `A-XXX` (فرض صریح).
+> Goal: Draw out **enough information to design the one-shot macro-foundation** from the user/operator, with **minimal cognitive load**, **full transparency on each option's impact**, and **zero guessing**.
+> Official IDs are strictly of three types: `ADR-XXXX` (architecture decision), `Q-XXX` (open question), `A-XXX` (explicit assumption).
 
 ---
 
-## ۱. مراحل جلسه
+## 1. Session Stages
 
 ```mermaid
 stateDiagram-v2
     [*] --> Intake
     Intake --> Analysis
     Analysis --> Clarify
-    Clarify --> Clarify: دور بعدی سؤال‌ها
-    Clarify --> Synthesize: Definition of Ready برقرار شد
+    Clarify --> Clarify: Next round of questions
+    Clarify --> Synthesize: Definition of Ready satisfied
     Synthesize --> Review
-    Review --> Clarify: اصلاح یا ابهام تازه
-    Review --> Commit: تأیید صریح اپراتور معماری
-    Commit --> Verify: داوری بی‌طرف (verifiers/)
-    Verify --> Commit: رفع ایرادهای معتبر
-    Verify --> [*]: حکم PASS
+    Review --> Clarify: Revision or new ambiguity
+    Review --> Commit: Explicit architecture operator approval
+    Commit --> Verify: Blind judging (verifiers/)
+    Verify --> Commit: Fix valid issues
+    Verify --> [*]: PASS verdict
 ```
 
-### ۱.۱ Intake (دریافت)
-در حداکثر ۱۰ خط گزارش بده:
-- کدام ورودی‌ها رسید (`سند شناخت`، `Product Brief`، `Shape Pitchها`) و کدام ورودی ضروری کم است (و اثر نبودنش)
-- وضعیت `profiles/infrastructure-inventory.yaml` (آیا `partial-awaiting-devops` است یا `approved-complete`)
-- مسیر خروجی (`output/<project-slug>/docs/architecture/` یا مسیر اعلام‌شده توسط کاربر)
-- یادآوری: طراحی به‌صورت **فونداسیون کلان یک‌باره** (بدون طراحی Incremental) انجام می‌شود و نیازی به `PRD`/`Backlog` نیست.
+### 1.1 Intake
+Report in at most 10 lines:
+- Which inputs arrived (`Discovery`, `Product Brief`, `Shape Pitches`) and which required input is missing (and the impact of its absence)
+- Status of `profiles/infrastructure-inventory.yaml` (`partial-awaiting-devops` or `approved-complete`)
+- Output path (`output/<project-slug>/docs/architecture/` or user-specified path)
+- Reminder: Design is performed as a **one-shot macro-foundation** (no Incremental design) and no `PRD`/`Backlog` is needed.
 
-### ۱.۲ Analysis (تحلیل)
-ورودی‌ها را طبق [input-analysis.md](input-analysis.md) بررسی کن و یافته‌ها را ساده به سه گروه تقسیم کن:
-- **روشن** (صریح در ورودی با ارجاع)
-- **نیازمند تأیید / ابهام / تناقض** (استنباط‌شده یا چندمعنا؛ فقط با اثر مشخص بر تصمیم معماری به `Q-XXX` تبدیل شود)
-- **ناپیدا** (اطلاعاتی که برای یک تصمیم مشخص معماری لازم است و در ورودی نیست ← تبدیل به `Q-XXX`)
+### 1.2 Analysis
+Examine the inputs per [input-analysis.md](input-analysis.md) and group findings simply into three buckets:
+- **Clear** (explicit in input with reference)
+- **Needs Confirmation / Ambiguous / Contradictory** (inferred or multi-interpretable; convert to `Q-XXX` only if it has a specific impact on an architecture decision)
+- **Missing** (information needed for a specific architecture decision that is absent from inputs -> convert to `Q-XXX`)
 
-**قاعده:** هیچ استنباطی بی‌صدا به واقعیت قطعی تبدیل نمی‌شود. قبل از طرح هر سؤال، یک تصمیم مشخص معماری و اثر گزینه‌ها بر آن را تعیین کن. اگر همهٔ پاسخ‌های ممکن به همان انتخاب معماری می‌رسند، سؤال را از جلسه حذف کن.
-
----
-
-## ۲. موضوع‌های ابهام (به ترتیب اثر معماری)
-
-1. **محدودهٔ کلان محصول و No-Goها:** چه قابلیت‌هایی جزو این محصول است و چه چیزهایی صراحتاً بیرون از دامنه است؟
-2. **زبان دامنه (Ubiquitous Language):** آیا دو اصطلاح یک چیزند یا دو معنای متفاوت دارند؟
-3. **مالکیت داده (Who writes?):** چه کسی هر موجودیت کلان را ایجاد و تغییر می‌دهد؟ (گران‌ترین تصمیم)
-4. **مرز ماژول و Invariantها:** چه چیزی داخل مرز هر ماژول است (`owns`)، چه چیزی صراحتاً بیرون آن است (`excludes`)، و کدام داده‌ها باید اتمیک با هم درست بمانند؟
-5. **چرخهٔ عمر و State Machine:** کدام موجودیت‌ها جریان‌محورند؟ وضعیت‌ها، گذارهای مجاز، حالات خطا/برگشت و مالک هر گذار کیست؟
-6. **زیردامنه و Context Map:** `core` / `supporting` / `generic`؟ `sync` یا `async-outbox`؟ الگوی رابطه (`OHS-PL` / `Customer-Supplier` / `ACL` / `Conformist`)؟ یکپارچگی ورودی (`Edge`) و خروجی (`outboundIntegrations`)؟
-7. **بازیگر، هاست، امنیت و مرز اعتماد (`security`):** پنل‌ها/هاست‌ها (`Api`, `edge_api`, `Worker`, `migration job`)، احراز هویت انسانی/شریک، دادهٔ حساس و تفکیک ممیزی امنیتی
-8. **سیگنال‌های سبک مقیاس و زیرساخت استقرار:** تک‌سرور vs چندسرور، Postgres Bundled vs External، air-gapped، نیاز احتمالی به ClickHouse یا سرویس‌های خارج از Inventory (بدون تحمیل پرسش‌نامهٔ عددی سنگین)
-9. **نام‌گذاری قفل‌شده:** نام انگلیسی `PascalCase` برای Solution، ماژول‌ها، موجودیت‌ها و Stateها
+**Rule:** No inference is silently turned into a settled fact. Before asking any question, identify a concrete architecture decision and the impact of its options. If all possible answers lead to the same architectural choice, drop the question from the session.
 
 ---
 
-## ۳. اولویت سؤال‌ها
+## 2. Ambiguity Topics (Ordered by Architectural Impact)
 
-| اولویت | تعریف | رفتار |
+1. **Macro Product Scope & No-Gos:** Which capabilities belong to this product and what is explicitly out of scope?
+2. **Ubiquitous Language:** Are two terms the same thing or two distinct meanings?
+3. **Data Ownership (Who writes?):** Who creates and modifies each macro entity? (Most expensive decision)
+4. **Module Boundaries & Invariants:** What is inside each module's boundary (`owns`), what is explicitly outside (`excludes`), and which data must remain atomically consistent together?
+5. **Lifecycle & State Machine:** Which entities are flow-driven? What are the states, allowed transitions, error/rollback cases, and owner of each transition?
+6. **Subdomain & Context Map:** `core` / `supporting` / `generic`? `sync` or `async-outbox`? Relationship pattern (`OHS-PL` / `Customer-Supplier` / `ACL` / `Conformist`)? Inbound (`Edge`) and outbound (`outboundIntegrations`) integrations?
+7. **Actors, Hosts, Security & Trust Boundaries (`security`):** Portals/hosts (`Api`, `edge_api`, `Worker`, `migration job`), human/partner authentication, sensitive data, and security audit separation
+8. **Lightweight Scale & Deployment Infrastructure Signals:** Single-server vs. multi-server, Postgres Bundled vs. External, air-gapped, potential need for ClickHouse or out-of-Inventory services (without imposing heavy numeric questionnaires)
+9. **Locked Naming:** English `PascalCase` names for Solution, modules, entities, and States
+
+---
+
+## 3. Question Priorities
+
+| Priority | Definition | Behavior |
 | :--- | :--- | :--- |
-| 🔴 `Blocking` | بدون پاسخ، مالکیت داده / مرز ماژول / جهت وابستگی / State Machine قابل تصمیم نیست | شناسهٔ `Q-XXX` در `module.blockingQuestions` ثبت می‌شود؛ **پیش از Commit** باید با پاسخ کاربر یا فرض پذیرفته‌شدهٔ اپراتور (`A-XXX`) بسته شود |
-| 🟠 `Important` | جزئیات قرارداد بیرونی یا چیدمان زیرساختی را عوض می‌کند ولی پیش‌فرض معقول دارد | با پیش‌فرض پیشنهادی و برچسب فرض `A-XXX` (یا `NeedsOperatorApproval` + `questionId` برای زیرساخت) بسته و مستند می‌شود |
-| 🟢 `Detail` | جزئیات اجرایی که در زمان پیاده‌سازی مشخص می‌شود | در `open-questions.md` ثبت، فعلاً کاربر را درگیر نمی‌کند |
+| 🔴 `Blocking` | Without an answer, data ownership / module boundary / dependency direction / State Machine cannot be decided | `Q-XXX` ID is recorded in `module.blockingQuestions`; **before Commit** it must be closed with a user answer or an operator-accepted assumption (`A-XXX`) |
+| 🟠 `Important` | Changes external contract details or infrastructure layout, but has a reasonable default | Closed and documented with a proposed default and assumption tag `A-XXX` (or `NeedsOperatorApproval` + `questionId` for infrastructure) |
+| 🟢 `Detail` | Implementation details determined during coding | Logged in `open-questions.md`; do not bother the user with it now |
 
 ---
 
-## ۴. قانون طلایی تعامل ساده، شفاف و کوتاه (`Plain-Language First`)
+## 4. Golden Rule of Simple, Transparent, Short Interaction (`Plain-Language First`)
 
-> مخاطب ممکن است متخصص معماری نباشد (مثلاً AI Engineer، مالک محصول یا مدیر فنی).
-> - **اصطلاح فنی بی‌توضیح ممنوع:** در چت پشت سر هم از کلماتی مثل `ACL`، `OHS-PL`، `async-outbox`، `Read Model`، `Idempotency`، `FK` یا `inProcessModules` بدون توضیح ساده استفاده نکن.
-> - **اول نتیجهٔ عملی، بعد اسم فنی در پرانتز:** مثلاً به‌جای «ایجاد Read Model با async-outbox»، بنویس: «یک نسخهٔ آماده برای گزارش‌ها در پس‌زمینه نگه داریم تا به سیستم اصلی فشار نیاید (`Read Model + Outbox`)».
-> - **خطای ممنوع:** هرگز صرفاً یک ویجت چندگزینه‌ای کوتاه با اصطلاحات فنی بدون توضیح عملی جلوی کاربر نگذار.
+> The audience may not be an architecture specialist (e.g., AI Engineer, Product Owner, or Tech Manager).
+> - **Unexplained technical jargon is prohibited:** In chat, do not stack terms like `ACL`, `OHS-PL`, `async-outbox`, `Read Model`, `Idempotency`, `FK`, or `inProcessModules` without a plain explanation.
+> - **Practical outcome first, technical term in parentheses:** For example, instead of "Create a Read Model with async-outbox", write: "Keep a ready-to-read copy for reports in the background so it doesn't load the main system (`Read Model + Outbox`)".
+> - **Prohibited error:** Never present a short multiple-choice widget containing only technical terms without a practical explanation.
 
-### قالب کارت تصمیم فوق‌خلاصه (حداکثر ۶ تا ۸ خط برای هر سؤال)
+### Ultra-Concise Decision Card Format (Max 6 to 8 Lines per Question)
 
 ```text
-Q-012 · 🔴 Blocking · مالک تغییر وضعیت سفارش
-مسئله در عمل:
-  وقتی سفارش ثبت، بررسی یا لغو می‌شود، کدام بخش اجازه دارد وضعیتش را عوض کند؟
-گزینه‌ها:
-  • الف (پیشنهادی): فقط بخش «سفارش‌ها» وضعیت را عوض می‌کند؛ بقیه فقط درخواست می‌فرستند.
-  • ب: چند بخش مستقیم روی جدول سفارش می‌نویسند (ریسک تداخل و باگ همزمانی بالا می‌رود).
-  • ج: فعلاً نمی‌دانم / خودت تصمیم بگیر (گزینهٔ الف به‌عنوان فرض A-004 ثبت می‌شود).
-پیشنهاد من: الف — وقتی فقط یک مالک تغییر بدهد، خطاها و تداخل‌ها خیلی کمتر می‌شود.
+Q-012 · 🔴 Blocking · Owner of Order Status Changes
+In practice:
+  When an order is submitted, reviewed, or cancelled, which part is allowed to change its status?
+Options:
+  • A (Recommended): Only the "Orders" module changes the status; others only send requests.
+  • B: Multiple modules write directly to the orders table (high risk of conflicts and concurrency bugs).
+  • C: Not sure yet / You decide (Option A will be recorded as assumption A-004).
+My recommendation: A — having a single owner for changes drastically reduces bugs and conflicts.
 ```
 
-### قواعد ویجت انتخابی (`ask_question`) و هر دور سؤال
-1. **حداکثر ۴ تا ۶ سؤال در هر دور** (فقط `Blocking` و `Important`).
-2. **اول بخوان، بعد بپرس.** اگر پاسخ در ورودی‌ها هست، نپرس؛ فقط خلاصه تأیید بگیر.
-3. **گزینهٔ «فعلاً نمی‌دانم / خودت تصمیم بگیر»** همیشه هست ← پیش‌فرض پیشنهادی به‌عنوان `A-XXX` ثبت می‌شود.
-4. **تمیزی ویجت RTL/LTR:** متن هر گزینه در `ask_question` باید **یک‌خطی، کوتاه، فارسی ساده و بدون پرانتزهای انگلیسی تو‌در‌تو** باشد تا جهت متن در رابط کاربری به‌هم نریزد.
-5. **سؤال تکراری نپرس** — اول `open-questions.md` را چک کن.
+### Choice Widget (`ask_question`) & Round Rules
+1. **Max 4 to 6 questions per round** (`Blocking` and `Important` only).
+2. **Read first, ask later.** If the answer is in the inputs, do not ask; just confirm a summary.
+3. **Always include "Not sure yet / You decide"** -> the recommended default is recorded as `A-XXX`.
+4. **Clean Widget Formatting:** Each option in `ask_question` must be **1-line, short, plain language, and without nested parentheses** so the UI remains clean and readable.
+5. **Do not ask duplicate questions** — check `open-questions.md` first.
 
 ---
 
-## ۵. فرض‌ها (`A-XXX`)
+## 5. Assumptions (`A-XXX`)
 
-در `open-questions.md` ثبت کن با: متن فرض، دلیل انتخاب، **ریسک اگر غلط باشد**، سؤال مرتبط، وضعیت (`Proposed` / `Accepted` / `Rejected`).
-- فرض‌های `Proposed` در پایان هر جلسه فهرست می‌شوند و تا پیش از Commit نهایی باید توسط اپراتور معماری تعیین تکلیف شوند.
-
----
-
-## ۶. Definition of Ready (شرط `Confirmed` شدن کل معماری قبل از Commit)
-
-- [ ] هدف هر ماژول در یک جمله بدون «و» (SRP) و زیردامنه (`core`/`supporting`/`generic`) مشخص است
-- [ ] **مرزهای صریح (`boundaries`)** ثبت شده‌اند: `owns`، `excludes`، `invariants` و `allowedCallers`
-- [ ] همهٔ موجودیت‌ها مالک یکتا و منبع دارند
-- [ ] برای هر موجودیت جریان‌محور (≥ ۳ وضعیت با گذار قانون‌مند)، **State Machine** کامل تعریف و تأیید شده است
-- [ ] هر Slice: نام use-case-oriented، نوع درست (`command`/`read`/`edge`)، بازیگر و ردیابی (`traces`)
-- [ ] همهٔ روابط بیرونی در `dependencies` (بدون `plannedDependencies`): `kind`، `delivery` (`sync`/`async-outbox`)، الگوی Context Map و جهت لایهٔ درست
-- [ ] بخش `security` (`humanAccess`, `partnerTrust` برای Edge، `audit`) تعریف شده است
-- [ ] `blockingQuestions` همهٔ ماژول‌ها خالی است و همهٔ ماژول‌های اصلی `Confirmed` هستند
-- [ ] پیشنهاد چیدمان زیرساختی از روی `infrastructure-inventory.yaml` تنظیم و اقلام خارج از لیست با `NeedsOperatorApproval` + `questionId` ثبت شده‌اند
-- [ ] نام‌ها در واژه‌نامهٔ `context-map.md` ثبت و تأیید شده‌اند
-
-### Review، Commit و Verify (قابل خواندن در ۲ دقیقه)
-- **قالب پیش‌نویس `Review` در چت (حداکثر ~۱ صفحه، به زبان ساده):**
-  1. **سیستم چطور تقسیم شده؟** یک جدول ساده با ستون «به زبان ساده چیکار می‌کنه؟» (یک جملهٔ روزمره برای هر ماژول، بدون اصطلاح سنگین).
-  2. **۱ نمودار سادهٔ جریان ارتباطات.**
-  3. **چرخهٔ کارهای اصلی:** **نوشتن ماشین وضعیت به‌صورت یک پاراگراف طولانی فلش‌دار (`A → B → (C | D)`) در چت ممنوع است!** برای هر جریان فقط ۲–۳ بولت کوتاه بنویس: «مسیر عادی» + «در خطا/قطعی چه می‌شود؟» (جزئیات کامل در `state-machines.md`).
-  4. **چطور روی سرور بالا می‌آید؟** حداکثر ۳ خط ساده + چه چیزی منتظر تأیید دواپس است.
-  5. **فقط ۳ تصمیم مهم** با اثر عملی قابل فهم.
-- تأیید صریح اپراتور معماری را بگیر (**سکوت = تأیید نیست**).
-- پس از تأیید: `architecture.model.yaml` ← اعتبارسنجی با `validate_model.py --strict` ← تولید ۴ خروجی خودکار با `--strict --render <out>/docs/architecture` ← نوشتن ۶ سند تحلیلی هسته‌ای و ADRها ← اجرای داوری بی‌طرف با **سقف حداکثر ۲ دور بازممیزی** ([verifiers/README.md](../verifiers/README.md)) ← گزارش کوتاه و بولت‌وار پایانی (`SKILL.md §6`).
+Record in `open-questions.md` with: assumption text, rationale, **risk if wrong**, related question, status (`Proposed` / `Accepted` / `Rejected`).
+- `Proposed` assumptions are listed at the end of each session and must be resolved by the architecture operator before final Commit.
 
 ---
 
-## ۷. موقعیت‌های خاص
+## 6. Definition of Ready (Condition for Locking the Entire Architecture Before Commit)
 
-| موقعیت | رفتار |
+- [ ] Each module's purpose is a single sentence without "and" (SRP) and its subdomain (`core`/`supporting`/`generic`) is specified
+- [ ] **Explicit boundaries (`boundaries`)** are recorded: `owns`, `excludes`, `invariants`, and `allowedCallers`
+- [ ] All entities have a single owner and a source
+- [ ] For every flow-driven entity (≥ 3 states with rule-governed transitions), a complete **State Machine** is defined and approved
+- [ ] Each Slice has: a use-case-oriented name, correct type (`command`/`read`/`edge`), actor, and `traces`
+- [ ] All external relationships are in `dependencies` (no `plannedDependencies`): `kind`, `delivery` (`sync`/`async-outbox`), Context Map pattern, and valid layer direction
+- [ ] The `security` section (`humanAccess`, `partnerTrust` for Edge, `audit`) is defined
+- [ ] `blockingQuestions` is empty for all modules and all core modules are `Confirmed`
+- [ ] Infrastructure layout proposal is prepared from `infrastructure-inventory.yaml` and out-of-list items are recorded with `NeedsOperatorApproval` + `questionId`
+- [ ] Names are recorded and approved in the `context-map.md` glossary
+
+### Review, Commit, and Verify (2-Minute Readable)
+- **In-Chat `Review` Draft Format (max ~1 page, in plain language):**
+  1. **How is the system divided?** A simple table with a "What does it do in plain language?" column (one everyday sentence per module, no heavy jargon).
+  2. **1 simple communication flow diagram.**
+  3. **Core workflows:** **Writing a state machine as a long arrow-chained paragraph (`A -> B -> (C | D)`) in chat is prohibited!** For each flow, write only 2–3 short bullets: "Happy path" + "What happens on error/outage?" (full details in `state-machines.md`).
+  4. **How does it run on the server?** Max 3 simple lines + what is awaiting DevOps approval.
+  5. **Only 3 key decisions** with understandable practical impact.
+- Obtain explicit approval from the architecture operator (**silence != approval**).
+- After approval: `architecture.model.yaml` -> validate with `validate_model.py --strict` -> generate 4 auto-generated outputs with `--strict --render <out>/docs/architecture` -> write 6 core analytical docs and ADRs -> run blind judging with **max cap of 2 re-audit rounds** ([verifiers/README.md](../verifiers/README.md)) -> short bulleted closing report (`SKILL.md §6`).
+
+---
+
+## 7. Special Situations
+
+| Situation | Behavior |
 | :--- | :--- |
-| کاربر می‌گوید «خودت تصمیم بگیر» | گزینهٔ پیشنهادی را اعمال و به‌عنوان `A-XXX` با وضعیت `Accepted` و توضیح «واگذارشده به ایجنت» ثبت کن |
-| کاربر عجله دارد | فقط `Blocking`ها را بپرس؛ برای جزئیات قرارداد بیرونی باز، فرض پیشنهادی را برای تأیید اپراتور بگذار تا معماری یک‌باره بسته شود |
-| لیست زیرساخت دواپس هنوز کامل نیست | فقط سرویس‌های `approved` موجود در Inventory را قطعی/پیشنهادی کن؛ هر نیاز دیگر را `NeedsOperatorApproval` + `questionId: Q-XXX` برای دواپس/اپراتور ثبت کن |
-| پاسخ کاربر قاعدهٔ پروفایل سبک را نقض می‌کند | قاعده را به زبان ساده توضیح بده؛ اگر اصرار کرد، ADR با وضعیت `Proposed` برای تأیید معمار/تک‌لید بساز |
+| User says "You decide" | Apply the recommended option and record it as `A-XXX` with status `Accepted` and note "Delegated to agent" |
+| User is in a hurry | Ask only `Blocking` items; for open external contract details, put a proposed assumption for operator approval so the architecture locks in all at once |
+| DevOps infrastructure list is still incomplete | Only mark `approved` Inventory services as definitive/proposed; record any other need as `NeedsOperatorApproval` + `questionId: Q-XXX` for DevOps/operator |
+| User's answer violates a style profile rule | Explain the rule in plain language; if they insist, create an ADR with status `Proposed` for architect/tech-lead approval |

@@ -5,16 +5,16 @@ import { ListReadState } from "../../list-status";
 import { ProvisionForm } from "../user-forms";
 import styles from "../../dashboard.module.css";
 
-export const metadata = { title: "ثبت کاربر" };
+export const metadata = { title: "Create User" };
 
 export default async function NewUserPage() {
   const access = await userManagementAccess();
   return (
     <>
       <header className={styles.pageTitle}>
-        <Link className={styles.backLink} href="/dashboard/users">بازگشت به فهرست کاربران</Link>
-        <h1>ثبت کاربر</h1>
-        <p>برای ساخت حساب در 3i، ایمیل کاربر را وارد کنید.</p>
+        <Link className={styles.backLink} href="/dashboard/users">Back to users list</Link>
+        <h1>Create User</h1>
+        <p>Enter the user&apos;s email to create an account in 3i.</p>
       </header>
       {access === "allowed" ? <ProvisionForm idempotencyKey={randomUUID()} /> : <ListReadState status={access} users />}
     </>

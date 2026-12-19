@@ -1,9 +1,9 @@
-# راهنمای مصرف نمونهٔ خدمات بیمه‌شدگان
+# Social Insurance Member Services Sample Usage Guide
 
-پوشهٔ `design-system/` را در `src/design-system/` قرار دهید. مسیرهای import، نسخهٔ وابستگی‌ها و ترتیب CSS در `ds-contract.json` آمده‌اند. استایل سراسری پایه را پیش از `styles/theme-overrides.css` وارد کنید.
+Place the `design-system/` folder in `src/design-system/`. Import paths, dependency versions, and CSS import order are specified in `ds-contract.json`. Import the base global stylesheet before `styles/theme-overrides.css`.
 
-- `InsuranceHistory` ردیف‌های سابقه و سال‌ها را از دادهٔ ورودی می‌گیرد و فیلتر را در خود الگو اجرا می‌کند.
-- `ClaimTimeline` ترتیب گام‌ها، وضعیت، تاریخ و توضیح هر گام را از مصرف‌کننده می‌گیرد.
-- `DocumentReadiness` اقلام ضروری و اختیاری را نمایش می‌دهد و شناسهٔ مدارک آماده را به callback پیش‌نمایش می‌دهد.
+- `InsuranceHistory` accepts contribution rows and years from the input data and executes filtering within the pattern itself.
+- `ClaimTimeline` accepts the step sequence, status, date, and description for each step from the consumer.
+- `DocumentReadiness` displays required and optional items and passes the IDs of ready documents to the preview callback.
 
-هر الگو `state` و callback اختیاری `onRetry` دارد. وضعیت بارگذاری یا خطا را مصرف‌کننده تعیین می‌کند. مقادیر نمونه به هیچ فرایند رسمی استناد ندارند.
+Every pattern accepts `state` and an optional `onRetry` callback. Loading or error state is controlled by the consumer. Sample values do not reference any official process.

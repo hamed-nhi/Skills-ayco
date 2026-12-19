@@ -1,3 +1,3 @@
-# یادداشت تکمیلی نمونه
+# Sample Supplementary Note
 
-پیشنهاد اولیهٔ بک‌لاگ این بود که بعد از نمایش نتیجهٔ ارجاع گروهی همهٔ انتخاب‌ها پاک شوند. این پیشنهاد با باقی ماندن موارد ناموفق در PRD تعارض دارد.
+The initial backlog proposal was to clear all selections after displaying the bulk assignment result. This conflicts with the PRD requirement that failed items remain selected.

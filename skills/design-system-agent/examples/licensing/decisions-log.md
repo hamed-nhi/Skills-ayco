@@ -1,4 +1,4 @@
-# تصمیم‌های سناریوی ساختگی
+# Mock Scenario Decisions
 
-- Tier 1. جدول و بج پایه برای وضعیت درخواست استفاده شدند.
-- Tier 2. برای همین اجرای آزمایشی، حفظ انتخاب موارد ناموفق به‌عنوان پاسخ تعارض PRD و بک‌لاگ ثبت شد.
+- Tier 1. Base Table and Badge are used to display request status.
+- Tier 2. For this pilot run, keeping failed items selected was recorded as the resolution for the conflict between the PRD and the backlog.

@@ -1,37 +1,37 @@
-# نقشهٔ زمینه، Context Map، امنیت، NFRها و واژه‌نامه
+# Context Map, Security, NFRs, and Glossary
 
-> این فایل یکپارچه نمای کلان محصول (`C4 L1/L2`)، `Context Map`، مرزهای اعتماد و امنیت (`security`)، نیازمندی‌های کیفی (`NFR`) و واژه‌نامهٔ زبان دامنه را نگه می‌دارد.
-> گراف ساختاری ماژول‌ها، ماشین‌های وضعیت و زیرساخت در `docs/architecture/architecture.model.yaml` نگهداری می‌شود.
-> فهرست کامل ماژول‌ها و نقشهٔ وابستگی در `docs/architecture/module-catalog.md` و مالکیت جداول در `docs/architecture/entity-ownership.md` است.
+> This unified file holds the macro product view (`C4 L1/L2`), `Context Map`, trust and security boundaries (`security`), quality requirements (`NFR`), and the domain language glossary.
+> The structural graph of modules, state machines, and infrastructure is maintained in `docs/architecture/architecture.model.yaml`.
+> The full module catalog and dependency map are in `docs/architecture/module-catalog.md`, and table ownership is in `docs/architecture/entity-ownership.md`.
 
 ---
 
-## ۱. نمای زمینه — C4 Level 1 (System Context)
+## 1. System Context — C4 Level 1
 
-این سامانه با چه بازیگران و سامانه‌های بیرونی در تعامل است:
+Actors and external systems interacting with this system:
 
 ```mermaid
 flowchart LR
-    ACT1["{نام بازیگر}<br/>(Actor)"] --> SYS["{SolutionName}<br/>(سامانهٔ اصلی)"]
-    SYS --> EXT1["{سامانهٔ بیرونی}<br/>(External System)"]
+    ACT1["{Actor Name}<br/>(Actor)"] --> SYS["{SolutionName}<br/>(Core System)"]
+    SYS --> EXT1["{External System}<br/>(External System)"]
 ```
 
-### بازیگران و سامانه‌های بیرونی
+### Actors and External Systems
 
-| نام | نوع | کانال / جهت | پروتکل و قرارداد | قرارداد منجمد؟ | ماژول مسئول تبادل (ACL / Outbound) | منبع |
+| Name | Type | Channel / Direction | Protocol & Contract | Frozen Contract? | Responsible Exchange Module (ACL / Outbound) | Source |
 | :--- | :---: | :--- | :--- | :---: | :--- | :--- |
-| `{کاربر پنل}` | بازیگر | Web Portal (inbound) | HTTPS / JSON | — | `{Api Host}` | `{Brief#2}` |
-| `{سامانهٔ شریک}` | سیستم بیرونی | bidirectional | HTTPS / JSON (Versioned) | بله | `{PartnerGateway}` | `{Discovery#3}` |
+| `{Portal User}` | Actor | Web Portal (inbound) | HTTPS / JSON | — | `{Api Host}` | `{Brief#2}` |
+| `{Partner System}` | External System | bidirectional | HTTPS / JSON (Versioned) | Yes | `{PartnerGateway}` | `{Discovery#3}` |
 
 ---
 
-## ۲. نمای ظرف‌ها — C4 Level 2 (Containers / Hosts)
+## 2. Container View — C4 Level 2 (Containers / Hosts)
 
-> جزئیات چیدمان زیرساختی پیشنهادی در `docs/architecture/deployment-infrastructure.md` است.
+> Details of the proposed infrastructure layout are in `docs/architecture/deployment-infrastructure.md`.
 
 ```mermaid
 flowchart TB
-    subgraph Hosts["هاست‌ها (Composition Roots)"]
+    subgraph Hosts["Hosts (Composition Roots)"]
         API["api<br/>(Primary API)"]
         EDGE["edge_api<br/>(External Edge)"]
         WRK["worker<br/>(Outbox & Jobs)"]
@@ -44,70 +44,70 @@ flowchart TB
     MIG --> DB
 ```
 
-| هاست | نوع | نقش | ماژول‌های ورودی (`modules`) | ماژول‌های درون‌پردازه‌ای (`inProcessModules`) |
+| Host | Kind | Role | Entry Modules (`modules`) | In-Process Modules (`inProcessModules`) |
 | :--- | :--- | :--- | :--- | :--- |
-| `api` | `api` | `{هاست اصلی پنل کاربران}` | `{Catalog, Orders}` | `—` |
-| `edge_api` | `edge` | `{هاست لبه برای شرکای بیرونی}` | `{PartnerGateway}` | `{Catalog, Orders}` |
-| `worker` | `worker` | `{توزیع Outbox و کارهای پس‌زمینه}` | `{Orders}` | `—` |
-| `migrator` | `migrator` | `{اجرای ترتیبی migrationها}` | `{Catalog, Orders}` | `—` |
+| `api` | `api` | `{Primary host for user portal}` | `{Catalog, Orders}` | `—` |
+| `edge_api` | `edge` | `{Edge host for external partners}` | `{PartnerGateway}` | `{Catalog, Orders}` |
+| `worker` | `worker` | `{Outbox dispatch and background jobs}` | `{Orders}` | `—` |
+| `migrator` | `migrator` | `{Sequential migration execution}` | `{Catalog, Orders}` | `—` |
 
 ---
 
-## ۳. Bounded Contexts و Context Map
+## 3. Bounded Contexts and Context Map
 
-### طبقه‌بندی زیردامنه‌ها (Subdomains)
+### Subdomain Classification
 
-| ماژول (Bounded Context) | زیردامنه (`core` / `supporting` / `generic`) | دلیل | سطح طراحی |
+| Module (Bounded Context) | Subdomain (`core` / `supporting` / `generic`) | Rationale | Design Depth |
 | :--- | :---: | :--- | :--- |
-| `{Orders}` | `core` | `{قلب کسب‌وکار و مزیت اصلی}` | عمیق (State Machine و invariantهای کامل) |
-| `{Catalog}` | `supporting` | `{پشتیبان هسته؛ اختصاصی اما ساده}` | ساده و شفاف |
-| `{PartnerGateway}` | `generic` | `{تبدیل قرارداد بیرونی / تکراری}` | حداقل پیچیدگی؛ تکیه بر الگوهای آماده |
+| `{Orders}` | `core` | `{Heart of the business and key differentiator}` | Deep (full State Machine and invariants) |
+| `{Catalog}` | `supporting` | `{Supports the core; custom but simple}` | Simple and clear |
+| `{PartnerGateway}` | `generic` | `{External contract translation / repetitive}` | Minimal complexity; rely on standard patterns |
 
-### الگوهای ارتباط بین ماژول‌ها (Context Map)
+### Inter-Module Communication Patterns (Context Map)
 
-> - وابستگی کد (`ProjectReference`) **همیشه** از لایهٔ بالاتر (`consumer`) به لایهٔ پایین‌تر (`producer`) است.
-> - برای `command`/`query` جهت اجرا = `consumer` → `producer`.
-> - برای `event` جهت جریان رخداد = `producer` (منتشرکننده) → `consumer` (مصرف‌کننده)، با `delivery: async-outbox`.
+> - Code dependency (`ProjectReference`) **always** flows from higher layer (`consumer`) to lower layer (`producer`).
+> - For `command`/`query`, execution direction = `consumer` -> `producer`.
+> - For `event`, event flow direction = `producer` (publisher) -> `consumer` (subscriber), with `delivery: async-outbox`.
 
-| Consumer (لایهٔ بالا) | Producer / Upstream (لایهٔ پایین) | نوع | Delivery | الگوی DDD | مسئول ترجمه (Translation / ACL) | شکست / Dead-letter |
+| Consumer (Higher Layer) | Producer / Upstream (Lower Layer) | Kind | Delivery | DDD Pattern | Translation Responsibility (Translation / ACL) | Failure / Dead-letter |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
-| `{Orders}` | `{Catalog}` | `query` | `sync` | `OHS-PL` | `Orders DTO را مصرف و فقط UUID/مقادیر لازم را نگه می‌دارد` | خطای typed به caller |
-| `{PartnerGateway}` | `{Catalog}` | `query` | `sync` | `ACL` | `PartnerGateway قرارداد منجمد شریک را به CatalogQueries ترجمه می‌کند` | خطا در قالب منجمد شریک |
+| `{Orders}` | `{Catalog}` | `query` | `sync` | `OHS-PL` | `Orders consumes the DTO and retains only UUID/required values` | Typed error to caller |
+| `{PartnerGateway}` | `{Catalog}` | `query` | `sync` | `ACL` | `PartnerGateway translates the partner's frozen contract to CatalogQueries` | Error in partner's frozen format |
 
 ---
 
-## ۴. مرزهای اعتماد، امنیت و ممیزی (`security` — گیت `G7-SEC`)
+## 4. Trust Boundaries, Security, and Audit (`security` — Gate `G7-SEC`)
 
-| محور امنیتی | مالک (ماژول / هاست) | سیاست کلان | منبع |
+| Security Axis | Owner (Module / Host) | Macro Policy | Source |
 | :--- | :--- | :--- | :--- |
-| **ورود و دسترسی انسانی (`humanAccess`)** | `api` | `{احراز هویت سازمانی + RBAC؛ رد درخواست بدون نقش معتبر}` | `{Discovery#5}` |
-| **مرز اعتماد شرکای بیرونی (`partnerTrust`)** | `{PartnerGateway / edge_api}` | `{اعتبارسنجی گواهی/امضا و تازگی پیام پیش از ورود به دامنه؛ رد و ثبت علت}` | `{Discovery#3.2}` |
-| **ممیزی امنیتی (`audit`)** | `api}` | `{تفکیک رویداد امنیتی خام از نمای عملیاتی؛ دسترسی محدود به مدیر مجاز}` | `{Discovery#5}` |
+| **Human Access & Login (`humanAccess`)** | `api` | `{Enterprise authentication + RBAC; reject requests without valid role}` | `{Discovery#5}` |
+| **External Partner Trust Boundary (`partnerTrust`)** | `{PartnerGateway / edge_api}` | `{Validate partner certificate/signature and message freshness before entering domain; reject and log reason}` | `{Discovery#3.2}` |
+| **Security Audit (`audit`)** | `api` | `{Separate raw security events from operational views; restrict access to authorized admin}` | `{Discovery#5}` |
 
 ---
 
-## ۵. نیازمندی‌های کیفی (NFR)، محدودیت‌ها و داده‌های حساس
+## 5. Quality Requirements (NFRs), Constraints, and Sensitive Data
 
-| موضوع / ویژگی کیفی | شرح و هدف کلان | اثر روی معماری | منبع |
+| Topic / Quality Attribute | Description & Macro Goal | Architectural Impact | Source |
 | :--- | :--- | :--- | :--- |
-| **محدودیت استقرار** | `{مثلاً: محیط air-gapped، Python، PostgreSQL}` | `{انتشار آفلاین و migration با migration job}` | `{Discovery#5}` |
-| **کارایی (Performance)** | `{هدف تقریبی زمان پاسخ یا توان عملیاتی}` | `{Read Contract بدون قفل نوشتن؛ در صورت نیاز ClickHouse/پیشنهاد Replica}` | `{Brief#5}` |
-| **قابلیت اطمینان (Reliability)** | `{عدم از دست رفتن رخدادها در قطعی شبکه}` | `{Outbox تراکنشی در schema ماژول مبدأ}` | `{ADR-0001}` |
-| **دادهٔ حساس و امنیت** | `{داده‌های شخصی/مالی/اعتبارنامه}` | `{عدم افشا در لاگ و خطای عمومی؛ مالک: ...}` | `{Discovery#6}` |
+| **Deployment Constraint** | `{e.g., air-gapped environment, Python, PostgreSQL}` | `{Offline release and migration via migration job}` | `{Discovery#5}` |
+| **Performance** | `{Approximate response time or throughput target}` | `{Read Contract without write locks; ClickHouse/Read Replica proposal if needed}` | `{Brief#5}` |
+| **Reliability** | `{Zero event loss during network outages}` | `{Transactional Outbox in source module's schema}` | `{ADR-0001}` |
+| **Sensitive Data & Security** | `{Personal/financial/credential data}` | `{No exposure in logs or public errors; owner: ...}` | `{Discovery#6}` |
 
 ---
 
-## ۶. واژه‌نامهٔ زبان دامنه (Ubiquitous Language)
+## 6. Domain Language Glossary (Ubiquitous Language)
 
-> نام انگلیسی تثبیت‌شده در این جدول برای نام ماژول، موجودیت، Slice، State و جدول در کل پروژه قفل است.
+> The English name locked in this table for module, entity, Slice, State, and table names is fixed across the entire project.
 
-| اصطلاح فارسی | نام انگلیسی (PascalCase) | ماژول مالک | تعریف کوتاه | منبع |
+| Domain Term | English Name (PascalCase) | Owning Module | Short Definition | Source |
 | :--- | :--- | :--- | :--- | :--- |
-| `{قلم کاتالوگ}` | `CatalogItem` | `Catalog` | `{محصول یا خدمت قابل عرضه در کاتالوگ}` | `{Brief#1}` |
-| `{سفارش}` | `Order` | `Orders` | `{درخواست ثبت‌شده برای یک قلم}` | `{Brief#3}` |
+| `{Catalog Item}` | `CatalogItem` | `Catalog` | `{Product or service offered in the catalog}` | `{Brief#1}` |
+| `{Order}` | `Order` | `Orders` | `{Submitted request for an item}` | `{Brief#3}` |
 
-### هم‌نام‌ها (در صورت وجود)
+### Homonyms (if any)
 
-| واژهٔ فارسی | معنا در Context اول (`EnglishName`) | معنا در Context دوم (`EnglishName`) |
+| Term | Meaning in First Context (`EnglishName`) | Meaning in Second Context (`EnglishName`) |
 | :--- | :--- | :--- |
-| `{مثلاً: درخواست}` | `{...}` | `{...}` |
+| `{e.g., Request}` | `{...}` | `{...}` |

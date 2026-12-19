@@ -20,9 +20,9 @@ const globalDemo = globalThis as typeof globalThis & { coreDemoSessions?: Map<st
 const sessions = globalDemo.coreDemoSessions ??= new Map<string, DemoSession>();
 
 const seed: DemoUser[] = [
-  { userId: "00000000-0000-4000-8000-000000000001", displayName: "آزاده نمونه", email: "azadeh@example.test", enabled: true, lifecycleVersion: 1 },
-  { userId: "00000000-0000-4000-8000-000000000002", displayName: "آرمان نمونه", email: "arman@example.test", enabled: false, lifecycleVersion: 1 },
-  { userId: "00000000-0000-4000-8000-000000000003", displayName: "سارا نمونه", email: "sara@example.test", enabled: true, lifecycleVersion: 1 },
+  { userId: "00000000-0000-4000-8000-000000000001", displayName: "Azadeh Sample", email: "azadeh@example.test", enabled: true, lifecycleVersion: 1 },
+  { userId: "00000000-0000-4000-8000-000000000002", displayName: "Arman Sample", email: "arman@example.test", enabled: false, lifecycleVersion: 1 },
+  { userId: "00000000-0000-4000-8000-000000000003", displayName: "Sara Sample", email: "sara@example.test", enabled: true, lifecycleVersion: 1 },
 ];
 
 export async function readDemoSession(): Promise<DemoSession | null> {

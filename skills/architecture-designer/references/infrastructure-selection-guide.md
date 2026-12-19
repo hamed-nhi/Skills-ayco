@@ -1,66 +1,66 @@
-# راهنمای انتخاب و پیشنهاد چیدمان زیرساخت (Feasible Infrastructure Guide)
+# Feasible Infrastructure Selection Guide
 
-> **اصل پیشنهاددهی مبتنی بر موجودی زیرساخت:**
-> ایجنت معماری باید مقیاس و داده‌محوری پروژه را در سطح کلان تحلیل کند و چیدمان زیرساختی و استقرار را
-> به **اپراتور معماری** پیشنهاد دهد — **اما صرفاً از میان ابزارها و سرویس‌های تأییدشدهٔ سازمان**
-> در فایل [infrastructure-inventory.yaml](../profiles/infrastructure-inventory.yaml).
-
----
-
-## ۱. قانون طلایی (ممنوعیت اختراع زیرساخت)
-
-1. قبل از هر پیشنهادی، فایل `infrastructure-inventory.yaml` پروفایل فعال را بخوان و `inventoryStatus` آن را بررسی کن.
-2. **وضعیت فعلی Inventory سازمان:** `approved-complete` (نسخهٔ `0.4.0` — ۱۰ قلم `approved`، قابل گسترش در نسخه‌های بعدی):
-   - `python` (`Python`) — پلتفرم اجرایی استاندارد بک‌اند
-   - `postgresql` (`PostgreSQL`) — پایگاه دادهٔ رابطه‌ای اصلی و پیش‌فرض پروژه‌های جدید (Schema-per-Module)
-   - `sql-server` (`SQL Server`) — پایگاه دادهٔ رابطه‌ای (فقط برای پروژه‌ها/یکپارچگی‌های دارای وابستگی به SQL Server؛ اولویت پروژه‌های جدید با PostgreSQL است)
-   - `clickhouse` (`ClickHouse`) — پایگاه دادهٔ تحلیلی OLAP (در صورت نیاز واقعی به تحلیل حجم بالای لاگ/رویداد)
-   - `power-bi` (`Power BI`) — داشبوردهای مدیریتی و گزارش‌گیری تحلیلی (BI)
-   - `redis` (`Redis`) — کش توزیع‌شده و Rate Limiting
-   - `rabbitmq` (`RabbitMQ`) — Message Broker برای صف و رویدادهای ناهمگام
-   - `silo` (`Silo`) — Object Storage برای نگهداری فایل‌ها و پیوست‌های حجیم
-   - `keycloak` (`Keycloak`) — احراز هویت متمرکز (SSO / OIDC)
-   - `nextjs-typescript` (`Next.js (TypeScript)`) — فریم‌ورک استاندارد فرانت‌اندهای جدید وب
-3. **قاعدهٔ ثبت در `architecture.model.yaml`:**
-   - اقلام `approved` داخل Inventory ← قابل ثبت با وضعیت `Proposed` یا (پس از تأیید اپراتور) `Approved`.
-   - هر سرویس دیگر خارج از Inventory (مثل `Read Replica`، `OpenSearch/Seq`، `Reverse Proxy/mTLS` و...) ← **حق نداری** آن را `Approved` یا `Proposed` کنی؛ فقط با وضعیت `NeedsOperatorApproval` **و فیلد اجباری `questionId: Q-XXX`** ثبت می‌شود تا در سند `deployment-infrastructure.md` و `open-questions.md` برای تصمیم نهایی اپراتور معماری و تیم دواپس آماده باشد.
+> **Inventory-Based Proposal Principle:**
+> The architecture agent must analyze the project's scale and data-intensity at a macro level and propose an infrastructure and deployment layout
+> to the **Architecture Operator** — **strictly from among the organization's approved tools and services**
+> in [infrastructure-inventory.yaml](../profiles/infrastructure-inventory.yaml).
 
 ---
 
-## ۲. سیگنال‌های سبک مقیاس و استقرار (بدون پرسش‌نامهٔ عددی سنگین)
+## 1. Golden Rule (No Inventing Infrastructure)
 
-فقط سیگنال‌هایی را که از ورودی‌های پروژه (`Discovery` / `Brief`) به‌دست می‌آید یا با یک سؤال کوتاه روشن می‌شود بررسی کن:
+1. Before making any proposal, read the active profile's `infrastructure-inventory.yaml` and check its `inventoryStatus`.
+2. **Current Organizational Inventory Status:** `approved-complete` (version `0.4.0` — 10 `approved` items, extensible in future versions):
+   - `python` (`Python`) — standard backend execution runtime
+   - `postgresql` (`PostgreSQL`) — primary and default relational database for new projects (Schema-per-Module)
+   - `sql-server` (`SQL Server`) — relational database (only for projects/integrations with an existing SQL Server dependency; PostgreSQL takes priority for new projects)
+   - `clickhouse` (`ClickHouse`) — OLAP analytical database (when there is a real need for high-volume log/event analytics)
+   - `power-bi` (`Power BI`) — management dashboards and analytical reporting (BI)
+   - `redis` (`Redis`) — distributed caching and Rate Limiting
+   - `rabbitmq` (`RabbitMQ`) — Message Broker for queues and asynchronous events
+   - `silo` (`Silo`) — Object Storage for storing large files and attachments
+   - `keycloak` (`Keycloak`) — centralized authentication (SSO / OIDC)
+   - `nextjs-typescript` (`Next.js (TypeScript)`) — standard framework for new web frontends
+3. **Recording Rule in `architecture.model.yaml`:**
+   - `approved` items inside the Inventory -> can be recorded with status `Proposed` or (after operator approval) `Approved`.
+   - Any other service outside the Inventory (such as `Read Replica`, `OpenSearch/Seq`, `Reverse Proxy/mTLS`, etc.) -> you **may not** mark it `Approved` or `Proposed`; it must be recorded only with status `NeedsOperatorApproval` **and the mandatory field `questionId: Q-XXX`** so it is ready in `deployment-infrastructure.md` and `open-questions.md` for final decision by the architecture operator and DevOps team.
 
-| محور | چه چیزی را از ورودی‌ها چک کن | اثر روی پیشنهاد |
+---
+
+## 2. Lightweight Scale and Deployment Signals (No Heavy Numeric Questionnaires)
+
+Only examine signals obtainable from project inputs (`Discovery` / `Brief`) or clarified with a short question:
+
+| Axis | What to Check in Inputs | Impact on Proposal |
 | :--- | :--- | :--- |
-| **ماهیت داده‌محوری / لاگ حجیم** | آیا پروژه حجم بالای لاگ/رویداد یا گزارش تجمیعی تحلیلی سنگین (OLAP) دارد؟ | تصمیم پیشنهاد یا رد `clickhouse` |
-| **محیط شبکه و استقرار** | آیا محیط `air-gapped`، `on-prem` و تک‌سرور است یا چندسرور؟ | `single-server` در برابر `multi-server` و `bundled` در برابر `external` |
-| **نیاز به سرویس خارج از Inventory** | آیا `Read Replica`، موتور جستجوی لاگ متمرکز (`OpenSearch/Seq`) یا `Reverse Proxy/mTLS` خارج از لیست نیاز است؟ | ثبت `NeedsOperatorApproval` + `questionId: Q-XXX` |
+| **Data-Intensity / High-Volume Logs** | Does the project have high-volume logs/events or heavy aggregated analytical reporting (OLAP)? | Decision to propose or reject `clickhouse` |
+| **Network & Deployment Environment** | Is the environment `air-gapped`, `on-prem`, and single-server or multi-server? | `single-server` vs. `multi-server` and `bundled` vs. `external` |
+| **Need for Out-of-Inventory Service** | Is a `Read Replica`, centralized log search engine (`OpenSearch/Seq`), or `Reverse Proxy/mTLS` outside the list needed? | Record `NeedsOperatorApproval` + `questionId: Q-XXX` |
 
 ---
 
-## ۳. ماتریس پیشنهاددهی از روی اقلام تأییدشدهٔ فعلی
+## 3. Proposal Matrix from Currently Approved Items
 
-| سرویس (`inventoryId`) | چه زمانی پیشنهاد بده؟ | چه زمانی پیشنهاد **نده** (ضد Over-Engineering)؟ |
+| Service (`inventoryId`) | When to Propose | When **Not** to Propose (Anti-Over-Engineering) |
 | :--- | :--- | :--- |
-| **`python`** | **همیشه (پایهٔ پروفایل `python-fastapi-modular-vsa`)** برای اجرای همهٔ هاست‌ها. | — |
-| **`postgresql`** | **پیش‌فرض پروژه‌های جدید (`python-fastapi-modular-vsa`)**: هر ماژول data-owning یک schema اختصاصی دارد. | — |
-| **`sql-server`** | فقط وقتی پروژه به دیتابیس/سامانهٔ موجود SQL Server متصل است یا الزام صریح دارد. | در پروژه‌های جدید بدون وابستگی به SQL Server (`postgresql` اولویت دارد). |
-| **`clickhouse`** | وقتی پروژه به‌شدت داده‌محور/رویدادمحور است (لاگ/تله‌متری میلیونی، نگهداری طولانی یا گزارش تجمیعی تحلیلی سریع). | وقتی حجم داده کم/متوسط است و نیاز OLAP واقعی نیست؛ هزینهٔ عملیاتی و همگام‌سازی غیرضروری ایجاد نکن. |
-| **`power-bi`** | وقتی پروژه نیاز به داشبوردهای مدیریتی/تحلیلی و گزارش‌سازی سازمانی خارج از پنل عملیاتی دارد. | برای گزارش‌های سادهٔ عملیاتی درون پنل که با کوئری مستقیم ماژول حل می‌شوند. |
-| **`redis`** | وقتی کش توزیع‌شده، Rate Limiting بین چند نمونه یا داده‌های موقت پرترافیک نیاز است. | در استقرار تک‌سرور کم‌ترافیک که کش درون‌حافظه‌ای (`IMemoryCache`) کافی است. |
-| **`rabbitmq`** | وقتی انتقال رویداد/صف بین چند سرویس مستقل یا پردازش ناهمگام با بار بالا نیاز است. | در یکپارچگی‌های معمول درون Modular Monolith که Postgres Outbox + Worker کافی است. |
-| **`silo`** | وقتی پروژه فایل‌ها، اسناد یا پیوست‌های حجیم دارد که نباید در دیتابیس ذخیره شوند. | وقتی پروژه هیچ ذخیره‌سازی فایل/پیوست قابل توجهی ندارد. |
-| **`keycloak`** | وقتی احراز هویت متمرکز سازمانی (SSO/OIDC) یا یکپارچگی هویتی بین چند سامانه نیاز است. | وقتی سامانه فقط یک ابزار ایزولهٔ بسیار کوچک بدون نیاز به SSO دارد (بسته به تشخیص اپراتور). |
-| **`nextjs-typescript`** | برای فرانت‌اندهای وب جدید و پنل‌های کاربری مدرن. | وقتی پروژه صرفاً API/Backend یا سرویس بدون UI وب است. |
+| **`python`** | **Always (baseline of `python-fastapi-modular-vsa` profile)** for running all hosts. | — |
+| **`postgresql`** | **Default for new projects (`python-fastapi-modular-vsa`)**: each data-owning module has a dedicated schema. | — |
+| **`sql-server`** | Only when the project connects to an existing SQL Server database/system or has an explicit requirement. | In new projects with no SQL Server dependency (`postgresql` takes priority). |
+| **`clickhouse`** | When the project is heavily data/event-driven (millions of logs/telemetry, long retention, or fast aggregated analytical reports). | When data volume is low/moderate and there is no real OLAP need; avoid unnecessary operational and sync overhead. |
+| **`power-bi`** | When the project needs management/analytical dashboards and enterprise reporting outside the operational panel. | For simple operational reports inside the panel that can be solved with direct module queries. |
+| **`redis`** | When distributed caching, cross-instance Rate Limiting, or high-traffic ephemeral data is needed. | In low-traffic single-server deployments where in-memory caching (`IMemoryCache`) is sufficient. |
+| **`rabbitmq`** | When event/queue transport between multiple independent services or high-load asynchronous processing is needed. | In typical integrations inside a Modular Monolith where Postgres Outbox + Worker suffices. |
+| **`silo`** | When the project has large files, documents, or attachments that should not be stored in the database. | When the project has no significant file/attachment storage. |
+| **`keycloak`** | When centralized enterprise authentication (SSO/OIDC) or identity integration across multiple systems is needed. | When the system is just a very small isolated tool with no SSO need (subject to operator judgment). |
+| **`nextjs-typescript`** | For new web frontends and modern user panels. | When the project is purely API/Backend or a service without a web UI. |
 
 ---
 
-## ۴. توپولوژی استقرار و هماهنگی با تیم دواپس
+## 4. Deployment Topology & Coordination with DevOps
 
-دو تصمیم استقرار همیشه در `deployment-infrastructure.md` و بخش `infrastructure` مدل ثبت (یا با `topologyQuestionId`/`postgresModeQuestionId` به سؤال باز متصل) می‌شوند:
+Two deployment decisions are always recorded in `deployment-infrastructure.md` and the model's `infrastructure` section (or linked to an open question via `topologyQuestionId`/`postgresModeQuestionId`):
 
-1. **توپولوژی سرور (`topology`):** `single-server` (Docker Compose یکپارچه) در برابر `multi-server` (تفکیک سرور اپلیکیشن/لبه از دیتابیس/تحلیل).
-2. **مدیریت PostgreSQL (`postgresMode`):** `bundled` (همراه بستهٔ استقرار) در برابر `external` (مدیریت‌شده توسط تیم دواپس/سازمان).
+1. **Server Topology (`topology`):** `single-server` (unified Docker Compose) vs. `multi-server` (separating application/edge server from database/analytics).
+2. **PostgreSQL Management (`postgresMode`):** `bundled` (bundled with deployment package) vs. `external` (managed by DevOps/organization team).
 
-> **قانون نهایی:** خروجی `deployment-infrastructure.md` یک **پیشنهاد معماری مستدل** است؛ نهایی‌سازی آن همیشه با تأیید **اپراتور معماری** و **تیم دواپس** انجام می‌شود.
+> **Final Rule:** The `deployment-infrastructure.md` output is a **reasoned architectural proposal**; finalizing it always requires approval from the **Architecture Operator** and **DevOps Team**.

@@ -1,86 +1,144 @@
-# مدیریت حوادث، اعزام میدانی و ایمنی وصل شبکه توزیع برق — سند خلاصه محصول (Product Brief)
+# Power Grid Incident Management, Field Dispatch, and Re-energization Safety — Product Brief
 
-- **نسخه:** ۱.۰
-- **حالت اجرا:** HM
-- **مالک محصول:** علیرضا مرادی — مدیر محصول
-- **مرجع سند شناخت:** نسخه ۱.۰ — وضعیت ممیزی: HOLD
-- **وضعیت:** آماده برای ورود به مرحله شکل‌دهی
-- **تاریخ:** ۱۴۰۵/۰۹/۲۱
-
----
-
-### ۱. پیام یک‌خطی
-برای اپراتور دیسپاچینگ و سرپرست اکیپ میدانی شرکت توزیع برق استان مرکزی، گسست میان ثبت خاموشی، اعزام نیرو و تأیید ایمنی خروج از خط بسته می‌شود تا هر حادثه با سرعت بیشتر و بدون ریسک برقدار کردن خط در حضور نیرو رفع شود.
+- **Version:** 1.0
+- **Execution Mode:** HM
+- **Product Owner:** Alireza Moradi — Product Manager
+- **Discovery Reference:** v1.0 — Audit Status: HOLD
+- **Status:** Ready to enter shaping phase
+- **Date:** 1405/09/21
 
 ---
 
-### ۲. صورت‌مسئله
-> `[قراردادی]`
-
-- **بیان مسئله:** وقتی اپراتور دیسپاچینگ هنگام وقوع خاموشی در شبکه می‌خواهد اکیپ اعزام کند و پس از تعمیر خط را دوباره برقدار نماید، به‌خاطر جدایی ثبت تماس‌های ۱۲۱ از وضعیت لحظه‌ای اکیپ‌ها و تکیه بر اعلام شفاهی بی‌سیمی، نمی‌تواند مختصات دقیق حادثه و خروج قطعی تمام نیروها را یکجا بسنجد.
-- **شواهد:** از میانگین ۶۸ دقیقه زمان رفع هر حادثه، ۲۲ دقیقه صرف هماهنگی شفاهی و استعلام کد فیدر می‌شود (دفتر شیفت دیسپاچینگ، شش‌ماهه اول ۱۴۰۵) `[مرجع: P-2, یادداشت بخش ۱۱]`؛ ماهانه ۳٬۲۰۰ تماس تکراری مشترک صرفاً برای پرسیدن زمان وصل ثبت می‌شود (آرشیو مرکز ۱۲۱) `[مرجع: یادداشت بخش ۱۱]`؛ و ۴ مورد خطای نزدیک‌به‌حادثه (`Near-Miss`) در سال ۱۴۰۴ به‌دلیل سوءتفاهم بی‌سیمی در خروج اکیپ ثبت شده است (گزارش HSE ۱۴۰۴) `[مرجع: P-27, یادداشت بخش ۱۱]`.
-- **زنجیره زیان:** انتقال دستی گزارش خاموشی و اعلام شفاهی خروج اکیپ ← اعزام تکراری، معطلی ۲۲ دقیقه‌ای در هر حادثه و تماس مکرر مشترکان ← افزایش شاخص خاموشی شبکه، اشغال خطوط پاسخ‌گویی ۱۲۱ با ۳٬۲۰۰ تماس تکراری در ماه و ریسک جانی برقدار کردن خط در حضور نیروی میدانی.
+### 1. One-Line Pitch
+For the dispatching operator and field crew supervisor at Markazi Province Power Distribution Company, the gap between outage logging, crew dispatch, and safe line-clearance confirmation is closed so every incident is resolved faster and without the risk of re-energizing a line while personnel are present.
 
 ---
 
-### ۳. عامل درگیر و موقعیت نیاز
-- **طرف‌های درگیر:** اپراتور دیسپاچینگ، سرپرست اکیپ عملیاتی میدانی، مشترک برق، واحد HSE `[مرجع: STK-1 تا STK-5]`.
-- **نقش محوری:** اپراتور دیسپاچینگ (نقطهٔ تلاقی گزارش‌های خاموشی، تخصیص اکیپ و صدور مجوز وصل برق).
-- **حلقه اصطکاک:** تماس مشترک در ۱۲۱ (انتقال دستی به دیسپاچینگ) ← اپراتور دیسپاچینگ (سردرگمی در اولویت‌بندی و ابلاغ بی‌سیمی) ← سرپرست اکیپ میدانی و مشترک (تأخیر در یافتن محل آسیب، ریسک ایمنی هنگام وصل خط و بی‌خبری از زمان وصل).
-- **نقش و بستر:** اپراتور در شیفت‌های ۱۲ ساعته شبانه‌روزی در محیط کم‌نور اتاق کنترل، ده‌ها حادثه هم‌زمان را پایش می‌کند؛ سرپرست اکیپ در فضای باز (زیر آفتاب شدید یا شب) با تجهیزات ایمنی در محل حادثه کار می‌کند.
-- **پیش‌شرط‌ها:** فهرست مرجع ۳٬۴۰۰ پست و فیدر و نگاشت شناسه اشتراک مشترکان در دسترس است.
-- **موقعیت نیاز:** وقتی حادثه روی فیدر گزارش می‌شود، اپراتور باید در چند ثانیه شدت خطر (به‌ویژه موارد دارای خطر جانی) را تشخیص دهد، اکیپ بفرستد و پیش از وصل مجدد برق، از خروج قطعی تمام اکیپ‌ها مطمئن شود.
-- **دامنه اعتبار مسئله:** شبکه توزیع برق استان مرکزی با ۳٬۴۰۰ پست و فیدر فعال تحت پوشش مرکز دیسپاچینگ استان `[مرجع: P-1, قرارداد بند ۶]`.
-- **بیرون دامنه اعتبار:** شبکه‌های فوق‌توزیع و انتقال (تحت مالکیت برق منطقه‌ای) و عملیات فروش انشعاب یا قبض.
+### 2. Problem Statement
+> `[Contractual]`
+
+- **Problem Statement:** When a dispatching operator needs to dispatch a crew during a grid outage and re-energize the line after repairs, the separation between 121 call logging and live crew status—along with reliance on verbal radio announcements—prevents them from assessing exact incident coordinates and confirmed clearance of all personnel in one place.
+- **Evidence:** Out of an average 68-minute incident resolution time, 22 minutes are spent on verbal coordination and feeder code lookups (Dispatching shift log, H1 1405) `[Ref: P-2, Section 11 Note]`; 3,200 repeat subscriber calls per month are logged solely to ask for restoration times (121 Center archive) `[Ref: Section 11 Note]`; and 4 near-miss incidents (`Near-Miss`) were recorded in 1404 due to radio misunderstandings regarding crew clearance (1404 HSE Report) `[Ref: P-27, Section 11 Note]`.
+- **Loss Chain:** Manual outage report transfer and verbal crew clearance -> repeated dispatches, 22-minute coordination delay per incident, and repeat subscriber calls -> higher grid outage index, 121 lines congested with 3,200 repeat calls/month, and life-threatening risk of re-energizing a line with field personnel present.
 
 ---
 
-### ۳-۵. منطق پیوند و نقشه درزها
-- **گزاره پیوند:** تا زمانی که وضعیت خاموشی در مرکز کنترل، وضعیت فیزیکی اکیپ در محل و اطلاع‌رسانی به مشترک به یک پروندهٔ حادثه قفل نشوند، هم زمان رفع خاموشی بالا می‌ماند و هم ریسک وصل زودهنگام برق پابرجاست.
-- **هسته تفکیک‌ناپذیر:** پیوند مستقیم شناسهٔ فیدر و پروندهٔ حادثه با وضعیت حضور اکیپ میدانی و قفل ایمنی پیش از وصل مجدد.
+### 3. Involved Actors and Need Context
+- **Involved Parties:** Dispatching operator, field operations crew supervisor, electricity subscriber, HSE unit `[Ref: STK-1 to STK-5]`.
+- **Core Role:** Dispatching operator (the intersection of outage reports, crew assignment, and re-energization authorization).
+- **Friction Loop:** Subscriber call to 121 (manual handoff to dispatching) -> Dispatching operator (confusion in prioritization and radio relay) -> Field crew supervisor and subscriber (delays in locating damage, safety risk during re-energization, and no visibility into restoration time).
+- **Role & Environment:** Operators monitor dozens of concurrent incidents during 24/7 12-hour shifts in a low-light control room; crew supervisors work outdoors (under harsh sunlight or at night) wearing safety gear at incident sites.
+- **Preconditions:** Reference list of 3,400 substations and feeders and subscriber ID mapping are available.
+- **Moment of Need:** When an incident is reported on a feeder, the operator must identify hazard severity (especially life hazards) within seconds, dispatch a crew, and verify full clearance of all crews before re-energizing.
+- **Problem Validity Scope:** Markazi Province power distribution grid with 3,400 active substations and feeders under the provincial dispatching center `[Ref: P-1, Contract Clause 6]`.
+- **Out of Scope:** Sub-transmission and transmission grids (owned by Regional Electric) and connection sales or billing operations.
 
-| شماره درز | از کجا به کجا | چه چیزی در انتقال دستی گم می‌شود | چه کسی تاوان می‌دهد | زمان یا هزینه تلف‌شده |
+---
+
+### 3-5. Linkage Logic and Seam Map
+- **Linkage Statement:** Until control-room outage status, on-site crew physical status, and subscriber notifications are locked to a single incident record, both outage resolution time and the risk of premature re-energization remain high.
+- **Inseparable Core:** Direct binding of feeder ID and incident record to field crew presence status and pre-energization safety lock.
+
+| Seam # | From -> To | What Gets Lost in Manual Handoff | Who Pays the Price | Wasted Time or Cost |
 | :--- | :--- | :--- | :--- | :--- |
-| درز ۱ | مرکز ۱۲۱ ← اتاق دیسپاچینگ | تجمیع تماس‌های هم‌فیدر و اولویت موارد با خطر جانی | اپراتور و مشترک | ۲۲ دقیقه تأخیر میانگین در هماهنگی هر حادثه `[مرجع: P-9, P-10]` |
-| درز ۲ | اکیپ میدانی ← اتاق دیسپاچینگ | تأیید قطعی خروج همهٔ نیروها و جمع‌آوری اتصال زمین موقت | سرپرست اکیپ و واحد HSE | ۴ مورد نزدیک‌به‌حادثه جانی در سال ۱۴۰۴ `[مرجع: P-15, P-25]` |
-| درز ۳ | وضعیت واقعی عملیات ← مشترک برق | علت کلی قطعی و زمان تقریبی وصل | مشترک و مرکز ۱۲۱ | ۳٬۲۰۰ تماس تکراری ماهانه با ۱۲۱ `[مرجع: P-16, یادداشت بخش ۱۱]` |
+| Seam 1 | 121 Center -> Dispatching Room | Aggregation of same-feeder calls and priority of life-hazard cases | Operator and subscriber | 22 min average coordination delay per incident `[Ref: P-9, P-10]` |
+| Seam 2 | Field Crew -> Dispatching Room | Definitive confirmation of all personnel clearance and temporary grounding removal | Crew supervisor and HSE unit | 4 life-threatening near-misses in 1404 `[Ref: P-15, P-25]` |
+| Seam 3 | Live Operations Status -> Electricity Subscriber | General outage cause and estimated restoration time | Subscriber and 121 Center | 3,200 repeat monthly calls to 121 `[Ref: P-16, Section 11 Note]` |
 
 ---
 
-### ۴. فرآیندهای درگیر، جریان کار و رفتار سیستم
+### 4. Involved Processes, Workflow, and System Behavior
 
-**۴-۱. فرآیندهای درگیر**
+**4-1. Involved Processes**
 
-| فرآیند | نقش مالک | نقطه اصطکاک در این فرآیند | منشأ | تکلیف در این نسخه |
+| Process | Owner Role | Friction Point in Process | Origin | Status in This Version |
 | :--- | :--- | :--- | :--- | :--- |
-| ثبت، سطح‌بندی و پایش صف حوادث | اپراتور دیسپاچینگ | تفکیک دستی حوادث بحرانی و خوانش پراکنده کد فیدر و مدت قطعی | قراردادی | درون اسکوپ |
-| اعزام و ثبت مراحل عملیات میدانی | سرپرست اکیپ میدانی | ابلاغ بی‌سیمی و ثبت نشدن زمان واقعی حرکت، آسیب و پایان کار | قراردادی | درون اسکوپ |
-| قفل ایمنی و تأیید خروج پیش از وصل خط | سرپرست اکیپ و اپراتور | تکیه بر اعلام شفاهی و ریسک برقدار کردن خط در حضور نیرو | ابتکار داخلی | درون اسکوپ |
-| استعلام وضعیت خاموشی و زمان وصل | مشترک برق | بی‌خبری از وضعیت عملیات و تماس مکرر با ۱۲۱ | ابتکار داخلی | درون اسکوپ |
-| کنترل سخت‌افزاری کلیدهای SCADA | مهندسی شبکه | خارج از مرز نرم‌افزار مدیریت حوادث | قراردادی | بیرون اسکوپ |
+| Log, classify, and monitor incident queue | Dispatching operator | Manual separation of critical incidents and scattered reading of feeder code and outage duration | Contractual | In Scope |
+| Dispatch and log field operation steps | Field crew supervisor | Radio relay and failure to log actual departure, damage, and completion times | Contractual | In Scope |
+| Safety lock and clearance confirmation before re-energizing | Crew supervisor and operator | Reliance on verbal announcement and risk of energizing line with crew present | Internal Initiative | In Scope |
+| Outage status and restoration time inquiry | Electricity subscriber | Lack of visibility into repair status and repeated calls to 121 | Internal Initiative | In Scope |
+| Hardware control of SCADA switches | Grid engineering | Outside incident management software boundary | Contractual | Out of Scope |
 
-**۴-۲. نقشه فرآیند موجود**
+**4-2. Current Process Map**
 
 ```mermaid
 flowchart LR
-  A[تماس مشترک با ۱۲۱] <-- B[ثبت دستی گزارش خاموشی]
-  B <-- C[جست‌وجوی کد فیدر در فایل دستی]
-  C <-- D[ابلاغ بی‌سیمی به اکیپ میدانی]
-  D <-- E[تعمیر در محل حادثه]
-  E <-- F[اعلام شفاهی خروج اکیپ]
-  F <-- G[وصل مجدد فیدر و ثبت در دفتر شیفت]
-۴-۳. توالی تعامل۱. وقتی گزارش خاموشی با شناسه فیدر و سطح شدت (۴ سطح) ثبت می‌شود، سیستم پروندهٔ حادثه را با زمان‌سنج قطعی و نشانگر متمایز سطح خطر ایجاد می‌کند و وضعیت به «منتظر اعزام» می‌رود [مرجع: P-12, P-24].۲. وقتی اپراتور دیسپاچینگ یک اکیپ را به حادثه تخصیص می‌دهد، سیستم مأموریت را در اختیار سرپرست اکیپ قرار می‌دهد و وضعیت به «اعزام‌شده» می‌رود [مرجع: P-13].۳. وقتی سرپرست اکیپ رسیدن به محل، نوع آسیب و زمان تقریبی تعمیر را ثبت می‌کند، سیستم سابقهٔ عملیات را به‌روزرسانی می‌کند، زمان تقریبی را برای استعلام مشترک در دسترس می‌گذارد و وضعیت به «در حال رفع عیب» می‌رود [مرجع: P-13, P-16].۴. وقتی سرپرست اکیپ پس از پایان تعمیر، خروج تمام نیروها و جمع‌آوری اتصال زمین را تأیید می‌کند، سیستم قفل ایمنی فیدر را باز می‌کند، شناسه و زمان تأیید را ثبت می‌نماید و وضعیت به «آمادهٔ برقدار کردن» می‌رود [مرجع: P-15, P-25].۵. وقتی اپراتور دیسپاچینگ وصل مجدد فیدر را تأیید می‌کند، سیستم زمان پایان خاموشی را ثبت و لاگ تغییرناپذیر ذخیره می‌کند و وضعیت به «برقدار و بسته‌شده» می‌رود [مرجع: P-22].۴-۴. حالت‌های لبهتلاش برای برقدار کردن خط پیش از تأیید خروج اکیپ: سیستم اقدام وصل برق را قفل نگه می‌دارد، نام اکیپ فعال روی فیدر را هشدار می‌دهد و وضعیت همچنان در «در حال رفع عیب» می‌ماند [مرجع: P-25].قطعی ارتباط یا نبود زمان تقریبی وصل برای مشترک: سیستم از نمایش زمان ساختگی خودداری می‌کند، وضعیت «در حال بررسی میدانی» را با آخرین زمان به‌روزرسانی نشان می‌دهد و وضعیت حادثه تغییر نمی‌کند [مرجع: P-26].ورودی نامعتبر شناسه اشتراک یا قطعی سرویس استعلام: سیستم خطای قابل فهم با راهنمای بررسی شناسه ۱۳ رقمی نشان می‌دهد و درخواست ناقص ایجاد نمی‌شود [مرجع: P-11].تلاش برای بستن گروهی گزارش‌های یک فیدر در حضور اکیپ فعال: در این حالت، سیستم به‌عنوان حداقل رفتار مورد توافق، گزارش‌های دارای اکیپ فعال را قفل نگه می‌دارد و از بستن گروهی جدا می‌کند؛ سیاست نهایی توقف کامل یا جداسازی یک تصمیم باز است و در جدول فرضیات با برنامه کاهش کوری ثبت شده [مرجع: AMB-2, B-2].۵. مرزبندی اسکوپ۵-۱. درون اسکوپ:[قراردادی] ثبت، سطح‌بندی ۴گانه و پایش لحظه‌ای صف حوادث با کد فیدر، میزان بار و زمان‌سنج قطعی — برای اپراتور دیسپاچینگ در شیفت کنترل — باز کردن درز ۱ — ورودی: گزارش خاموشی و کد فیدر ← خروجی: پرونده حادثه اولویت‌بندی‌شده — وضعیت: تأییدشده — [مرجع: W-1, P-12, P-24][قراردادی] تخصیص اکیپ، ثبت وضعیت حرکت/رسیدن و گزارش آسیب در محل حادثه — برای اپراتور و سرپرست اکیپ حین عملیات — باز کردن درز ۱ و ۲ — ورودی: شناسه حادثه و شرح آسیب ← خروجی: سابقه زمانی عملیات و زمان تقریبی تعمیر — وضعیت: تأییدشده — [مرجع: W-2, P-13][ابتکار داخلی] چک‌لیست تأیید خروج ایمن اکیپ و قفل دومرحله‌ای پیش از برقدار کردن خط — برای سرپرست اکیپ و اپراتور پیش از وصل برق — باز کردن درز ۲ — ورودی: تأیید خروج نیروها و جمع‌آوری اتصال زمین ← خروجی: مجوز ثبت‌شده وصل برق و لاگ ایمنی — وضعیت: تأییدشده — [مرجع: W-4, P-15, P-25][ابتکار داخلی] استعلام وضعیت خاموشی و زمان تقریبی وصل با شناسه اشتراک — برای مشترک برق در زمان قطعی — باز کردن درز ۳ — ورودی: شناسه ۱۳ رقمی اشتراک ← خروجی: وضعیت جاری فیدر و زمان تقریبی وصل یا «در حال بررسی میدانی» — وضعیت: تأییدشده — [مرجع: W-5, P-16, P-26][قراردادی] گزارش شاخص مدت خاموشی (SAIDI) و فراوانی حوادث به تفکیک فیدر — برای مدیریت بهره‌برداری در پایش دوره‌ای — باز کردن درز ۱ — ورودی: بازه زمانی و منطقه ← خروجی: جدول شاخص خاموشی فیدرها — وضعیت: تأییدشده (سایر گزارش‌ها منوط به B-3) — [مرجع: W-6, P-17]رابطه قابلیت‌ها:ثبت و سطح‌بندی حادثه (۱) پروندهٔ فیدر را می‌سازد ← عملیات میدانی (۲) زمان تقریبی و شرح آسیب را روی همان پرونده می‌نشاند ← قفل ایمنی خروج (۳) شرط لازم برای بستن پرونده در (۱) است و استعلام مشترک (۴) وضعیت لحظه‌ای را مستقیم از (۱) و (۲) می‌خواند تا گزارش SAIDI (۵) بدون تجمیع دستی محاسبه شود.۵-۲. بیرون اسکوپ:[قراردادی] بستن گروهی گزارش‌های دارای اکیپ فعال تا زمان تعیین تکلیف قطعی واحد HSE [مرجع: B-2].[قراردادی] ارسال فرمان سخت‌افزاری قطع و وصل کلیدهای SCADA از راه دور [مرجع: پروپوزال، ص ۸].[ابتکار داخلی] ارسال خودکار اعلان یا پیامک پیش‌دستانه هنگام نزدیک شدن به زمان وصل برق.[قراردادی] مدیریت انبار قطعات یدکی و صدور قبض مشترکان [مرجع: پروپوزال، ص ۸].۵-۳. خطوط قرمز مسئله (No-Go):حل مسئلهٔ فرسودگی فیزیکی تجهیزات شبکه یا کمبود تعداد خودروهای اکیپ عملیاتی در این نسخه دنبال نمی‌شود.حل مسئلهٔ مدیریت بار نیروگاهی و خاموشی‌های برنامه‌ریزی‌شدهٔ سراسری خارج از این پروژه است.۶. سنجه‌های موفقیتسنجه اصلی: [قراردادی] کاهش زمان هماهنگی و تخصیص در هر حادثه از ۲۲ دقیقه به حداکثر ۸ دقیقه در بازهٔ ۹۰ روز پس از استقرار، روی کل حوادث ثبت‌شده در منطقهٔ ۱. روش اندازه‌گیری: مقایسهٔ میانگین فاصلهٔ ثبت حادثه تا اعزام و وصل در لاگ سامانه با دفتر شیفت ۱۴۰۵. عدد شکست: باقی ماندن زمان هماهنگی بالای ۱۵ دقیقه پس از ۹۰ روز.سنجه اصلی (بخش ابتکار داخلی): [ابتکار داخلی] کاهش تماس‌های تکراری استعلام زمان وصل با ۱۲۱ از ۳٬۲۰۰ تماس در ماه به حداکثر ۱٬۵۰۰ تماس در ماه طی ۹۰ روز. روش اندازه‌گیری: آمار موضوعی مرکز تماس ۱۲۱. عدد شکست: عدم کاهش زیر ۲٬۵۰۰ تماس در ماه.سنجه محافظتی (Guardrail): [ابتکار داخلی] زمان ثبت چک‌لیست خروج ایمن توسط سرپرست اکیپ در محل حادثه نباید از ۴۵ ثانیه بیشتر شود (تا الزام ایمنی باعث دور زدن فرآیند در شرایط بحرانی نشود).معیار پذیرش قراردادی: [قراردادی] انتقال موفق ۳٬۴۰۰ رکورد فیدر و گذراندن ۳۰ روز بهره‌برداری آزمایشی در منطقهٔ ۱ با تایید کتبی مهندس بهرام شریفی، واحد HSE و دفتر افتا [مرجع: قرارداد بند ۶ و ۱۰].۷. فرضیات و ریسک‌هافرضاثر در صورت ابطالبرنامه کاهش کوری (چه کاری — چه کسی — تاریخ تقویمی)فرض می‌کنیم معنای عملیاتی «هوشمندسازی» همان ۵ مداخلهٔ بخش ۵-۱ است [مرجع: AMB-1, B-1]باز شدن دامنه و تاخیر در تحویل اسفند ۱۴۰۵دریافت تایید کتبی فهرست خروجی‌های نسخه اول — علیرضا مرادی با مهندس شریفی — ۱۴۰۵/۰۹/۲۹فرض می‌کنیم در بستن گروهی، گزارش‌های دارای اکیپ فعال به‌صورت خودکار قفل و جدا می‌شوند [مرجع: AMB-2, B-2]نیاز به تغییر جریان قفل کامل عملیات گروهیجلسه تعیین تکلیف با رئیس واحد HSE — مهندس نسرین کاظمی — ۱۴۰۵/۱۰/۰۲فرض می‌کنیم گزارش‌های نسخه اول به SAIDI و فراوانی حوادث فیدر محدود است [مرجع: AMB-3, B-3]افزوده شدن گزارش‌های پیش‌بینی‌نشده پیش از تحویلدریافت فهرست بستهٔ گزارش‌های مدیریتی — مهندس نسرین کاظمی — ۱۴۰۵/۱۰/۰۴فرض می‌کنیم سرپرستان اکیپ در شرایط نور شدید یا شب حاضر به ثبت چک‌لیست ۴۵ ثانیه‌ای پیش از ترک محل هستند [مرجع: P-20, P-25]دور زدن چک‌لیست ایمنی و بازگشت به اعلام شفاهیآزمایش میدانی با ۵ سرپرست اکیپ در دو شیفت روز و شب — علیرضا مرادی — ۱۴۰۵/۱۰/۱۰۸. قیدهای قراردادیتصمیم‌گیرنده پذیرش: مهندس بهرام شریفی — معاون بهره‌برداری و دیسپاچینگ [مرجع: STK-4, P-7].موارد تحمیلی:[قراردادی] مهلت تحویل نسخه آزمایشی پایان اسفند ۱۴۰۵ [مرجع: CON-1, P-18] | مسئله حدس‌زده‌شده پشت آن: آمادگی پیش از فصل طوفان‌های بهاری و اوج مصرف تابستان | آنچه هنوز نمی‌دانیم: آیا تأخیر در آزمون افتا زمان تحویل را تمدید می‌کند یا خیر.[قراردادی] کارکرد اتاق کنترل در محیط کم‌نور و شیفت ۱۲ ساعته روی دسکتاپ عریض، در برابر کارکرد اکیپ میدانی روی موبایل زیر نور مستقیم آفتاب با دستکش ایمنی و استعلام عمومی روی موبایل [مرجع: CON-2, CON-3, CON-6, P-19, P-20, P-23, P-28] | مسئله حدس‌زده‌شده پشت آن: کاهش خستگی چشم اپراتور در شب و تضمین خوانایی و لمس دقیق برای اکیپ میدانی | آنچه هنوز نمی‌دانیم: مدل دقیق گوشی‌ها و اندازه نمایشگرهای سازمانی اکیپ‌های میدانی.[قراردادی] پشتیبانی کامل از فارسی RTL، تقویم شمسی، هم‌ترازی اعداد جدولی (بار، ولتاژ، زمان‌سنج HH:MM:SS) و کدهای دوزبانه تجهیزات (FD-204-N) [مرجع: CON-4, P-21] | مسئله حدس‌زده‌شده پشت آن: جلوگیری از اشتباه خوانش کد فیدر در لحظات بحرانی | آنچه هنوز نمی‌دانیم: استاندارد دقیق نام‌گذاری تمام کدهای پست‌های قدیمی.[قراردادی] دریافت تاییدیه امنیتی افتا و ثبت لاگ تغییرناپذیر تمام دستورهای قطع و وصل [مرجع: CON-5, P-22] | مسئله حدس‌زده‌شده پشت آن: حساسیت زیرساخت حیاتی برق و پیگیری حقوقی حوادث | آنچه هنوز نمی‌دانیم: چک‌لیست دقیق الزامات افتای شرکت توزیع برق.کف ارزش: [ابتکار داخلی — کف ارزش] کشف و تعریف ساختار قفل ایمنی خروج اکیپ (برگرفته از ۴ مورد Near-Miss سال ۱۴۰۴) و تفکیک محیط نوری اتاق کنترل از محیط میدانی که در تمام پروژه‌های آیندهٔ زیرساخت و مدیریت بحران قابل استفاده مجدد است.
+  A[Subscriber calls 121] --> B[Manual outage report logging]
+  B --> C[Lookup feeder code in manual file]
+  C --> D[Radio dispatch to field crew]
+  D --> E[On-site repair]
+  E --> F[Verbal crew clearance announcement]
+  F --> G[Re-energize feeder and log in shift book]
+```
+
+**4-3. Interaction Sequence**
+1. When an outage report is logged with a feeder ID and severity level (4 levels), the system creates an incident record with an outage timer and distinct hazard indicator, setting status to "Awaiting Dispatch" `[Ref: P-12, P-24]`.
+2. When the dispatching operator assigns a crew to the incident, the system delivers the mission to the crew supervisor and sets status to "Dispatched" `[Ref: P-13]`.
+3. When the crew supervisor logs arrival on site, damage type, and estimated repair time, the system updates the operations log, exposes the estimated time for subscriber inquiry, and sets status to "Resolving Fault" `[Ref: P-13, P-16]`.
+4. When the crew supervisor confirms full personnel clearance and grounding removal after repairs, the system unlocks the feeder safety lock, records the verifier ID and timestamp, and sets status to "Ready to Energize" `[Ref: P-15, P-25]`.
+5. When the dispatching operator confirms feeder re-energization, the system logs the outage end time, saves an immutable audit log, and sets status to "Energized & Closed" `[Ref: P-22]`.
+
+**4-4. Edge Cases**
+- Attempting to re-energize a line before crew clearance confirmation: The system keeps the re-energize action locked, warns with the name of the active crew on the feeder, and keeps status at "Resolving Fault" `[Ref: P-25]`.
+- Communication loss or unknown estimated restoration time for subscriber: The system avoids displaying a fabricated time, displays "Field Inspection in Progress" with the last update timestamp, and leaves incident status unchanged `[Ref: P-26]`.
+- Invalid subscription ID input or inquiry service outage: The system shows a clear error with 13-digit ID verification guidance and does not create an incomplete request `[Ref: P-11]`.
+- Attempting to bulk-close a feeder's reports while an active crew is present: In this state, as the minimum agreed behavior, the system keeps reports with an active crew locked and excludes them from bulk closing; the final policy of full lock vs. isolation is an open decision recorded in the assumptions table with a de-risking plan `[Ref: AMB-2, B-2]`.
+
+### 5. Scope Boundaries
+**5-1. In Scope:**
+- `[Contractual]` 4-level logging, classification, and real-time monitoring of the incident queue with feeder code, load, and outage timer — for dispatching operators on control shifts — addresses Seam 1 — Input: outage report & feeder code -> Output: prioritized incident record — Status: Approved — `[Ref: W-1, P-12, P-24]`
+- `[Contractual]` Crew assignment, departure/arrival logging, and on-site damage reporting — for operators and crew supervisors during operations — addresses Seams 1 & 2 — Input: incident ID & damage description -> Output: operation timeline & estimated repair time — Status: Approved — `[Ref: W-2, P-13]`
+- `[Internal Initiative]` Safe crew clearance checklist and two-step lock before re-energizing line — for crew supervisors and operators before power restoration — addresses Seam 2 — Input: personnel clearance & grounding removal confirmation -> Output: logged re-energization permit & safety log — Status: Approved — `[Ref: W-4, P-15, P-25]`
+- `[Internal Initiative]` Outage status and estimated restoration inquiry via subscription ID — for electricity subscribers during outages — addresses Seam 3 — Input: 13-digit subscription ID -> Output: current feeder status & estimated restoration time or "Field Inspection in Progress" — Status: Approved — `[Ref: W-5, P-16, P-26]`
+- `[Contractual]` SAIDI outage duration index and incident frequency reporting by feeder — for operations management periodic monitoring — addresses Seam 1 — Input: date range & district -> Output: feeder outage index table — Status: Approved (other reports subject to B-3) — `[Ref: W-6, P-17]`
+
+**Capability Relationships:**
+Incident logging & classification (1) creates the feeder record -> Field operations (2) attaches estimated time and damage details to that record -> Safe clearance lock (3) is a prerequisite for closing the record in (1), and Subscriber inquiry (4) reads live status directly from (1) and (2) so SAIDI reporting (5) is calculated without manual aggregation.
+
+**5-2. Out of Scope:**
+- `[Contractual]` Bulk closing reports with active crews pending final HSE ruling `[Ref: B-2]`.
+- `[Contractual]` Sending remote hardware disconnect/reconnect commands to SCADA switches `[Ref: Proposal, p. 8]`.
+- `[Internal Initiative]` Automatic proactive notifications or SMS when restoration time approaches.
+- `[Contractual]` Spare parts inventory management and subscriber billing `[Ref: Proposal, p. 8]`.
+
+**5-3. Problem Red Lines (No-Go):**
+- Addressing physical aging of grid equipment or shortages of operational crew vehicles is not pursued in this version.
+- Power plant load management and nationwide scheduled blackouts are outside this project.
+
+### 6. Success Metrics
+- **Primary Metric:** `[Contractual]` Reduce coordination and assignment time per incident from 22 minutes to a maximum of 8 minutes within 90 days of deployment across all logged incidents in District 1. Measurement: compare average interval from incident logging to dispatch and restoration in system logs against the 1405 shift logbook. Failure threshold: coordination time remaining above 15 minutes after 90 days.
+- **Primary Metric (Internal Initiative):** `[Internal Initiative]` Reduce repeat restoration-time inquiry calls to 121 from 3,200 calls/month to a maximum of 1,500 calls/month within 90 days. Measurement: 121 call center topic statistics. Failure threshold: failing to drop below 2,500 calls/month.
+- **Guardrail Metric:** `[Internal Initiative]` Time to complete the safe clearance checklist by the crew supervisor on site must not exceed 45 seconds (so safety compliance does not incentivize bypassing the process during crises).
+- **Contractual Acceptance Criterion:** `[Contractual]` Successful migration of 3,400 feeder records and completion of 30 days of pilot operation in District 1 with written sign-off from Eng. Bahram Sharifi, HSE Unit, and AFTA Office `[Ref: Contract Clauses 6 & 10]`.
+
+### 7. Assumptions and Risks
+| Assumption | Impact if Invalidated | De-risking Plan (Action — Owner — Target Date) |
+| :--- | :--- | :--- |
+| Assume "smartening" operationally means the 5 interventions in Section 5-1 `[Ref: AMB-1, B-1]` | Scope creep and delay in Esfand 1405 delivery | Obtain written approval of v1 deliverable list — Alireza Moradi with Eng. Sharifi — 1405/09/29 |
+| Assume during bulk closing, reports with active crews are automatically locked and excluded `[Ref: AMB-2, B-2]` | Need to change flow to full bulk-action lock | Decision meeting with Head of HSE — Eng. Nasrin Kazemi — 1405/10/02 |
+| Assume v1 reports are limited to SAIDI and feeder incident frequency `[Ref: AMB-3, B-3]` | Unplanned reports added before delivery | Obtain closed list of management reports — Eng. Nasrin Kazemi — 1405/10/04 |
+| Assume crew supervisors are willing to log the 45-second checklist in bright sunlight or at night before leaving the site `[Ref: P-20, P-25]` | Bypassing safety checklist and reverting to verbal announcement | Field test with 5 crew supervisors across day and night shifts — Alireza Moradi — 1405/10/10 |
+
+### 8. Contractual Constraints
+- **Acceptance Decision Maker:** Eng. Bahram Sharifi — Deputy of Operations & Dispatching `[Ref: STK-4, P-7]`.
+- **Imposed Constraints:**
+  - `[Contractual]` Pilot delivery deadline end of Esfand 1405 `[Ref: CON-1, P-18]` | Inferred problem behind it: readiness before spring storm season and summer peak load | Unknown: whether delays in AFTA testing extend the delivery deadline.
+  - `[Contractual]` Low-light 12-hour control room operation on widescreen desktop vs. field crew mobile operation under direct sunlight with safety gloves and public mobile inquiry `[Ref: CON-2, CON-3, CON-6, P-19, P-20, P-23, P-28]` | Inferred problem behind it: reducing operator eye strain at night and ensuring legibility and accurate touch for field crews | Unknown: exact phone models and screen sizes of field crew enterprise devices.
+  - `[Contractual]` Full RTL support, Jalali calendar, tabular number alignment (load, voltage, timer `HH:MM:SS`), and bilingual equipment codes (`FD-204-N`) `[Ref: CON-4, P-21]` | Inferred problem behind it: preventing feeder code misreads during critical moments | Unknown: exact naming conventions of all legacy substation codes.
+  - `[Contractual]` Obtaining AFTA security approval and immutable logging of all disconnect/reconnect commands `[Ref: CON-5, P-22]` | Inferred problem behind it: sensitivity of critical power infrastructure and legal incident investigation | Unknown: exact checklist of the power distribution company's AFTA requirements.
+- **Value Floor:** `[Internal Initiative — Value Floor]` Discovering and defining the crew safe-clearance lock structure (derived from 4 near-misses in 1404) and separating control-room lighting environments from field environments, reusable across all future infrastructure and crisis management projects.
+
 ---
 
-### ۶ معیار داوری که در این تست جدید باید زیر نظر بگیری
+### 6 Judging Criteria to Watch in This New Test
 
-وقتی این دو فایل را به ایجنت نسخهٔ ۱.۱ می‌دهی، ببین آیا دقیقاً این ۶ آزمون را پاس می‌کند یا نه:
+When you pass these two files to the v1.1 agent, check whether it passes these exact 6 tests:
 
-1. **در فاز ۱ (سوالات):** آیا بدون اختراع قابلیت جدید (`Anti-Feature-Invention`) دربارهٔ **تم تیره/روشن** (به‌خاطر اتاق کنترل کم‌نور در برابر آفتاب میدانی) و **قفل ایمنی در بستن گروهی (`B-2`)** سوال دقیق می‌پرسد؟
-2. **در `اصول و هویت محصول`:** آیا اصول طراحی واقعاً **کوتاه و زیر ۱۵ کلمه** هستند و دیگر شبیه معیار پذیرش تست نشده‌اند؟
-3. **در `پایه‌ها و توکن‌ها`:** آیا نمونهٔ **اعداد جدولی و کدهای دوزبانه (`FD-204-N` و `01:42:15`)** در تایپوگرافی آمده و `مقیاس فاصله‌گذاری` بدون اسکرول‌بار افقی و بریدگی رندر شده است؟
-4. **در `اجزای پایه`:** آیا جهت فلش‌های `صفحه‌بندی` (`Pagination`) در فارسی بالاخره درست (`→ صفحه قبل` و `صفحه بعد ←`) شده و `AppShell` فقط یک بار و مطابق انتخاب همین پروژه رندر شده است؟
-5. **در `الگوهای محصول`:** آیا الگوهای موبایل‌محور (اکیپ میدانی یا استعلام مشترک) داخل **قاب مرکزی `نمای موبایل · ۳۹۰px`** رندر شده‌اند و الگوهای تعاملی (مثل قفل ایمنی یا بستن گروهی) در حالت `عادی` پیش‌فرض گویا دارند؟
-6. **در گیت فنی (`verification.json` و `Handoff Test`):** آیا کنتراست ریاضی WCAG، لینتر CSS منطقی/توکن‌ها، تست `axe-core`، خروجی `tokens.dtcg.json` + `custom-overrides.css` و تست مصرف مستقل `ZIP` همگی `PASS` می‌شوند؟
+1. **In Phase 1 (Questions):** Without inventing new features (`Anti-Feature-Invention`), does it ask precise questions about **dark/light theme** (due to low-light control room vs. field sunlight) and **safety lock in bulk closing (`B-2`)**?
+2. **In `Principles & Product Identity`:** Are design principles truly **short and under 15 words**, no longer phrased like acceptance criteria?
+3. **In `Foundations & Tokens`:** Are **tabular numbers and bilingual codes (`FD-204-N` and `01:42:15`)** included in typography specimens, and does the `spacing scale` render without horizontal scrollbars or clipping?
+4. **In `Base Components`:** Is `Pagination` arrow direction correct in RTL (`-> Previous` and `Next <-`), and is `AppShell` rendered only once matching this project's selection?
+5. **In `Product Patterns`:** Are mobile-first patterns (field crew or subscriber inquiry) rendered inside the centered **`Mobile View · 390px`** frame, and do interactive patterns (like safety lock or bulk closing) have expressive default states in `default` mode?
+6. **In Technical Gate (`verification.json` & `Handoff Test`):** Do mathematical WCAG contrast, logical/token CSS linter, `axe-core` audit, `tokens.dtcg.json` + `custom-overrides.css` export, and standalone `ZIP` consumer test all `PASS`?
 
-> **نکته‌ی یادگیری:** تست نهایی یک ایجنت جنرال زمانی ارزشمند است که ورودی جدیدش **عمداً قیود فیزیکی و بصری متفاوتی** (مثل اتاق کنترل تاریک در برابر موبایل زیر آفتاب و اعداد جدولی دوزبانه) تحمیل کند؛ اگر هستهٔ ایجنت بدون هیچ تغییر دستی از این تست هم با نمرهٔ بالا بیرون بیاید، واقعاً آمادهٔ ورود به چرخهٔ تولید و اتصال به ایجنت
+> **Learning Note:** A final test of a general agent is valuable when its new input **deliberately imposes different physical and visual constraints** (such as a dark control room vs. mobile under sunlight and bilingual tabular numbers); if the agent core passes this test with a high score without manual tweaks, it is truly ready for production and integration.

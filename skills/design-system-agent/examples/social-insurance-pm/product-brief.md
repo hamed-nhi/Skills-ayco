@@ -1,7 +1,7 @@
-# بریف فرضی سامانهٔ خدمات بیمه‌شدگان
+# Hypothetical Brief for Member Services Portal
 
-محصول دو محیط فارسی و راست‌به‌چپ دارد. بیمه‌شده باید روی موبایل و دسکتاپ بتواند سوابق را بخواند، مغایرت یا سابقهٔ ثبت‌نشده را گزارش کند، پیش از ارسال اطلاعات را مرور کند، مدارک درخواستی را کامل کند و اقدام بعدی و نتیجه را بفهمد. ایمیل یا اطلاعات هویتی و سابقهٔ واقعی برای این شبیه‌سازی استفاده نمی‌شوند.
+The product has two environments. On mobile and desktop, insured members must be able to read their contribution history, report a discrepancy or unrecorded period, review information before submitting, complete requested documents, and understand the next action and outcome. No real email, identity data, or contribution history is used in this simulation.
 
-کارشناس باید بتواند در صف درخواست‌ها جست‌وجو و فیلتر کند، پروندهٔ درست را باز کند، اطلاعات درخواست و وضعیت مدارک را یک‌جا ببیند و یکی از نتیجه‌های آموزشی «درخواست مدرک تکمیلی»، «تأیید» یا «رد» را همراه توضیح ثبت کند. یادداشت داخلی کارشناس و توضیح قابل نمایش به بیمه‌شده دو ورودی جدا هستند.
+Caseworkers must be able to search and filter the request queue, open the right case, view request details and document statuses in one place, and record one of the pilot outcomes—"Request Additional Document", "Approve", or "Reject"—with an explanation. The caseworker's internal note and the explanation shown to the member are two separate inputs.
 
-هر دو محیط تراکم متعادل دارند. تم رسمی سازمانی با رنگ تأکیدی فیروزه‌ای روی ساختار پروژه و کاتالوگ پایه اعمال می‌شود. نسخهٔ مرجع شامل صفحات استاندارد پایه و نشست آموزشی است. در گالری، سه مسیر ثبت مغایرت، تکمیل و پیگیری مدارک و یافتن و بررسی پرونده با داده‌های ساختگی ارائه می‌شوند.
+Both environments use balanced density. An institutional formal theme with a teal accent color is applied over the project structure and base catalog. The reference version includes standard base pages and a pilot session. In the gallery, three flows—reporting a discrepancy, completing and tracking documents, and finding and reviewing a case—are presented with mock data.

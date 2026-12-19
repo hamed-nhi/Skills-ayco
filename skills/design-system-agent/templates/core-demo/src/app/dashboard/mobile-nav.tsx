@@ -26,15 +26,15 @@ export function MobileNav({ children }: { children: React.ReactNode }) {
     <div className={styles.mobileNav}>
       <AdminButton appearance="outlined" type="button" aria-haspopup="dialog" aria-controls="dashboard-nav"
         onClick={() => dialog.current?.showModal()}>
-        منو
+        Menu
       </AdminButton>
-      <dialog ref={dialog} id="dashboard-nav" className={styles.drawer} aria-label="منوی مدیریت"
+      <dialog ref={dialog} id="dashboard-nav" className={styles.drawer} aria-label="Admin menu"
         onClick={event => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}>
         <div className={styles.drawerContent}>
           <div className={styles.drawerActions}>
-            <AdminButton appearance="outlined" type="button" onClick={() => dialog.current?.close()}>بستن منو</AdminButton>
+            <AdminButton appearance="outlined" type="button" onClick={() => dialog.current?.close()}>Close menu</AdminButton>
           </div>
           {children}
         </div>

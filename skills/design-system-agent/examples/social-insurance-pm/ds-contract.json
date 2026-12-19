@@ -2,8 +2,8 @@
     "schemaVersion":  4,
     "project":  {
                     "slug":  "social-insurance-pm",
-                    "displayName":  "تأمین اجتماعی",
-                    "subtitle":  "زبان طراحی خدمات بیمه‌شده و میز کار کارشناس"
+                    "displayName":  "Social Insurance",
+                    "subtitle":  "Design Language for Member Services and Caseworker Workbench"
                 },
     "runId":  "social-insurance-pm-v11",
     "designSystem":  "core",

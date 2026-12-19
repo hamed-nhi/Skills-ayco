@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "__PROJECT_NAME__", template: "%s | __PROJECT_NAME__" },
-  description: "پروژهٔ پایه",
+  description: "Starter project",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

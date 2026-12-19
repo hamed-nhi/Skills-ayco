@@ -9,7 +9,7 @@ export type LicensingRow = { id: string; title: string; pending: boolean };
 type Props = { rows: LicensingRow[]; state: PatternState };
 
 function Feedback({ state }: { state: Exclude<PatternState, "default"> }) {
-  const messages = { loading: "در حال دریافت درخواست‌ها…", empty: "درخواستی برای نمایش وجود ندارد.", error: "دریافت درخواست‌ها انجام نشد." };
+  const messages = { loading: "Loading requests…", empty: "No requests to display.", error: "Failed to load requests." };
   return <p role={state === "error" ? "alert" : "status"}>{messages[state]}</p>;
 }
 
@@ -18,10 +18,10 @@ export function QueueTable({ rows, state }: Props) {
   if (state !== "default") return <Feedback state={state} />;
   const visible = rows.filter((row) => !pendingOnly || row.pending);
   return <div className={styles.stack}>
-    <Button aria-pressed={pendingOnly} onClick={() => setPendingOnly(!pendingOnly)}>فقط در انتظار بررسی</Button>
-    {visible.length ? <Table><TableHeader><TableRow><TableHead>درخواست</TableHead><TableHead>وضعیت</TableHead></TableRow></TableHeader>
+    <Button aria-pressed={pendingOnly} onClick={() => setPendingOnly(!pendingOnly)}>Pending Review Only</Button>
+    {visible.length ? <Table><TableHeader><TableRow><TableHead>Request</TableHead><TableHead>Status</TableHead></TableRow></TableHeader>
       <TableBody>{visible.map((row) => <TableRow key={row.id}><TableCell>{row.title}</TableCell>
-        <TableCell><Badge type={row.pending ? "warning" : "success"}>{row.pending ? "در انتظار بررسی" : "بررسی شده"}</Badge></TableCell>
+        <TableCell><Badge type={row.pending ? "warning" : "success"}>{row.pending ? "Pending Review" : "Reviewed"}</Badge></TableCell>
       </TableRow>)}</TableBody></Table> : <Feedback state="empty" />}
   </div>;
 }
@@ -39,9 +39,9 @@ export function BulkReferral({ rows, state, onRefer }: Props & { onRefer: (ids: 
     </label>)}
     <Button disabled={!selected.length} onClick={() => {
       const failed = onRefer(selected);
-      setMessage(`ارجاع موفق: ${selected.length - failed.length}، ناموفق: ${failed.length}`);
+      setMessage(`Assigned: ${selected.length - failed.length}, Failed: ${failed.length}`);
       setSelected(failed);
-    }}>ارجاع انتخاب‌ها</Button>
+    }}>Assign Selected</Button>
     {message && <p role="status">{message}</p>}
   </div>;
 }

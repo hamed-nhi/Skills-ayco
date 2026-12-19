@@ -1,7 +1,7 @@
-# برنامهٔ دیزاین‌سیستم سلامت‌یار
+# SalamatYar Design System Plan
 
-تم روشن سبزآبی و زمردی را روی توکن‌های سراسری پایه اعمال می‌کنیم. گوشه‌های ملایم و تراکم متعادل از مقادیر موجود استفاده می‌کنند. انتخاب منوی کناری برای مرحلهٔ UI/UX ثبت شده است.
+We apply the light teal-and-emerald theme over the base global tokens. Soft corners and balanced density use the existing token values. The side menu choice is recorded for the UI/UX phase.
 
-- سطح ۱. انتخاب زمان از فهرست ساعت‌های یک روز شمسی. ساعت رزروشده دیده می‌شود و غیرفعال است.
-- سطح ۲. صف بیمار از جدول، نشان، چک‌باکس و دکمهٔ پایه استفاده می‌کند و انتخاب چند ردیف و اعلام نتیجهٔ شبیه‌سازی‌شده را پوشش می‌دهد.
-- هر دو الگو نمونه‌های فارسی RTL برای حالت‌های عادی، بارگذاری، خالی و خطا دارند.
+- Tier 1. Selecting a time slot from a list of hours for a Jalali day. Booked slots are visible and disabled.
+- Tier 2. The patient queue uses the base Table, Badge, Checkbox, and Button components, covering multi-row selection and simulated outcome announcements.
+- Both patterns include examples for default, loading, empty, and error states.

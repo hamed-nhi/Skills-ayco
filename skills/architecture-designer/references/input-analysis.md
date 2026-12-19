@@ -1,71 +1,71 @@
-# راهنمای استخراج از ورودی‌ها (Input Analysis)
+# Input Analysis Guide
 
-> **اصل کلان:** ورودی‌های اصلی ایجنت معماری شامل **سند شناخت پروژه**، **Product Brief**، **Shape Pitchها (اختیاری ولی ارتقادهنده)** و **موجودی زیرساخت مجاز سازمان (`infrastructure-inventory.yaml`)** هستند.
-> **نیازی به `PRD` و `Backlog` نیست** و همین ورودی‌ها برای **بستن کامل معماری کلان یک‌باره** (بدون طراحی Incremental) کافی هستند. اگر کاربر `PRD` داد، صرفاً به‌عنوان منبع تکمیلی خوانده می‌شود.
+> **Macro Principle:** The architecture agent's primary inputs are the **Project Discovery Document**, **Product Brief**, **Shape Pitches (optional but enhancing)**, and the **Approved Organizational Infrastructure Inventory (`infrastructure-inventory.yaml`)**.
+> **No `PRD` or `Backlog` is needed**, and these inputs are sufficient to **lock in the full macro-architecture all at once** (no Incremental design). If the user provides a `PRD`, read it strictly as a supplemental source.
 
 ---
 
-## ۱. سند شناخت پروژه (ضروری)
+## 1. Project Discovery Document (Required)
 
-| چه چیزی استخراج کن | مقصد در Knowledge Base |
+| What to Extract | Destination in Knowledge Base |
 | :--- | :--- |
-| سامانه‌ها و سازمان‌های بیرونی، نوع تبادل، پروتکل، قرارداد منجمد (ورودی/خروجی) | `context-map.md` (بخش ۱) + نامزد ماژول `Edge` یا `outboundIntegrations` |
-| ذی‌نفعان، نقش‌های کاربری و کانال دسترسی (پنل، API شریک، دستگاه) | `context-map.md` (بخش ۱ و ۲) + فهرست `hosts` |
-| مرزهای اعتماد، احراز هویت انسانی/شریک، سیاست Audit و دادهٔ حساس | `context-map.md` (بخش ۴) + `security` در YAML (`G7-SEC`) |
-| محدودیت‌های استقرار (air-gapped، on-prem، تک‌سرور/چندسرور) | `context-map.md` (بخش ۵) + `deployment-infrastructure.md` |
-| مقیاس تقریبی داده/ترافیک، حجم لاگ، نیاز تحلیلی/گزارش‌گیری و داده‌محوری | `deployment-infrastructure.md` + `infrastructure` در YAML |
-| سامانهٔ Legacy و نیاز یا عدم نیاز به مهاجرت داده | `context-map.md` (بخش ۵) + `Q-XXX` |
+| External systems and organizations, exchange type, protocol, frozen contract (inbound/outbound) | `context-map.md` (Section 1) + candidate `Edge` module or `outboundIntegrations` |
+| Stakeholders, user roles, and access channels (portal, partner API, device) | `context-map.md` (Sections 1 & 2) + `hosts` list |
+| Trust boundaries, human/partner authentication, Audit policy, and sensitive data | `context-map.md` (Section 4) + `security` in YAML (`G7-SEC`) |
+| Deployment constraints (air-gapped, on-prem, single-server/multi-server) | `context-map.md` (Section 5) + `deployment-infrastructure.md` |
+| Approximate data/traffic scale, log volume, analytical/reporting need, and data-intensity | `deployment-infrastructure.md` + `infrastructure` in YAML |
+| Legacy systems and whether data migration is needed | `context-map.md` (Section 5) + `Q-XXX` |
 
-**نتیجه نگیر:** ساختار ماژول‌ها را از چارت سازمانی یا جداول سامانهٔ قدیم کپی نکن.
+**Do not infer:** Never copy module structure from an org chart or legacy database tables.
 
 ---
 
-## ۲. Product Brief (ضروری)
+## 2. Product Brief (Required)
 
-| چه چیزی استخراج کن | مقصد در Knowledge Base |
+| What to Extract | Destination in Knowledge Base |
 | :--- | :--- |
-| قابلیت‌های کلان کسب‌وکار و محدودهٔ محصول | نامزد ماژول‌های بیزینسی (`module-catalog.md`) + `subdomain` (`core`/`supporting`/`generic`) |
-| محدودهٔ بیرون از محصول (Out of Scope) | فیلد `boundaries.excludes` و جلوگیری از ساخت ماژول اضافی |
-| اسم‌های کلیدی دامنه (موجودیت‌ها و مفاهیم پرتکرار) | `entity-ownership.md` + واژه‌نامه در `context-map.md` (بخش ۶) |
-| جریان‌های اصلی کسب‌وکار و چرخه‌های عمر کلان | نامزد **State Machineها** (`state-machines.md`) و Sliceهای اصلی |
-| شاخص‌های موفقیت، مقیاس و الزامات کلان | NFRها در `context-map.md` (بخش ۵) و تحلیل زیرساخت |
+| Macro business capabilities and product scope | Candidate business modules (`module-catalog.md`) + `subdomain` (`core`/`supporting`/`generic`) |
+| Out of Scope boundaries | `boundaries.excludes` field and preventing extra module creation |
+| Key domain nouns (entities and recurring concepts) | `entity-ownership.md` + glossary in `context-map.md` (Section 6) |
+| Core business flows and macro lifecycles | Candidate **State Machines** (`state-machines.md`) and core Slices |
+| Success metrics, scale, and macro requirements | NFRs in `context-map.md` (Section 5) and infrastructure analysis |
 
-**نتیجه نگیر:** بدون رفع ابهام مالکیت و مرز، ماژولی را خودسرانه `Confirmed` نکن.
+**Do not infer:** Never unilaterally mark a module `Confirmed` without resolving ownership and boundary ambiguities.
 
 ---
 
-## ۳. Shape Pitchها — Shape Up (اختیاری ولی توصیه‌شده)
+## 3. Shape Pitches — Shape Up (Optional but Recommended)
 
-اگر Shape Pitchها (حتی صرفاً Pitch اول) موجود باشند، دقت طراحی کلان بالاتر می‌رود؛ نبودشان مانع بستن کامل فونداسیون کلان نیست.
+If Shape Pitches (even just the first Pitch) are available, macro-design precision increases; their absence does not block locking in the full macro-foundation.
 
-| بخش Pitch | چه چیزی استخراج کن | مقصد |
+| Pitch Section | What to Extract | Destination |
 | :--- | :--- | :--- |
-| **Problem** | بازیگران و use caseهای کلیدی | Sliceهای کلان (`command` / `read` / `edge`) |
-| **Appetite** | اندازهٔ مجاز؛ جلوگیری از over-engineering | سطح پیچیدگی ماژول‌ها و زیردامنه‌ها |
-| **Solution (Breadboard / Fat-marker)** | جریان‌های گام‌به‌گام، وضعیت‌ها، موجودیت‌ها و گذارها | `stateMachines`، Sliceها و `entities` |
-| **Rabbit Holes** | ریسک‌های فنی/معماری، حالات خطا، Timeout، Retry، همزمانی، idempotency | ADRها، Guardهای State Machine یا `Q-XXX` |
-| **No-Gos** | آنچه صراحتاً طراحی و ساخته **نمی‌شود** | `boundaries.excludes` — ساخت Slice برای No-Go ممنوع |
+| **Problem** | Actors and key use cases | Macro Slices (`command` / `read` / `edge`) |
+| **Appetite** | Allowed size; preventing over-engineering | Complexity level of modules and subdomains |
+| **Solution (Breadboard / Fat-marker)** | Step-by-step flows, states, entities, and transitions | `stateMachines`, Slices, and `entities` |
+| **Rabbit Holes** | Technical/architectural risks, error cases, Timeouts, Retries, concurrency, idempotency | ADRs, State Machine Guards, or `Q-XXX` |
+| **No-Gos** | What will explicitly **not** be designed or built | `boundaries.excludes` — building a Slice for a No-Go is prohibited |
 
-**روش استخراج جریان و State Machine (EventStorming سبک):**
-فعل‌های گذشته را از Brief و Pitchها دربیاور («درخواست ثبت شد»، «استعلام ارسال شد»، «تأیید شد»، «رد شد»، «منقضی شد») ←
-1. برای هر رویداد بپرس *چه فرمانی آن را ایجاد کرد* (`command`/`edge` Slice)
-2. روی *کدام موجودیت* وضعیت عوض شد (Aggregate + State Machine)
-3. خوشهٔ موجودیت‌هایی که با هم invariant مشترک دارند = نامزد ماژول بیزینسی.
+**Flow & State Machine Extraction Method (Lightweight EventStorming):**
+Extract past-tense verbs from the Brief and Pitches ("Request was submitted", "Inquiry was sent", "Was approved", "Was rejected", "Expired") ->
+1. For each event, ask *what command created it* (`command`/`edge` Slice)
+2. On *which entity* did the state change (Aggregate + State Machine)
+3. Cluster of entities sharing a common invariant = candidate business module.
 
 ---
 
-## ۴. موجودی زیرساخت‌های مجاز (`infrastructure-inventory.yaml`)
+## 4. Approved Infrastructure Inventory (`infrastructure-inventory.yaml`)
 
-| چه چیزی استخراج کن | مقصد |
+| What to Extract | Destination |
 | :--- | :--- |
-| وضعیت تکمیل لیست (`partial-awaiting-devops` در برابر `approved-complete`) | گزارش در Intake و `deployment-infrastructure.md` |
-| سرویس‌های `approved` و کاربرد/محدودیت هر کدام | انتخاب برای بخش `infrastructure` در YAML |
-| شکاف بین نیاز پروژه و لیست مجاز | ثبت `NeedsOperatorApproval` + فیلد اجباری `questionId: Q-XXX` برای اپراتور معماری و تیم دواپس |
+| List completion status (`partial-awaiting-devops` vs. `approved-complete`) | Report in Intake and `deployment-infrastructure.md` |
+| `approved` services and each one's use case/constraints | Selection for the `infrastructure` section in YAML |
+| Gap between project need and approved list | Record `NeedsOperatorApproval` + mandatory `questionId: Q-XXX` for architecture operator and DevOps team |
 
 ---
 
-## ۵. ورودی‌هایی که نباید مطالبه یا مبنای مرزبندی قرار گیرند
+## 5. Inputs That Must Not Be Demanded or Used as Boundary Basis
 
-- **❌ `PRD` و `Backlog` / `User Stories`:** پیش‌شرط یا ورودی پیشنهادی فاز معماری کلان نیستند و ایجنت هرگز نباید آن‌ها را از کاربر مطالبه کند.
-- **❌ `Prototype` / `Design System` / صفحات UI:** هرگز مبنای تعیین ماژول نیستند (**یک صفحه = یک ماژول نیست**؛ صفحه‌ای که دادهٔ سه ماژول را نمایش می‌دهد ← سه Read Contract، نه یک ماژول جدید).
-- **❌ چارت سازمانی یا اسکیمای دیتابیس Legacy:** هرگز نباید مستقیم به ساختار ماژول‌ها کپی شوند.
+- **❌ `PRD` and `Backlog` / `User Stories`:** Not prerequisites or recommended inputs for the macro-architecture phase, and the agent must never demand them from the user.
+- **❌ `Prototype` / `Design System` / UI Pages:** Never a basis for determining modules (**one page != one module**; a page displaying data from three modules -> three Read Contracts, not a new module).
+- **❌ Org Chart or Legacy Database Schema:** Must never be copied directly into module structure.

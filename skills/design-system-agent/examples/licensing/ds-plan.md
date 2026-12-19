@@ -1,5 +1,5 @@
-# برنامهٔ دیزاین‌سیستم صدور مجوز
+# Licensing Design System Plan
 
-- Tier 1. جدول فیلترپذیر و نشان «در انتظار بررسی» با اجزای پایه.
-- Tier 2. انتخاب چند درخواست و نمایش نتیجهٔ ارجاع گروهی.
-- تصمیم نمونه برای تعارض PRD و بک‌لاگ. انتخاب درخواست‌های ناموفق باقی می‌ماند.
+- Tier 1. Filterable table and "Pending Review" badge using base components.
+- Tier 2. Multi-request selection and bulk assignment outcome display.
+- Sample resolution for PRD vs. backlog conflict: failed requests remain selected.

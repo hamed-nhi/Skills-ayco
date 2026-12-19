@@ -44,7 +44,7 @@ async function verifyCoreDemo(request) {
     }
     return markup;
   }
-  await page("/starter", "ورود با حساب آموزشی");
+  await page("/starter", "Sign in with demo account");
   const guarded = await request("/dashboard");
   if (guarded.status !== 307 || guarded.headers.get("location") !== "/starter" ||
       (await request("/api/session-check")).status !== 401) throw new Error("Core dashboard must require a demo session");
@@ -56,14 +56,14 @@ async function verifyCoreDemo(request) {
   }
   const headers = { cookie };
   if ((await request("/api/session-check", { headers })).status !== 204) throw new Error("Core demo session was not recognized");
-  await page("/dashboard", "داشبورد مدیریت", headers);
-  const users = await page("/dashboard/users", "آزاده نمونه", headers);
+  await page("/dashboard", "Management Dashboard", headers);
+  const users = await page("/dashboard/users", "Azadeh Sample", headers);
   const detail = users.match(/href="(\/dashboard\/users\/[a-f0-9-]{36})"/)?.[1];
   if (!detail) throw new Error("Core demo users list has no detail link");
-  await page(detail, "جزئیات کاربر", headers);
-  await page("/dashboard/users/new", "ثبت کاربر", headers);
-  await page("/dashboard/roles", "مدیر نمونه", headers);
-  const logoutPage = await page("/signout", "تأیید خروج", headers);
+  await page(detail, "User Details", headers);
+  await page("/dashboard/users/new", "Create User", headers);
+  await page("/dashboard/roles", "Sample Admin", headers);
+  const logoutPage = await page("/signout", "Confirm Sign Out", headers);
   const csrf = logoutPage.match(/<input\b(?=[^>]*\bname="csrf")(?=[^>]*\bvalue="([^"]+)")[^>]*>/)?.[1];
   if (!csrf) throw new Error("Core demo logout form has no CSRF value");
   if ((await request("/logout", { method: "POST", headers, body: new URLSearchParams({ csrf: "invalid" }) })).status !== 403) {
@@ -301,8 +301,8 @@ async function checkBrowserGeometry(executable, origin, controlRows, plan) {
       await delay(500);
       await send("Runtime.evaluate", {awaitPromise: true, expression: `(async () => {
         const target = ${JSON.stringify(theme)};
-        const label = target === 'dark' ? 'حالت تیره' : 'حالت روشن';
-        const btn = [...document.querySelectorAll('[role="group"][aria-label="حالت نمایش"] button')].find(el => el.innerText.trim() === label);
+        const label = target === 'dark' ? 'Dark mode' : 'Light mode';
+        const btn = [...document.querySelectorAll('[role="group"][aria-label="Display mode"] button')].find(el => el.innerText.trim() === label);
         if (btn) {
           btn.click();
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
@@ -405,7 +405,7 @@ async function checkBrowserGeometry(executable, origin, controlRows, plan) {
             if (!frame) return [];
             const fc = getComputedStyle(frame);
             const innerWidth = frame.getBoundingClientRect().width - parseFloat(fc.paddingLeft) - parseFloat(fc.paddingRight) - parseFloat(fc.borderLeftWidth) - parseFloat(fc.borderRightWidth);
-            return [...frame.children].filter(child => !child.innerText?.includes('نمای موبایل · ۳۹۰px')).map(child => {
+            return [...frame.children].filter(child => !child.innerText?.includes('Mobile view · 390px')).map(child => {
               const cc = getComputedStyle(child);
               if (cc.display === 'none' || cc.visibility === 'hidden') return null;
               return { id, width: Math.round(child.getBoundingClientRect().width), innerWidth: Math.round(innerWidth), tag: child.tagName.toLowerCase() };
@@ -426,7 +426,7 @@ async function checkBrowserGeometry(executable, origin, controlRows, plan) {
         await delay(120);
       }
       pagination.push({theme, width, previous:measurement?.previous, next:measurement?.next});
-      for (const [role, label, direction, edge] of [["previous","صفحه قبل",1,"right"],["next","صفحه بعد",-1,"left"]]) {
+      for (const [role, label, direction, edge] of [["previous","Previous page",1,"right"],["next","Next page",-1,"left"]]) {
         const button = measurement?.[role];
         if (!button || button.label !== label || button.direction !== direction || button.edge !== edge || button.dir !== "rtl") failures.push(`RTL pagination ${role} label, arrow direction, or outer-edge placement is incorrect at ${width}px`);
       }
@@ -546,7 +546,7 @@ async function checkBrowserGeometry(executable, origin, controlRows, plan) {
         const mobileItems = ${JSON.stringify(plan.items.filter(item => item.viewport === "mobile").map(item => item.id))};
         for (const id of mobileItems) {
           const frame = document.querySelector('[data-ds-showcase="' + id + '"] [data-ds-state-content]');
-          if (!frame || !frame.innerText.includes('نمای موبایل · ۳۹۰px') || frame.getBoundingClientRect().width > 391) failures.push('Missing mobile preview frame: ' + id);
+          if (!frame || !frame.innerText.includes('Mobile view · 390px') || frame.getBoundingClientRect().width > 391) failures.push('Missing mobile preview frame: ' + id);
         }
         for (const item of required) for (const name of item.states) {
           const matches = [...document.querySelectorAll('[data-ds-showcase][data-ds-state]')].filter(node => node.dataset.dsShowcase === item.id && node.dataset.dsState === name);
@@ -596,7 +596,7 @@ async function smoke(request, { project, items, approval, designPrinciples = [],
     for (const label of [project.displayName ?? project, project.subtitle].filter(Boolean)) {
       if (!text.includes(escapeHtml(label))) failures.push(route+": missing project identity "+label);
     }
-    if (/محیط آموزشی (?:قالب )?پایه/.test(text)) failures.push(route+": template identity leakage");
+    if (/Base (?:Template )?Demo Environment/.test(text)) failures.push(route+": template identity leakage");
     let previous = -1;
     for (const id of ["principles","foundation","primitives","patterns","guidelines"]) {
       const position = text.indexOf('id="'+id+'"');
@@ -617,8 +617,8 @@ async function smoke(request, { project, items, approval, designPrinciples = [],
   checkLanding(landingHtml,"/");
   const numbers = [...markup.matchAll(/<span\b[^>]*\bdata-ds-step-number[^>]*>\s*<bdi[^>]*>([^<]*)<\/bdi>\s*<\/span>/g)];
   const markedNumbers = [...markup.matchAll(/<span\b[^>]*\bdata-ds-step-number(?:=|\s|>)/g)].length;
-  if (numbers.length !== markedNumbers || numbers.some(([,number]) => !/^[۰-۹]+$/.test(number))) {
-    failures.push("Timeline markers must use Persian numerals");
+  if (numbers.length !== markedNumbers || numbers.some(([,number]) => !/^[0-9]+$/.test(number))) {
+    failures.push("Timeline markers must use numeric digits");
   }
   for (const {id,states} of items) {
     for (const state of states) {

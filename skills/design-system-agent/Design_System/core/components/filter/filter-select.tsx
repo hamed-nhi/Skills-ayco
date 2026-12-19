@@ -12,7 +12,7 @@ export type FilterSelectProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "c
 
 export function FilterSelect({
   label,
-  value = "انتخاب نشده است",
+  value = "Not selected",
   screen = "desktop",
   className,
   type = "button",

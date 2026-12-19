@@ -17,7 +17,7 @@ export type FilterBarProps = HTMLAttributes<HTMLDivElement> & {
 export function FilterBar({
   screen = "desktop",
   onSearch,
-  searchAriaLabel = "جستجو",
+  searchAriaLabel = "Search",
   searchIcon,
   className,
   children,

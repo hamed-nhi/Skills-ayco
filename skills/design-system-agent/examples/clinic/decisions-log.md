@@ -1,5 +1,5 @@
-# تصمیم‌های سلامت‌یار
+# SalamatYar Decisions Log
 
-- تم روشن با رنگ اصلی سبزآبی و تأکید زمردی در مصاحبهٔ نمونه تصویب شد. تم روی لایهٔ جداگانهٔ CSS اعمال می‌شود.
-- سطح ۱. انتخاب ساعت آزاد و نمایش متنی ساعت رزروشده. روز شمسی از مصرف‌کننده دریافت می‌شود.
-- سطح ۲. پیش‌نمایش پیامک و لغو گروهی از طریق callback، با اعلام نتیجه در ناحیهٔ وضعیت. تأیید در مصاحبهٔ شبیه‌سازی‌شده ثبت شد. callbackهای گالری فقط متن نتیجه را برمی‌گردانند.
+- The light theme with a teal primary color and emerald accent was approved in the sample interview. The theme is applied on a separate CSS override layer.
+- Tier 1. Selecting an available time slot and displaying a text label for booked slots. The Jalali date is passed in from the consumer.
+- Tier 2. SMS preview and bulk cancellation via a callback, announcing the outcome in a status region. Approved in the simulated interview. Gallery callbacks only return result text.

@@ -6,7 +6,7 @@ import { userManagementAccess } from "@/shared/api/server-client";
 import { ListReadState } from "../list-status";
 import styles from "../dashboard.module.css";
 
-export const metadata = { title: "مدیریت کاربران" };
+export const metadata = { title: "User Management" };
 
 export default async function UsersPage({ searchParams }: {
   searchParams: Promise<{ page?: string | string[]; search?: string | string[]; enabled?: string; result?: string }>;
@@ -25,29 +25,29 @@ export default async function UsersPage({ searchParams }: {
     <>
       <header className={styles.pageTitle}>
         <div className={styles.titleRow}>
-          <h1>مدیریت کاربران</h1>
-          {canCreate && <Link className={styles.primaryLink} href="/dashboard/users/new">ثبت کاربر</Link>}
+          <h1>User Management</h1>
+          {canCreate && <Link className={styles.primaryLink} href="/dashboard/users/new">Add user</Link>}
         </div>
-        {params.result === "created" && <p role="status">کاربر در نشست آموزشی ثبت شد.</p>}
-        {params.result === "pending" && <p role="status">درخواست پذیرفته شد و ثبت کاربر هنوز در حال انجام است.</p>}
+        {params.result === "created" && <p role="status">User was created in the demo session.</p>}
+        {params.result === "pending" && <p role="status">Request accepted and user creation is still in progress.</p>}
       </header>
       {result.status !== "ok" ? <ListReadState status={result.status} users /> : <>
         <div className={styles.toolbar}>
-          <form action="/dashboard/users" className={styles.search} role="search" aria-label="جست‌وجوی کاربران">
+          <form action="/dashboard/users" className={styles.search} role="search" aria-label="Search users">
             <UserSearch key={search} search={search} />
             {enabled !== undefined && <input type="hidden" name="enabled" value={String(enabled)} />}
           </form>
-          {hasFilters && <Link className={styles.secondaryLink} href="/dashboard/users">پاک کردن فیلترها</Link>}
+          {hasFilters && <Link className={styles.secondaryLink} href="/dashboard/users">Clear filters</Link>}
         </div>
         {result.rows.length === 0 ? (
-          <p className={styles.empty} role="status">{hasFilters ? "نتیجه‌ای پیدا نشد." : "هنوز کاربری ثبت نشده است."}</p>
-        ) : <div className={styles.tableFrame} role="region" aria-label="فهرست کاربران" tabIndex={0}>
-          <Table className={styles.table} aria-label="کاربران">
-            <TableHeader><TableRow><TableHead scope="col">نام</TableHead><TableHead scope="col">ایمیل</TableHead><TableHead scope="col">وضعیت</TableHead></TableRow></TableHeader>
+          <p className={styles.empty} role="status">{hasFilters ? "No matching users found." : "No users have been created yet."}</p>
+        ) : <div className={styles.tableFrame} role="region" aria-label="Users list" tabIndex={0}>
+          <Table className={styles.table} aria-label="Users">
+            <TableHeader><TableRow><TableHead scope="col">Name</TableHead><TableHead scope="col">Email</TableHead><TableHead scope="col">Status</TableHead></TableRow></TableHeader>
             <TableBody>
               {result.rows.map(row => (
                 <TableRow key={row.id}>
-                  <TableCell><Link href={`/dashboard/users/${row.id}`}>{row.name === "—" ? "جزئیات کاربر" : row.name}</Link></TableCell>
+                  <TableCell><Link href={`/dashboard/users/${row.id}`}>{row.name === "—" ? "User details" : row.name}</Link></TableCell>
                   <TableCell dir="auto">{row.email}</TableCell>
                   <TableCell><UserBadge enabled={row.enabled} /></TableCell>
                 </TableRow>
@@ -56,9 +56,9 @@ export default async function UsersPage({ searchParams }: {
           </Table>
         </div>}
         {(page > 1 || page < result.totalPages) && (
-          <nav className={styles.pagination} aria-label="صفحه‌بندی کاربران">
-            {page > 1 && <Link href={{ pathname: "/dashboard/users", query: { ...filters, page: page - 1 } }}>صفحهٔ قبل</Link>}
-            {page < result.totalPages && <Link href={{ pathname: "/dashboard/users", query: { ...filters, page: page + 1 } }}>صفحهٔ بعد</Link>}
+          <nav className={styles.pagination} aria-label="Users pagination">
+            {page > 1 && <Link href={{ pathname: "/dashboard/users", query: { ...filters, page: page - 1 } }}>Previous page</Link>}
+            {page < result.totalPages && <Link href={{ pathname: "/dashboard/users", query: { ...filters, page: page + 1 } }}>Next page</Link>}
           </nav>
         )}
       </>}

@@ -1,14 +1,14 @@
-# مصاحبهٔ شبیه‌سازی‌شدهٔ مدیر محصول
+# Simulated Product Manager Interview
 
-| موضوع | گزینه‌های بررسی‌شده | انتخاب آزمایشی |
+| Topic | Options Considered | Pilot Choice |
 | --- | --- | --- |
-| رنگ | آبی تیرهٔ نهادی، سبزآبی عملیاتی، یا خنثی با تأکید محدود | آبی تیرهٔ نهادی |
-| تم | روشن، تاریک، یا هر دو | روشن |
-| تراکم | فشرده، متعادل، یا باز | متعادل با امکان اسکرول افقی در جدول موبایل |
-| اسکلت و هندسه | منوی بالا یا کناری، با گوشه‌های ملایم یا تیز | منوی بالا برای پروتوتایپ و گوشه‌های ملایم برای اجزا |
+| Color | Institutional navy blue, operational teal, or neutral with limited accent | Institutional navy blue |
+| Theme | Light, dark, or both | Light |
+| Density | Compact, balanced, or spacious | Balanced with horizontal scrolling for mobile tables |
+| Shell and Geometry | Top or side navigation, with soft or sharp corners | Top navigation for the prototype and soft corners for components |
 
-1. **آیا ماه بدون سابقه از جدول حذف شود؟** خیر. در همان سال با متن «نیازمند بررسی» دیده شود. فیلتر «فقط موارد نیازمند بررسی» هم داشته باشیم.
-2. **در زمان توقف رسیدگی چه چیزی نمایش داده شود؟** گام فعلی مشخص باشد و با باز کردن آن، اقدام بعدی کاربر نمایش داده شود.
-3. **آیا مدرک اختیاری مانع ادامه است؟** خیر. پیش‌نمایش بعد از آماده بودن مدارک ضروری فعال شود. این نمونه هیچ فایلی دریافت یا ارسال نمی‌کند.
+1. **Should a month with no contribution record be removed from the table?** No. It should remain under the same year with the text "Needs Review." We also need a "Needs Review Only" filter.
+2. **What should be shown when claim processing is paused?** The current step must be clearly indicated, and expanding it should show the user's next action.
+3. **Does an optional document block continuation?** No. The preview should become enabled once all required documents are ready. This sample does not upload or submit any files.
 
-تأیید آزمایشی شامل تم، فیلتر سوابق، جزئیات گام فعلی و رفتار چک‌لیست است.
+The pilot approval covers the theme, contribution history filter, current step details, and checklist behavior.

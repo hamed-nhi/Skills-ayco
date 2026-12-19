@@ -24,7 +24,7 @@ export type TextFieldUnitProps = Omit<
   unit: string;
   units: readonly TextFieldUnitOption[];
   onUnitChange: (unit: string) => void;
-  /** Trigger text while no unit is chosen, e.g. «واحد اعتبار». */
+  /** Trigger text while no unit is chosen, e.g. "Credit unit". */
   unitPlaceholder: string;
   /** Accessible name of the unit trigger. Defaults to `unitPlaceholder`. */
   unitLabel?: string;
@@ -65,7 +65,7 @@ export function TextFieldUnit({
               type="button"
               className={styles.trigger}
               disabled={disabled === true || unitDisabled === true}
-              aria-label={`${unitLabel ?? unitPlaceholder}: ${selected?.label ?? "انتخاب نشده"}`}
+              aria-label={`${unitLabel ?? unitPlaceholder}: ${selected?.label ?? "Not selected"}`}
               data-empty={selected ? undefined : "true"}
               title={selected?.shortLabel ? selected.label : undefined}
             >

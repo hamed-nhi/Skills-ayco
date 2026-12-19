@@ -42,7 +42,7 @@ export function Tooltip({
     };
   }, []);
 
-  // موقعیت‌های استقرار تولتیپ با تراز دقیق راست به چپ (RTL-Friendly)
+  // Tooltip placement positions with RTL-friendly alignment
   const positionClasses = {
     top: 'bottom-full mb-2 right-0',
     bottom: 'top-full mt-2 right-0',

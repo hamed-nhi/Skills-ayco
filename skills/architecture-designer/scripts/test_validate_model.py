@@ -177,12 +177,12 @@ class ValidateModelV3Tests(unittest.TestCase):
         m_ch["infrastructure"]["components"].extend([
             {
                 "inventoryId": "clickhouse",
-                "role": "تحلیل لاگ و رویدادها",
+                "role": "Log and event analytics",
                 "status": "Approved",
             },
             {
                 "inventoryId": "redis",
-                "role": "کش توزیع‌شده",
+                "role": "Distributed cache",
                 "status": "Approved",
             },
         ])
@@ -192,7 +192,7 @@ class ValidateModelV3Tests(unittest.TestCase):
         m_bad = copy.deepcopy(model)
         m_bad["infrastructure"]["components"].append({
             "inventoryId": "opensearch",
-            "role": "جستجوی متنی و لاگ",
+            "role": "Full-text search and logs",
             "status": "Approved",
         })
         self.assertIn("INFRA_UNKNOWN_ID", codes(vm.validate(m_bad, profile, inventory), "ERROR"))
@@ -201,7 +201,7 @@ class ValidateModelV3Tests(unittest.TestCase):
         m_no_q = copy.deepcopy(model)
         m_no_q["infrastructure"]["components"].append({
             "inventoryId": "opensearch",
-            "role": "جستجوی متنی و لاگ",
+            "role": "Full-text search and logs",
             "status": "NeedsOperatorApproval",
         })
         self.assertIn("INFRA_NEEDS_APPROVAL_NO_QUESTION", codes(vm.validate(m_no_q, profile, inventory), "ERROR"))
@@ -210,7 +210,7 @@ class ValidateModelV3Tests(unittest.TestCase):
         m_ok = copy.deepcopy(model)
         m_ok["infrastructure"]["components"].append({
             "inventoryId": "opensearch",
-            "role": "جستجوی متنی و لاگ",
+            "role": "Full-text search and logs",
             "status": "NeedsOperatorApproval",
             "questionId": "Q-005",
         })
@@ -279,7 +279,7 @@ class ValidateModelV3Tests(unittest.TestCase):
             self.assertIn("SubmitPartnerOrder", orders_md)
             self.assertIn("submit_partner_order/workflow", (out_dir / "scaffold-commands.md").read_text(encoding="utf-8"))
             self.assertIn("OrderLifecycle", orders_md)
-            self.assertIn("تولید خودکار", orders_md)
+            self.assertIn("Auto-generated", orders_md)
             readme = (out_dir / "README.md").read_text(encoding="utf-8")
             self.assertIn("module-catalog.md", readme)
             self.assertIn("entity-ownership.md", readme)
@@ -292,7 +292,7 @@ class ValidateModelV3Tests(unittest.TestCase):
             vm.render_outputs(model, profile, out_dir)
             orders_md = (out_dir / "features" / "Orders.md").read_text(encoding="utf-8")
             self.assertIn("DispatchOrderOutbox", orders_md)
-            self.assertIn("فقط Worker", orders_md)
+            self.assertIn("Worker-only", orders_md)
 
         # Module NOT in a worker host -> ERROR
         m_no_worker = copy.deepcopy(model)

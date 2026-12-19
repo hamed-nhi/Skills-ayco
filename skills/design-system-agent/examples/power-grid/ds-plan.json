@@ -2,8 +2,8 @@
   "schemaVersion": 4,
   "project": {
     "slug": "power-grid",
-    "displayName": "مدیریت حوادث شبکه برق",
-    "subtitle": "دیسپاچینگ، عملیات میدانی و استعلام خاموشی"
+    "displayName": "Power Grid Incident Management",
+    "subtitle": "Dispatching, Field Operations, and Outage Inquiry"
   },
   "designSystem": "core",
   "strategy": "theme-and-extend",
@@ -30,68 +30,68 @@
   },
   "designPrinciples": [
     {
-      "title": "ایمنی روشن",
-      "decision": "خطر و محدودیت را با متن و نشانه نیز مشخص کنید",
-      "source": "سند شناخت R-1 و R-2"
+      "title": "Clear Safety",
+      "decision": "Communicate hazards and restrictions with text and badges as well",
+      "source": "Discovery R-1 and R-2"
     },
     {
-      "title": "خوانایی متناسب با محیط",
-      "decision": "چیدمان و تراکم را با محیط استفاده هماهنگ کنید",
-      "source": "سند شناخت CON-2 و CON-3؛ مصاحبه"
+      "title": "Environment-Appropriate Legibility",
+      "decision": "Align layout and density with the usage environment",
+      "source": "Discovery CON-2 and CON-3; Interview"
     },
     {
-      "title": "اطلاعات قابل اعتماد",
-      "decision": "زمان نامعلوم را صریح اعلام کنید",
-      "source": "سند شناخت R-3"
+      "title": "Trustworthy Information",
+      "decision": "State unknown restoration times explicitly",
+      "source": "Discovery R-3"
     },
     {
-      "title": "ساختار صنعتی",
-      "decision": "از ساختار واضح و گوشه‌های نسبتاً تیز استفاده کنید",
-      "source": "مصاحبه مدیر محصول"
+      "title": "Industrial Structure",
+      "decision": "Use clear structure and relatively sharp corners",
+      "source": "Product Manager Interview"
     }
   ],
   "discoverySummary": {
-    "palette": "خاکستری صنعتی با رنگ تأکیدی پرکنتراست و متمایز از رنگ خطر و هشدار؛ رنگ دقیق پس از سنجش کنتراست تعیین می‌شود",
+    "palette": "Industrial gray with a high-contrast accent color distinct from danger and warning colors; exact color determined after contrast testing",
     "themeMode": "dual",
     "appShell": {
       "showcaseId": "app-shell",
       "previews": [
         {
-          "label": "ناوبری دسکتاپ و موبایل",
+          "label": "Desktop & Mobile Navigation",
           "layout": "sidebar",
           "footer": false,
           "collapsible": true
         }
       ]
     },
-    "density": "دیسپاچینگ متراکم؛ موبایل و استعلام خلوت‌تر",
-    "visualTone": "صنعتی، رسمی، گوشه‌های نسبتاً تیز",
+    "density": "Dense for dispatching; more spacious for mobile and subscriber inquiry",
+    "visualTone": "Industrial, formal, relatively sharp corners",
     "followUps": [
       {
-        "question": "بستن گروهی هنگام حضور اکیپ فعال؟",
-        "answer": "قفل کامل و نمایش فهرست اکیپ‌های مانع؛ نیازمند تأیید نهایی HSE"
+        "question": "Bulk closing when an active crew is present?",
+        "answer": "Full lock and display of blocking crews; requires final HSE approval"
       }
     ],
     "typographySpecimens": [
       {
-        "label": "شناسه فیدر",
-        "sample": "فیدر FD-204-N"
+        "label": "Feeder ID",
+        "sample": "Feeder FD-204-N"
       },
       {
-        "label": "زمان خاموشی",
-        "sample": "۰۱:۲۳:۴۵"
+        "label": "Outage Duration",
+        "sample": "01:23:45"
       }
     ],
     "usageGuidelines": [
       {
-        "title": "شفافیت قفل ایمنی",
-        "do": "هنگام حضور اکیپ فعال، قفل گروهی و اکیپ‌های مانع را روشن نمایش دهید",
-        "avoid": "پیش از رفع مانع ایمنی، اقدام گروهی را فعال نکنید"
+        "title": "Safety Lock Transparency",
+        "do": "Clearly display the bulk lock and blocking crews whenever an active crew is present",
+        "avoid": "Do not enable bulk actions before safety blockers are cleared"
       },
       {
-        "title": "زمان نامعلوم",
-        "do": "وضعیت بررسی میدانی و زمان آخرین به‌روزرسانی را نمایش دهید",
-        "avoid": "زمان بازگشت تأییدنشده را قطعی اعلام نکنید"
+        "title": "Unknown Restoration Time",
+        "do": "Display the field inspection status and the timestamp of the last update",
+        "avoid": "Do not display an unconfirmed restoration time as definitive"
       }
     ]
   },
@@ -99,67 +99,67 @@
     {
       "token": "--ds-color-primary-500",
       "value": "#0057a3",
-      "reason": "رنگ تأکیدی صنعتی متمایز از هشدار و خطر"
+      "reason": "Industrial accent color distinct from warning and danger"
     },
     {
       "token": "--ds-color-primary-600",
       "value": "#004a8e",
-      "reason": "رنگ تأکیدی با کنتراست متن سفید"
+      "reason": "Accent color with sufficient contrast for white text"
     }
   ],
   "requirements": [
     {
       "id": "app-shell",
-      "description": "پوسته واکنش‌گرا برای محیط‌های دسکتاپ و موبایل",
+      "description": "Responsive shell for desktop and mobile environments",
       "sources": [
-        "سند شناخت CON-2، CON-3 و CON-6"
+        "Discovery CON-2, CON-3, and CON-6"
       ]
     },
     {
       "id": "incident-queue",
-      "description": "نمایش چهار سطح شدت، فیدر، بار، زمان و فیلتر با نشانه غیررنگی",
+      "description": "Display four severity levels, feeder, load, duration, and filter with non-color indicators",
       "sources": [
-        "سند شناخت W-1 و R-1"
+        "Discovery W-1 and R-1"
       ]
     },
     {
       "id": "field-mission",
-      "description": "مراحل مأموریت با کنترل خوانا و مناسب موبایل و دستکش؛ قابلیت استفاده عملی نیازمند آزمون میدانی است",
+      "description": "Mission steps with legible controls suited for mobile and gloved use; operational usability requires field testing",
       "sources": [
-        "سند شناخت W-2 و CON-3"
+        "Discovery W-2 and CON-3"
       ]
     },
     {
       "id": "safety-lock",
-      "description": "قفل کامل اقدام گروهی با وجود هر اکیپ فعال و نمایش فهرست اکیپ‌ها؛ تصمیم نهایی HSE باز است",
+      "description": "Full lock of bulk action when any active crew exists, listing blocking crews; final HSE decision remains open",
       "sources": [
-        "سند شناخت W-3، W-4، R-2 و AMB-2؛ تصمیم کاربر"
+        "Discovery W-3, W-4, R-2, and AMB-2; User Decision"
       ]
     },
     {
       "id": "public-status",
-      "description": "شناسه اشتراک و وضعیت خاموشی؛ زمان نامعلوم بدون عدد ساختگی",
+      "description": "Subscription ID and outage status; unknown restoration time without fabricated numbers",
       "sources": [
-        "سند شناخت W-5 و R-3"
+        "Discovery W-5 and R-3"
       ]
     }
   ],
   "conflicts": [
     {
-      "description": "بستن گروهی گزارش‌های فیدر در حضور اکیپ فعال",
+      "description": "Bulk closing feeder reports when an active crew is present",
       "sources": [
-        "سند شناخت W-3، R-2 و AMB-2",
-        "خلاصه محصول بخش ۴-۴ و فرض B-2",
-        "تصمیم کاربر در مصاحبه"
+        "Discovery W-3, R-2, and AMB-2",
+        "Product Brief § 4-4 and Assumption B-2",
+        "User decision in interview"
       ],
-      "resolution": "برای نمونه قفل کامل و نمایش همه اکیپ‌های فعال؛ تأیید نهایی HSE هنوز دریافت نشده و بهره‌برداری عملی منوط به آن است."
+      "resolution": "For the sample, full lock and display of all active crews; final HSE approval has not yet been received and operational use is contingent on it."
     }
   ],
   "items": [
     {
       "id": "app-shell",
       "kind": "pattern",
-      "name": "پوسته و ناوبری",
+      "name": "Shell & Navigation",
       "tier": 1,
       "requirementIds": [
         "app-shell"
@@ -167,7 +167,7 @@
       "coreExports": [
         "AppShell"
       ],
-      "approach": "پوسته واکنش‌گرا برای محیط‌های دسکتاپ و موبایل",
+      "approach": "Responsive shell for desktop and mobile environments",
       "states": [
         "default"
       ],
@@ -177,7 +177,7 @@
     {
       "id": "incident-queue",
       "kind": "pattern",
-      "name": "صف حوادث",
+      "name": "Incident Queue",
       "tier": 1,
       "requirementIds": [
         "incident-queue"
@@ -188,7 +188,7 @@
         "FilterBar",
         "Search"
       ],
-      "approach": "نمایش چهار سطح شدت، فیدر، بار، زمان و فیلتر با نشانه غیررنگی",
+      "approach": "Display four severity levels, feeder, load, duration, and filter with non-color indicators",
       "states": [
         "default",
         "loading",
@@ -201,7 +201,7 @@
     {
       "id": "field-mission",
       "kind": "pattern",
-      "name": "مأموریت میدانی",
+      "name": "Field Mission",
       "tier": 2,
       "requirementIds": [
         "field-mission"
@@ -212,7 +212,7 @@
         "Button",
         "Stepper"
       ],
-      "approach": "مراحل مأموریت با کنترل خوانا و مناسب موبایل و دستکش؛ قابلیت استفاده عملی نیازمند آزمون میدانی است",
+      "approach": "Mission steps with legible controls suited for mobile and gloved use; operational usability requires field testing",
       "states": [
         "default",
         "loading",
@@ -225,7 +225,7 @@
     {
       "id": "safety-lock",
       "kind": "pattern",
-      "name": "قفل ایمنی و مرور گروهی",
+      "name": "Safety Lock & Bulk Review",
       "tier": 2,
       "requirementIds": [
         "safety-lock"
@@ -236,7 +236,7 @@
         "Checkbox",
         "Button"
       ],
-      "approach": "قفل کامل اقدام گروهی با وجود هر اکیپ فعال و نمایش فهرست اکیپ‌ها؛ تصمیم نهایی HSE باز است",
+      "approach": "Full lock of bulk action when any active crew exists, listing blocking crews; final HSE decision remains open",
       "states": [
         "default",
         "loading",
@@ -249,7 +249,7 @@
     {
       "id": "public-status",
       "kind": "pattern",
-      "name": "استعلام مشترک",
+      "name": "Subscriber Inquiry",
       "tier": 1,
       "requirementIds": [
         "public-status"
@@ -260,7 +260,7 @@
         "Badge",
         "Button"
       ],
-      "approach": "شناسه اشتراک و وضعیت خاموشی؛ زمان نامعلوم بدون عدد ساختگی",
+      "approach": "Subscription ID and outage status; unknown restoration time without fabricated numbers",
       "states": [
         "default",
         "loading",
@@ -279,8 +279,8 @@
   "coverageMatrix": [
     {
       "requirementId": "app-shell",
-      "briefRef": "سند شناخت CON-2، CON-3 و CON-6",
-      "need": "پوسته واکنش‌گرا برای محیط‌های دسکتاپ و موبایل",
+      "briefRef": "Discovery CON-2, CON-3, and CON-6",
+      "need": "Responsive shell for desktop and mobile environments",
       "coveredBy": [
         "app-shell",
         "AppShell"
@@ -288,8 +288,8 @@
     },
     {
       "requirementId": "incident-queue",
-      "briefRef": "سند شناخت W-1 و R-1",
-      "need": "نمایش چهار سطح شدت، فیدر، بار، زمان و فیلتر با نشانه غیررنگی",
+      "briefRef": "Discovery W-1 and R-1",
+      "need": "Display four severity levels, feeder, load, duration, and filter with non-color indicators",
       "coveredBy": [
         "incident-queue",
         "Table",
@@ -300,8 +300,8 @@
     },
     {
       "requirementId": "field-mission",
-      "briefRef": "سند شناخت W-2 و CON-3",
-      "need": "مراحل مأموریت با کنترل خوانا و مناسب موبایل و دستکش؛ قابلیت استفاده عملی نیازمند آزمون میدانی است",
+      "briefRef": "Discovery W-2 and CON-3",
+      "need": "Mission steps with legible controls suited for mobile and gloved use; operational usability requires field testing",
       "coveredBy": [
         "field-mission",
         "Card",
@@ -312,8 +312,8 @@
     },
     {
       "requirementId": "safety-lock",
-      "briefRef": "سند شناخت W-3، W-4، R-2 و AMB-2؛ تصمیم کاربر",
-      "need": "قفل کامل اقدام گروهی با وجود هر اکیپ فعال و نمایش فهرست اکیپ‌ها؛ تصمیم نهایی HSE باز است",
+      "briefRef": "Discovery W-3, W-4, R-2, and AMB-2; User Decision",
+      "need": "Full lock of bulk action when any active crew exists, listing blocking crews; final HSE decision remains open",
       "coveredBy": [
         "safety-lock",
         "Card",
@@ -324,8 +324,8 @@
     },
     {
       "requirementId": "public-status",
-      "briefRef": "سند شناخت W-5 و R-3",
-      "need": "شناسه اشتراک و وضعیت خاموشی؛ زمان نامعلوم بدون عدد ساختگی",
+      "briefRef": "Discovery W-5 and R-3",
+      "need": "Subscription ID and outage status; unknown restoration time without fabricated numbers",
       "coveredBy": [
         "public-status",
         "Card",
@@ -339,97 +339,97 @@
     {
       "token": "--ds-color-text-on-surface",
       "value": "#f1f5f9",
-      "reason": "خوانایی محیط کم‌نور اتاق کنترل؛ نیازمند آزمون رندر و کنتراست"
+      "reason": "Low-light control room legibility; requires render and contrast testing"
     },
     {
       "token": "--ds-color-text-on-surface-secondary",
       "value": "#cbd5e1",
-      "reason": "خوانایی محیط کم‌نور اتاق کنترل؛ نیازمند آزمون رندر و کنتراست"
+      "reason": "Low-light control room legibility; requires render and contrast testing"
     },
     {
       "token": "--ds-color-text-on-surface-tertiary",
       "value": "#aebac9",
-      "reason": "خوانایی محیط کم‌نور اتاق کنترل؛ نیازمند آزمون رندر و کنتراست"
+      "reason": "Low-light control room legibility; requires render and contrast testing"
     },
     {
       "token": "--ds-color-background-main",
       "value": "#111827",
-      "reason": "خوانایی محیط کم‌نور اتاق کنترل؛ نیازمند آزمون رندر و کنتراست"
+      "reason": "Low-light control room legibility; requires render and contrast testing"
     },
     {
       "token": "--ds-color-background-surface-1",
       "value": "#0b1220",
-      "reason": "خوانایی محیط کم‌نور اتاق کنترل؛ نیازمند آزمون رندر و کنتراست"
+      "reason": "Low-light control room legibility; requires render and contrast testing"
     },
     {
       "token": "--ds-color-background-surface-2",
       "value": "#243244",
-      "reason": "خوانایی محیط کم‌نور اتاق کنترل؛ نیازمند آزمون رندر و کنتراست"
+      "reason": "Low-light control room legibility; requires render and contrast testing"
     },
     {
       "token": "--ds-color-background-surface-3",
       "value": "#344256",
-      "reason": "خوانایی محیط کم‌نور اتاق کنترل؛ نیازمند آزمون رندر و کنتراست"
+      "reason": "Low-light control room legibility; requires render and contrast testing"
     },
     {
       "token": "--ds-color-background-surface-4",
       "value": "#475569",
-      "reason": "خوانایی محیط کم‌نور اتاق کنترل؛ نیازمند آزمون رندر و کنتراست"
+      "reason": "Low-light control room legibility; requires render and contrast testing"
     },
     {
       "token": "--ds-color-background-inverse",
       "value": "#101827",
-      "reason": "خوانایی محیط کم‌نور اتاق کنترل؛ نیازمند آزمون رندر و کنتراست"
+      "reason": "Low-light control room legibility; requires render and contrast testing"
     },
     {
       "token": "--ds-color-outline-2",
       "value": "#64748b",
-      "reason": "خوانایی محیط کم‌نور اتاق کنترل؛ نیازمند آزمون رندر و کنتراست"
+      "reason": "Low-light control room legibility; requires render and contrast testing"
     },
     {
       "token": "--ds-color-text-primary",
       "value": "#b4d8ff",
-      "reason": "کنتراست متن و وضعیت‌ها در تم تیره"
+      "reason": "Text and status contrast in dark theme"
     },
     {
       "token": "--ds-color-primary-100",
       "value": "#18374f",
-      "reason": "کنتراست متن و وضعیت‌ها در تم تیره"
+      "reason": "Text and status contrast in dark theme"
     },
     {
       "token": "--ds-color-success-100",
       "value": "#173e2a",
-      "reason": "کنتراست متن و وضعیت‌ها در تم تیره"
+      "reason": "Text and status contrast in dark theme"
     },
     {
       "token": "--ds-color-success-700",
       "value": "#b0e8bf",
-      "reason": "کنتراست متن و وضعیت‌ها در تم تیره"
+      "reason": "Text and status contrast in dark theme"
     },
     {
       "token": "--ds-color-warning-100",
       "value": "#4a3907",
-      "reason": "کنتراست متن و وضعیت‌ها در تم تیره"
+      "reason": "Text and status contrast in dark theme"
     },
     {
       "token": "--ds-color-warning-700",
       "value": "#f8db71",
-      "reason": "کنتراست متن و وضعیت‌ها در تم تیره"
+      "reason": "Text and status contrast in dark theme"
     },
     {
       "token": "--ds-color-warning-900",
       "value": "#ffe99b",
-      "reason": "کنتراست متن و وضعیت‌ها در تم تیره"
+      "reason": "Text and status contrast in dark theme"
     },
     {
       "token": "--ds-color-error-100",
       "value": "#4b2029",
-      "reason": "کنتراست متن و وضعیت‌ها در تم تیره"
+      "reason": "Text and status contrast in dark theme"
     },
     {
       "token": "--ds-color-error-700",
       "value": "#ffc4c9",
-      "reason": "کنتراست متن و وضعیت‌ها در تم تیره"
+      "reason": "Text and status contrast in dark theme"
     }
   ]
 }

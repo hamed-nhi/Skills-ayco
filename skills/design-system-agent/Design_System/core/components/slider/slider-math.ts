@@ -16,7 +16,7 @@ export function ratioPercent(value: number, min: number, max: number): number {
 }
 
 export function formatFaPercent(value: number, min: number, max: number): string {
-  return `${Math.round(ratioPercent(value, min, max)).toLocaleString("fa-IR")}٪`;
+  return `${Math.round(ratioPercent(value, min, max))}%`;
 }
 
 export function formatFaNumber(value: number): string {

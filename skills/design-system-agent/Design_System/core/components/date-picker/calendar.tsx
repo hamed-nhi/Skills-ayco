@@ -57,8 +57,8 @@ export function CalendarHeader({
   title,
   secondaryTitle,
   screen = "desktop",
-  previousLabel = "ماه قبل",
-  nextLabel = "ماه بعد",
+  previousLabel = "Previous month",
+  nextLabel = "Next month",
   onPrevious,
   onNext,
   onTitleClick,
@@ -114,7 +114,7 @@ export interface CalendarChooserHeaderProps {
 export function CalendarChooserHeader({
   title,
   screen = "desktop",
-  backLabel = "بازگشت",
+  backLabel = "Back",
   onBack,
   onTitleClick,
 }: CalendarChooserHeaderProps) {
@@ -176,7 +176,7 @@ export interface CalendarGridProps {
   keyboard?: boolean;
 }
 
-export function CalendarGrid({ children, label = "تقویم", keyboard = true }: CalendarGridProps) {
+export function CalendarGrid({ children, label = "Calendar", keyboard = true }: CalendarGridProps) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
