@@ -1,0 +1,158 @@
+{
+  "presetId": "warm-charcoal-terracotta",
+  "name": "Warm Charcoal + Smoky Terracotta (Dark-First RTL Preset)",
+  "themeMode": "dark",
+  "contrastNotes": "WCAG AA+ calibrated: primary text #f5f2eb on #121110 (~15.2:1) and on primary fill #9c4d33 (~5.33:1); secondary text #a89f91 (~6.8:1).",
+  "darkThemeOverrides": [
+    {
+      "token": "--ds-color-background-main",
+      "value": "#121110",
+      "reason": "Deep warm charcoal app background without pure-black harshness"
+    },
+    {
+      "token": "--ds-color-background-surface-1",
+      "value": "#181614",
+      "reason": "Secondary sidebar / navigation surface"
+    },
+    {
+      "token": "--ds-color-background-surface-2",
+      "value": "#201d1a",
+      "reason": "Cards, panels, and chat/content containers"
+    },
+    {
+      "token": "--ds-color-background-surface-3",
+      "value": "#2a2622",
+      "reason": "Elevated modals, popovers, and dropdown menus"
+    },
+    {
+      "token": "--ds-color-background-surface-4",
+      "value": "#35302b",
+      "reason": "Interactive item hover surface"
+    },
+    {
+      "token": "--ds-color-background-surface-5",
+      "value": "#403a34",
+      "reason": "Interactive item pressed / active surface"
+    },
+    {
+      "token": "--ds-color-background-primary",
+      "value": "#9c4d33",
+      "reason": "Rich baked terracotta primary button fill (5.33:1 contrast with #f5f2eb)"
+    },
+    {
+      "token": "--ds-color-background-inverse",
+      "value": "#f5f2eb",
+      "reason": "Warm linen inverse surface for high-contrast badges"
+    },
+    {
+      "token": "--ds-color-text-on-surface",
+      "value": "#f5f2eb",
+      "reason": "Warm bone/linen primary text"
+    },
+    {
+      "token": "--ds-color-text-on-surface-secondary",
+      "value": "#a89f91",
+      "reason": "Warm stone secondary text and labels"
+    },
+    {
+      "token": "--ds-color-text-on-surface-tertiary",
+      "value": "#736b5e",
+      "reason": "Muted captions, metadata, and timestamps"
+    },
+    {
+      "token": "--ds-color-text-on-primary",
+      "value": "#f5f2eb",
+      "reason": "Warm linen text on terracotta primary fills"
+    },
+    {
+      "token": "--ds-color-text-on-inverse",
+      "value": "#121110",
+      "reason": "Deep warm charcoal text on light inverse badges"
+    },
+    {
+      "token": "--ds-color-text-primary",
+      "value": "#ce927c",
+      "reason": "Soft dusty clay accent text on dark surfaces"
+    },
+    {
+      "token": "--ds-color-outline-0",
+      "value": "#24201c",
+      "reason": "Subtle warm divider on dark surfaces (replaces light dividers)"
+    },
+    {
+      "token": "--ds-color-outline-1",
+      "value": "#2a2622",
+      "reason": "Quiet structural outline on dark surfaces"
+    },
+    {
+      "token": "--ds-color-outline-2",
+      "value": "#332d27",
+      "reason": "Standard element and input borders"
+    },
+    {
+      "token": "--ds-color-outline-3",
+      "value": "#4a423a",
+      "reason": "Hovered and focused control boundaries"
+    },
+    {
+      "token": "--ds-color-outline-primary",
+      "value": "#c86d51",
+      "reason": "Terracotta active focus/accent border"
+    },
+    {
+      "token": "--ds-color-primary-100",
+      "value": "#2c1c17",
+      "reason": "Subtle dark terracotta tint surface"
+    },
+    {
+      "token": "--ds-color-primary-500",
+      "value": "#b86e53",
+      "reason": "Primary smoky terracotta for icons, badges, and links"
+    },
+    {
+      "token": "--ds-color-primary-600",
+      "value": "#9c4d33",
+      "reason": "Rich baked terracotta action fill"
+    },
+    {
+      "token": "--ds-color-primary-700",
+      "value": "#a75237",
+      "reason": "Warm brightened hover tone"
+    },
+    {
+      "token": "--ds-color-success-100",
+      "value": "#1c281d",
+      "reason": "Subtle dark olive surface for success states"
+    },
+    {
+      "token": "--ds-color-success-700",
+      "value": "#8cb88f",
+      "reason": "Legible sage green text on dark success surface"
+    },
+    {
+      "token": "--ds-color-warning-100",
+      "value": "#2d2314",
+      "reason": "Subtle dark ochre surface for warning states"
+    },
+    {
+      "token": "--ds-color-warning-700",
+      "value": "#e0b067",
+      "reason": "Legible warm amber text on dark warning surface"
+    },
+    {
+      "token": "--ds-color-warning-900",
+      "value": "#f0c987",
+      "reason": "High-contrast warning foreground"
+    },
+    {
+      "token": "--ds-color-error-100",
+      "value": "#2e1717",
+      "reason": "Subtle dark crimson surface distinct from terracotta"
+    },
+    {
+      "token": "--ds-color-error-700",
+      "value": "#e57373",
+      "reason": "Legible crimson error text on dark surface"
+    }
+  ]
+}

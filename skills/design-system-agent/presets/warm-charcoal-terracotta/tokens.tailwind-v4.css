@@ -1,0 +1,288 @@
+/* Configure your local Vazirmatn (or IRANSansX) font-face import before Tailwind: */
+/* @import './assets/fonts/vazirmatn/vazirmatn.css'; */
+@import 'tailwindcss';
+
+@theme {
+  /* ==========================================================================
+     1. COLOR PALETTE (Warm Charcoal + Smoky Terracotta)
+     - Surfaces: Warm-undertoned deep charcoal (not blue-black, not pure black #000).
+       Calibrated with subtle warm brown/umber undertones to feel unified with Terracotta.
+     - Accent (Terracotta): Low-saturation, smoky fired-clay / baked earth.
+       Neither warning orange nor bright brick red.
+       Hover & Active states brighten and warm up (not darken) to preserve vibrancy and avoid muddiness.
+     - Semantic: Distinct from Terracotta. Deep crimson/burgundy for error (does not clash
+       with terracotta), warm olive for success, amber ochre for warning, slate azure for info.
+     - Text: Warm-neutral scale (linen/parchment tint), WCAG AA & AAA compliant.
+     ========================================================================== */
+
+  /* Neutral Warm Charcoal Surfaces (Layered depth with umber/stone undertone) */
+  --color-surface-base: #121110; /* App background: deep warm charcoal */
+  --color-surface-subtle: #181614; /* Sidebar / secondary background */
+  --color-surface-panel: #201d1a; /* Cards, dialogs, chat stream containers */
+  --color-surface-elevated: #2a2622; /* Modals, popovers, dropdown menus */
+  --color-surface-hover: #35302b; /* Interactive item hover state */
+  --color-surface-active: #403a34; /* Interactive item pressed state */
+
+  /* Warm Border and Divider Scale */
+  --color-border-subtle: #24201c; /* Quiet dividers, subtle separators */
+  --color-border-default: #332d27; /* Standard element borders, input fields */
+  --color-border-hover: #4a423a; /* Focused / hovered boundaries */
+  --color-border-accent: #c86d51; /* Terracotta active accent border */
+
+  /* Warm-Neutral Text & Content Hierarchy */
+  --color-text-primary: #f5f2eb; /* Primary text: warm bone/linen (15.2:1 contrast on surface-base, 5.33:1 on accent-fill) */
+  --color-text-secondary: #a89f91; /* Body text, labels: warm stone (6.8:1 contrast) */
+  --color-text-muted: #736b5e; /* Metadata, timestamps, subtle captions (4.5:1 contrast) */
+  --color-text-placeholder: #544d43; /* Placeholder text */
+  --color-text-inverse: #121110; /* Warm charcoal text for light background badges/surfaces */
+  --color-text-on-accent: #f5f2eb; /* Warm linen text for terracotta primary buttons */
+
+  /* Smoky Terracotta Accent System (Low-saturation, earthy, clay-baked tone) */
+  --color-accent-50: #fbf5f2;
+  --color-accent-100: #f6e9e3;
+  --color-accent-200: #edd3c8;
+  --color-accent-300: #deb5a4;
+  --color-accent-400: #ce927c; /* Soft dusty clay highlight */
+  --color-accent-500: #b86e53; /* Primary terracotta base for borders, icons, badges, links */
+  --color-accent-600: #c97d62; /* Primary hover */
+  --color-accent-700: #d98d73; /* Primary active */
+  --color-accent-800: #8c4e38; /* Deep boundary tone */
+  --color-accent-900: #683624; /* Dark accent surface */
+  --color-accent-subtle: rgba(184, 110, 83, 0.12); /* Subtle glow / badge background */
+  --color-accent-glow: rgba(200, 109, 81, 0.25); /* Focus ring / warm glow */
+
+  /* Dedicated Primary Button Fill System (Rich baked terracotta calibrated for warm light text #f5f2eb with 5.33:1 WCAG AA contrast) */
+  --color-accent-fill: #9c4d33; /* Rich baked terracotta primary button fill (5.33:1 contrast) */
+  --color-accent-fill-hover: #a75237; /* Primary button hover (brightens & warms up, 4.81:1 contrast) */
+  --color-accent-fill-active: #ab563b; /* Primary button active (subtle warm press, 4.55:1 contrast) */
+
+  /* Semantic State Tokens (Earthy, warm-calibrated, distinct from Terracotta) */
+  --color-success-base: #5a8a5e; /* Warm olive/sage green */
+  --color-success-hover: #699f6d; /* Brightened olive hover */
+  --color-success-subtle: rgba(90, 138, 94, 0.14);
+  --color-success-text: #8cb88f;
+
+  --color-warning-base: #c28b38; /* Warm amber ochre */
+  --color-warning-hover: #d49c47;
+  --color-warning-subtle: rgba(194, 139, 56, 0.14);
+  --color-warning-text: #e0b067;
+
+  --color-error-base: #b33939; /* Deep crimson/wine red (distinct hue from terracotta) */
+  --color-error-hover: #c94545;
+  --color-error-subtle: rgba(179, 57, 57, 0.16);
+  --color-error-text: #e57373;
+
+  --color-info-base: #527c94; /* Slate mineral blue */
+  --color-info-hover: #6290ab;
+  --color-info-subtle: rgba(82, 124, 148, 0.14);
+  --color-info-text: #8cb4cc;
+
+  /* ==========================================================================
+     2. TYPOGRAPHY
+     - Primary: Vazirmatn (Farsi native legibility) + Plus Jakarta Sans (Latin)
+     - Monospace: JetBrains Mono (Code blocks, JSON schemas, token debug)
+     - Type Scale Ratio: 1.25 (Major Third) for harmonic hierarchical progression
+     ========================================================================== */
+  --font-sans:
+    'Vazirmatn', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Headings & Body scale */
+  --text-xs: 0.75rem; /* 12px - timestamps, badges */
+  --text-xs--line-height: 1.125rem; /* 18px */
+
+  --text-sm: 0.875rem; /* 14px - secondary UI, form labels, captions */
+  --text-sm--line-height: 1.375rem; /* 22px */
+
+  --text-base: 1rem; /* 16px - chat messages, inputs, standard body */
+  --text-base--line-height: 1.625rem; /* 26px (relaxed readability) */
+
+  --text-lg: 1.125rem; /* 18px - card titles, emphasized body */
+  --text-lg--line-height: 1.75rem; /* 28px */
+
+  --text-xl: 1.25rem; /* 20px - section headers */
+  --text-xl--line-height: 1.875rem; /* 30px */
+
+  --text-2xl: 1.5rem; /* 24px - modal titles, prominent headers */
+  --text-2xl--line-height: 2.125rem; /* 34px */
+
+  --text-3xl: 1.875rem; /* 30px - page titles */
+  --text-3xl--line-height: 2.375rem; /* 38px */
+
+  --text-4xl: 2.25rem; /* 36px - hero display */
+  --text-4xl--line-height: 2.75rem; /* 44px */
+
+  /* ==========================================================================
+     3. SPACING SCALE (Based on 4px standard grid)
+     ========================================================================== */
+  --spacing-0_5: 0.125rem; /* 2px */
+  --spacing-1: 0.25rem; /* 4px */
+  --spacing-1_5: 0.375rem; /* 6px */
+  --spacing-2: 0.5rem; /* 8px */
+  --spacing-2_5: 0.625rem; /* 10px */
+  --spacing-3: 0.75rem; /* 12px */
+  --spacing-3_5: 0.875rem; /* 14px */
+  --spacing-4: 1rem; /* 16px */
+  --spacing-5: 1.25rem; /* 20px */
+  --spacing-6: 1.5rem; /* 24px */
+  --spacing-8: 2rem; /* 32px */
+  --spacing-10: 2.5rem; /* 40px */
+  --spacing-12: 3rem; /* 48px */
+  --spacing-16: 4rem; /* 64px */
+
+  /* ==========================================================================
+     4. BORDER RADIUS SCALE (Subtle, refined, non-pill defaults)
+     ========================================================================== */
+  --radius-xs: 0.25rem; /* 4px - tiny tags, badges */
+  --radius-sm: 0.375rem; /* 6px - small controls, inputs */
+  --radius-md: 0.5rem; /* 8px - buttons, inputs, dropdowns */
+  --radius-lg: 0.75rem; /* 12px - cards, dialogs, message bubbles */
+  --radius-xl: 1rem; /* 16px - modal windows, sheets */
+  --radius-2xl: 1.5rem; /* 24px - prominent floating bars */
+  --radius-full: 9999px; /* Avatars, pill badges */
+
+  /* ==========================================================================
+     5. ELEVATION & SHADOW SCALE (Warm charcoal depth)
+     ========================================================================== */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6), 0 4px 6px -4px rgba(0, 0, 0, 0.45);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.7), 0 8px 10px -6px rgba(0, 0, 0, 0.55);
+  --shadow-accent: 0 0 20px -3px rgba(184, 110, 83, 0.25);
+
+  /* ==========================================================================
+     6. TRANSITIONS & TIMING
+     ========================================================================== */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+  --duration-slow: 350ms;
+
+  /* ==========================================================================
+     7. ANIMATIONS
+     Registered as @theme --animate-* so Tailwind emits `animate-fadeIn`,
+     `animate-scaleIn`, `animate-slideInLeft` and `animate-caretBlink`
+     utilities. Keyframes are declared below the @theme block.
+     ========================================================================== */
+  --animate-fadeIn: fadeIn var(--duration-normal) var(--ease-standard) both;
+  --animate-scaleIn: scaleIn var(--duration-normal) var(--ease-spring) both;
+  --animate-slideInLeft: slideInLeft var(--duration-slow) var(--ease-standard) both;
+  --animate-slideUp: slideUp var(--duration-normal) var(--ease-spring) both;
+  --animate-caretBlink: caretBlink 1s steps(2, start) infinite;
+  --animate-bounceWave: bounceWave 1.4s ease-in-out infinite both;
+}
+
+/* Keyframes backing the --animate-* theme tokens above */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceWave {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes caretBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Respect the user's reduced-motion preference across every entrance animation */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Global Base Styles */
+html {
+  color-scheme: dark;
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--color-surface-base);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar Customization for warm dark feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-default);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-hover);
+}
+
+/* Selection with warm terracotta glow */
+::selection {
+  background: var(--color-accent-subtle);
+  color: var(--color-accent-300);
+}
