@@ -1,6 +1,6 @@
 # راهنمای مصرف نمونهٔ خدمات بیمه‌شدگان
 
-پوشهٔ `design-system/` را در `src/design-system/` قرار دهید. مسیرهای import، نسخهٔ وابستگی‌ها و ترتیب CSS در `ds-contract.json` آمده‌اند. استایل سراسری نصر را پیش از `styles/theme-overrides.css` وارد کنید.
+پوشهٔ `design-system/` را در `src/design-system/` قرار دهید. مسیرهای import، نسخهٔ وابستگی‌ها و ترتیب CSS در `ds-contract.json` آمده‌اند. استایل سراسری پایه را پیش از `styles/theme-overrides.css` وارد کنید.
 
 - `InsuranceHistory` ردیف‌های سابقه و سال‌ها را از دادهٔ ورودی می‌گیرد و فیلتر را در خود الگو اجرا می‌کند.
 - `ClaimTimeline` ترتیب گام‌ها، وضعیت، تاریخ و توضیح هر گام را از مصرف‌کننده می‌گیرد.

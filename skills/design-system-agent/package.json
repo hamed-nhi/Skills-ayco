@@ -2,7 +2,7 @@
   "name": "design-system-agent",
   "private": true,
   "scripts": {
-    "catalog": "node scripts/index-nasr-catalog.mjs"
+    "catalog": "node scripts/index-core-catalog.mjs"
   },
   "devDependencies": {
     "@types/react": "19.3.3",

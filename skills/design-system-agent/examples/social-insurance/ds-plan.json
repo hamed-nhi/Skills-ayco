@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "project": "social-insurance",
-  "designSystem": "nasr",
+  "designSystem": "core",
   "strategy": "theme-and-extend",
   "inputs": {
     "productBrief": "examples/social-insurance-product-brief.md",
@@ -118,7 +118,7 @@
       "requirementIds": [
         "insurance-history"
       ],
-      "nasrExports": [
+      "coreExports": [
         "Table",
         "Badge",
         "Checkbox"
@@ -139,7 +139,7 @@
       "requirementIds": [
         "claim-timeline"
       ],
-      "nasrExports": [
+      "coreExports": [
         "Badge"
       ],
       "approach": "گام جاری و توضیح بازشدنی برای هر مرحله",
@@ -158,7 +158,7 @@
       "requirementIds": [
         "document-readiness"
       ],
-      "nasrExports": [
+      "coreExports": [
         "Checkbox",
         "Button",
         "Badge"

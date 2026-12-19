@@ -6,7 +6,7 @@
     "subtitle": "دیسپاچینگ، عملیات میدانی و استعلام خاموشی"
   },
   "runId": "power-grid-plan-v1",
-  "designSystem": "nasr",
+  "designSystem": "core",
   "planHash": "e8bb44b61caed34022cbfdd56bd7d8ae9fe15020e6c5022b9fbc2a7c50f7c62b",
   "integration": {
     "installPath": "src/design-system",

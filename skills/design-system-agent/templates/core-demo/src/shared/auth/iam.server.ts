@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { randomUUID } from "node:crypto";
 import type { SessionResult } from "./policy";
 
-const cookieName = "nasr-demo-session";
+const cookieName = "core-demo-session";
 const lifetime = 60 * 60;
 export const demoAdminScope = "iam.admin";
 
@@ -16,8 +16,8 @@ export type DemoUser = {
 };
 
 type DemoSession = { expiresAt: number; csrf: string; users: DemoUser[]; createdUsers: Map<string, DemoUser> };
-const globalDemo = globalThis as typeof globalThis & { nasrDemoSessions?: Map<string, DemoSession> };
-const sessions = globalDemo.nasrDemoSessions ??= new Map<string, DemoSession>();
+const globalDemo = globalThis as typeof globalThis & { coreDemoSessions?: Map<string, DemoSession> };
+const sessions = globalDemo.coreDemoSessions ??= new Map<string, DemoSession>();
 
 const seed: DemoUser[] = [
   { userId: "00000000-0000-4000-8000-000000000001", displayName: "آزاده نمونه", email: "azadeh@example.test", enabled: true, lifecycleVersion: 1 },

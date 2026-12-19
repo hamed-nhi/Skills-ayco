@@ -17,7 +17,7 @@ export function ProvisionForm({ idempotencyKey }: { idempotencyKey: string }) {
       <AdminField label="نام نمایشی" name="displayName" defaultValue={state.displayName} maxLength={256} />
       {state.error && <p role="alert">{state.error}</p>}
       <div className={styles.formActions}>
-        <Link className={styles.secondaryLink} href="/dashboard/users">انصراف</Link>
+        <Link className={styles.secondaryLink} href="/dashboard/users">اپایهاف</Link>
         <AdminButton type="submit" disabled={pending}>{pending ? "در حال ثبت…" : "ثبت کاربر"}</AdminButton>
       </div>
     </form>

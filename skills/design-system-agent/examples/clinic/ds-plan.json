@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "project": "clinic",
-  "designSystem": "nasr",
+  "designSystem": "core",
   "strategy": "theme-and-extend",
   "inputs": {
     "productBrief": "examples/clinic-product-brief.md",
@@ -37,8 +37,8 @@
   ],
   "conflicts": [],
   "items": [
-    { "id": "patient-queue", "kind": "pattern", "name": "صف پذیرش بیمار", "tier": 2, "requirementIds": ["queue"], "nasrExports": ["Table", "Badge", "Checkbox", "Button"], "approach": "جدول انتخاب‌پذیر با گزارش نتیجه از مصرف‌کننده", "states": ["default", "loading", "empty", "error"] },
-    { "id": "time-slot-selector", "kind": "pattern", "name": "انتخاب ساعت نوبت", "tier": 1, "requirementIds": ["appointments"], "nasrExports": ["Button"], "approach": "دکمه‌های زمان با وضعیت رزرو و انتخاب و تاریخ دریافت‌شده از مصرف‌کننده", "states": ["default", "loading", "empty", "error"] }
+    { "id": "patient-queue", "kind": "pattern", "name": "صف پذیرش بیمار", "tier": 2, "requirementIds": ["queue"], "coreExports": ["Table", "Badge", "Checkbox", "Button"], "approach": "جدول انتخاب‌پذیر با گزارش نتیجه از مصرف‌کننده", "states": ["default", "loading", "empty", "error"] },
+    { "id": "time-slot-selector", "kind": "pattern", "name": "انتخاب ساعت نوبت", "tier": 1, "requirementIds": ["appointments"], "coreExports": ["Button"], "approach": "دکمه‌های زمان با وضعیت رزرو و انتخاب و تاریخ دریافت‌شده از مصرف‌کننده", "states": ["default", "loading", "empty", "error"] }
   ],
   "approval": { "status": "pending", "approvedAt": null, "planHash": null }
 }

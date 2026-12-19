@@ -31,7 +31,7 @@ async function replaceMarker(file, marker, value) {
   await fs.writeFile(file, text.replaceAll(marker, value));
 }
 
-export async function createProject({ name, designSystem = "nasr", starterRoot = path.join(root, "templates/next-app"), designSystemsRoot = path.join(root, "Design_System"), outputRoot = path.join(root, "generated") }) {
+export async function createProject({ name, designSystem = "core", starterRoot = path.join(root, "templates/next-app"), designSystemsRoot = path.join(root, "Design_System"), outputRoot = path.join(root, "generated") }) {
   slug(name, "name");
   slug(designSystem, "design system");
   const source = path.join(designSystemsRoot, designSystem);
@@ -55,8 +55,8 @@ export async function createProject({ name, designSystem = "nasr", starterRoot =
   let claimed = false;
   try {
     for (const entry of starterFiles) await copyTree(path.join(starterRoot, entry), path.join(stage, entry));
-    if (designSystem === "nasr") {
-      await copyTree(path.join(root, "templates/nasr-demo/src"), path.join(stage, "src"));
+    if (designSystem === "core") {
+      await copyTree(path.join(root, "templates/core-demo/src"), path.join(stage, "src"));
     }
     await copyTree(source, path.join(stage, "src/design-system"));
     for (const file of ["package.json", "package-lock.json"]) {
@@ -70,7 +70,7 @@ export async function createProject({ name, designSystem = "nasr", starterRoot =
       await fs.writeFile(target, JSON.stringify(manifest, null, 2) + "\n");
     }
     await replaceMarker(path.join(stage, "README.md"), "__PROJECT_NAME__", name);
-    if (designSystem === "nasr") {
+    if (designSystem === "core") {
       await fs.writeFile(path.join(stage, "src/app/identity.json"), JSON.stringify({displayName: name}));
     } else await replaceMarker(path.join(stage, "src/app/page.tsx"), "__PROJECT_NAME__", name);
     await replaceMarker(path.join(stage, "src/app/layout.tsx"), "__PROJECT_NAME__", name);

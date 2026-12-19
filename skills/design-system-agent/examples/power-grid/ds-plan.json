@@ -5,7 +5,7 @@
     "displayName": "مدیریت حوادث شبکه برق",
     "subtitle": "دیسپاچینگ، عملیات میدانی و استعلام خاموشی"
   },
-  "designSystem": "nasr",
+  "designSystem": "core",
   "strategy": "theme-and-extend",
   "foundation": {
     "primary": "--ds-color-background-primary",
@@ -164,7 +164,7 @@
       "requirementIds": [
         "app-shell"
       ],
-      "nasrExports": [
+      "coreExports": [
         "AppShell"
       ],
       "approach": "پوسته واکنش‌گرا برای محیط‌های دسکتاپ و موبایل",
@@ -182,7 +182,7 @@
       "requirementIds": [
         "incident-queue"
       ],
-      "nasrExports": [
+      "coreExports": [
         "Table",
         "Badge",
         "FilterBar",
@@ -206,7 +206,7 @@
       "requirementIds": [
         "field-mission"
       ],
-      "nasrExports": [
+      "coreExports": [
         "Card",
         "Badge",
         "Button",
@@ -230,7 +230,7 @@
       "requirementIds": [
         "safety-lock"
       ],
-      "nasrExports": [
+      "coreExports": [
         "Card",
         "Badge",
         "Checkbox",
@@ -254,7 +254,7 @@
       "requirementIds": [
         "public-status"
       ],
-      "nasrExports": [
+      "coreExports": [
         "Card",
         "TextField",
         "Badge",

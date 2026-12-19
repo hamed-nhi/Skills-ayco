@@ -29,13 +29,13 @@ import sys
 with ZipFile(sys.argv[1]) as archive:
     for item in archive.infolist():
         name = PurePosixPath(item.filename)
-        if name.parts[:1] not in {("design-system",), ("nasr-app",)} and item.filename not in {"ds-contract.json", "ds-plan.json", "USAGE.md"}:
+        if name.parts[:1] not in {("design-system",), ("core-app",)} and item.filename not in {"ds-contract.json", "ds-plan.json", "USAGE.md"}:
             continue
         if name.is_absolute() or ".." in name.parts or chr(92) in item.filename or ":" in item.filename or stat.S_ISLNK(item.external_attr >> 16):
             raise ValueError(f"Unsafe archive path: {item.filename}")
         if item.is_dir():
             continue
-        parts = name.parts[1:] if name.parts[:1] == ("nasr-app",) else name.parts
+        parts = name.parts[1:] if name.parts[:1] == ("core-app",) else name.parts
         target = Path(sys.argv[2]).joinpath(*parts)
         target.parent.mkdir(parents=True, exist_ok=True)
         with archive.open(item) as source, target.open("xb") as destination:

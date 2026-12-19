@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "project": "licensing",
   "runId": "",
-  "designSystem": "nasr",
+  "designSystem": "core",
   "planHash": "",
   "integration": {
     "installPath": "src/design-system",

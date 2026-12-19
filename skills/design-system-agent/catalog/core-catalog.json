@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "designSystem": "nasr",
+  "designSystem": "core",
   "dependencies": [
     "jalaali-js",
     "react",
@@ -23535,7 +23535,7 @@
     },
     {
       "subject": "Jalali dates",
-      "guidance": "Include jalaali-js when consuming Nasr's date-picker exports. The Next.js starter already declares it."
+      "guidance": "Include jalaali-js when consuming Core's date-picker exports. The Next.js starter already declares it."
     },
     {
       "subject": "Font assets",

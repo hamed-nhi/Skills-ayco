@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "project": "clinic",
   "runId": "",
-  "designSystem": "nasr",
+  "designSystem": "core",
   "planHash": "",
   "integration": {
     "installPath": "src/design-system",

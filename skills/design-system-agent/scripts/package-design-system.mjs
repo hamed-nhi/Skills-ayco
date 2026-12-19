@@ -14,7 +14,7 @@ try {
   const report = await readJson(verification);
   if (report.status !== "READY" || report.runId !== runId || report.project !== (plan.project.slug ?? plan.project) ||
       report.planHash !== plan.approval.planHash || !report.prototypePages?.length || report.sourceHash !== await sourceHash(gallery)) {
-    throw new Error("A READY report covering the Nasr prototype and current gallery source is required");
+    throw new Error("A READY report covering the Core prototype and current gallery source is required");
   }
   if (plan.schemaVersion === 4 && ["visibleContent", "shellPagination", "contrast", "lint", "accessibility", "sourceIntegrity"].some(name => report.gates?.[name]?.status !== "PASS")) {
     throw new Error("All six verification gates must pass for schema version 4");
@@ -96,9 +96,9 @@ for file in sorted((app / "src").rglob("*")):
     if file.is_symlink():
         raise ValueError(f"Unexpected symlink: {file}")
     if file.is_file():
-        entries["nasr-app/" + rel.as_posix()] = file.read_bytes()
+        entries["core-app/" + rel.as_posix()] = file.read_bytes()
 for name in ("README.md", ".gitignore", "package.json", "package-lock.json", "tsconfig.json", "next.config.ts", "eslint.config.mjs"):
-    entries["nasr-app/" + name] = (app / name).read_bytes()
+    entries["core-app/" + name] = (app / name).read_bytes()
 if not {"design-system/index.ts", "design-system/styles/index.css"} <= entries.keys():
     raise ValueError("Missing design system entry point or styles")
 if (metadata / "ds-contract.json").exists():

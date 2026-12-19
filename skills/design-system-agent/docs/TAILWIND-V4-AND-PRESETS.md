@@ -1,16 +1,16 @@
 # Tailwind CSS v4 Starter Kit, Presets & Data-Rich AI UI Conventions
 
-This guide extends the `design-system-agent` skill with a **Stack B (Tailwind CSS v4 + React/Vite)** option alongside the default **Stack A (Nasr CSS Modules + Next.js Gallery)**, plus reusable dark-first presets and battle-tested patterns for analytical, BI, and AI-assistant interfaces.
+This guide extends the `design-system-agent` skill with a **Stack B (Tailwind CSS v4 + React/Vite)** option alongside the default **Stack A (Core CSS Modules + Next.js Gallery)**, plus reusable dark-first presets and battle-tested patterns for analytical, BI, and AI-assistant interfaces.
 
 ---
 
 ## 1. Choosing Between Stack A and Stack B
 
-| Criterion | Stack A: Nasr CSS Modules + Next.js | Stack B: Tailwind CSS v4 + React/Vite |
+| Criterion | Stack A: Core CSS Modules + Next.js | Stack B: Tailwind CSS v4 + React/Vite |
 | --- | --- | --- |
 | **Best for** | Enterprise/government portals needing Jalali DatePicker, Schema v4 governance, 6-gate `axe-core` verification, and Next.js App Router starter | Rapid AI/BI dashboards, chat assistants, or custom React/Vite apps using `@theme` CSS tokens |
-| **Tokens** | `Design_System/nasr/styles/` (`--ds-*` CSS variables + `theme-overrides.css`) | `presets/warm-charcoal-terracotta/tokens.tailwind-v4.css` (`@theme` `--color-*`, `--text-*`, `--radius-*`) |
-| **Components** | `Design_System/nasr/components/` | `templates/tailwind-v4-kit/src/components/ui/` |
+| **Tokens** | `Design_System/core/styles/` (`--ds-*` CSS variables + `theme-overrides.css`) | `presets/warm-charcoal-terracotta/tokens.tailwind-v4.css` (`@theme` `--color-*`, `--text-*`, `--radius-*`) |
+| **Components** | `Design_System/core/components/` | `templates/tailwind-v4-kit/src/components/ui/` |
 | **Showcase** | `templates/ds-gallery/` (`/gallery`) | `templates/tailwind-v4-kit/src/features/design-system/DesignSystemShowcase.tsx` (DEV-only) |
 
 ---
@@ -19,7 +19,7 @@ This guide extends the `design-system-agent` skill with a **Stack B (Tailwind CS
 
 This dark-first RTL preset pairs deep warm charcoal surfaces (`#121110` → `#201d1a` → `#2a2622`) with smoky terracotta accents (`#9c4d33` fill with `5.33:1` WCAG AA contrast against `#f5f2eb` text, `#b86e53` border/icon accent) and earthy semantic states (`#5a8a5e` olive success, `#c28b38` amber warning, `#b33939` crimson error, `#527c94` slate info).
 
-- **In Stack A (Nasr):** Merge `darkThemeOverrides` from `presets/warm-charcoal-terracotta/nasr-overrides.json` into `ds-plan.json` (setting `discoverySummary.themeMode` to `"dark"` or `"dual"`). All `--ds-*` token names are verified against `Design_System/nasr/styles/color/`.
+- **In Stack A (Core):** Merge `darkThemeOverrides` from `presets/warm-charcoal-terracotta/core-overrides.json` into `ds-plan.json` (setting `discoverySummary.themeMode` to `"dark"` or `"dual"`). All `--ds-*` token names are verified against `Design_System/core/styles/color/`.
 - **In Stack B (Tailwind v4):** Copy `presets/warm-charcoal-terracotta/tokens.tailwind-v4.css` to `src/index.css`, import your local `Vazirmatn` or `IRANSansX` font-face CSS at the top, and copy `templates/tailwind-v4-kit/src/components/ui/` and `src/contexts/` into your app.
 
 ---

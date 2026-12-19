@@ -6,7 +6,7 @@
                     "subtitle":  "زبان طراحی خدمات بیمه‌شده و میز کار کارشناس"
                 },
     "runId":  "social-insurance-pm-v11",
-    "designSystem":  "nasr",
+    "designSystem":  "core",
     "planHash":  "9bd616617ff2301a0dfc256fbcd5109ecba76c3319b3f7c7fc1f87ec7e2ab0c9",
     "integration":  {
                         "installPath":  "src/design-system",

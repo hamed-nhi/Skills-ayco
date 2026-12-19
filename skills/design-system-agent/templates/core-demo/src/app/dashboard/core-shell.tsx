@@ -5,7 +5,7 @@ import { AdminAvatar, AdminNav } from "@/shared/ui/admin-ui";
 import { MobileNav } from "./mobile-nav";
 import styles from "./dashboard.module.css";
 
-export async function NasrShell({ children }: Readonly<{ children: React.ReactNode }>) {
+export async function CoreShell({ children }: Readonly<{ children: React.ReactNode }>) {
   const csrf = await logoutToken();
   const navigation = [
     { href: "/dashboard", label: "نمای کلی" },

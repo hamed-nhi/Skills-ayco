@@ -201,7 +201,7 @@
       "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
     },
     "designSystem": {
-      "const": "nasr"
+      "const": "core"
     },
     "planHash": {
       "type": "string",

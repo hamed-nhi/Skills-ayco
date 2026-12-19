@@ -35,43 +35,43 @@ function contrastChecks(values) {
   });
 }
 
-async function verifyNasrDemo(request) {
+async function verifyCoreDemo(request) {
   async function page(route, expected, headers = {}) {
     const response = await request(route, { headers });
     const markup = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
     if (!response.ok || nextError.test(markup) || !markup.includes(expected)) {
-      throw new Error(`Nasr demo check failed at ${route} (HTTP ${response.status}): expected ${expected}`);
+      throw new Error(`Core demo check failed at ${route} (HTTP ${response.status}): expected ${expected}`);
     }
     return markup;
   }
   await page("/starter", "ورود با حساب آموزشی");
   const guarded = await request("/dashboard");
   if (guarded.status !== 307 || guarded.headers.get("location") !== "/starter" ||
-      (await request("/api/session-check")).status !== 401) throw new Error("Nasr dashboard must require a demo session");
+      (await request("/api/session-check")).status !== 401) throw new Error("Core dashboard must require a demo session");
 
   const entry = await request("/login/start", { method: "POST" });
-  const cookie = entry.headers.getSetCookie().find((value) => value.startsWith("nasr-demo-session="))?.split(";")[0];
+  const cookie = entry.headers.getSetCookie().find((value) => value.startsWith("core-demo-session="))?.split(";")[0];
   if (entry.status !== 303 || entry.headers.get("location") !== "/dashboard" || !cookie) {
-    throw new Error("Nasr demo login did not create a session");
+    throw new Error("Core demo login did not create a session");
   }
   const headers = { cookie };
-  if ((await request("/api/session-check", { headers })).status !== 204) throw new Error("Nasr demo session was not recognized");
+  if ((await request("/api/session-check", { headers })).status !== 204) throw new Error("Core demo session was not recognized");
   await page("/dashboard", "داشبورد مدیریت", headers);
   const users = await page("/dashboard/users", "آزاده نمونه", headers);
   const detail = users.match(/href="(\/dashboard\/users\/[a-f0-9-]{36})"/)?.[1];
-  if (!detail) throw new Error("Nasr demo users list has no detail link");
+  if (!detail) throw new Error("Core demo users list has no detail link");
   await page(detail, "جزئیات کاربر", headers);
   await page("/dashboard/users/new", "ثبت کاربر", headers);
   await page("/dashboard/roles", "مدیر نمونه", headers);
   const logoutPage = await page("/signout", "تأیید خروج", headers);
   const csrf = logoutPage.match(/<input\b(?=[^>]*\bname="csrf")(?=[^>]*\bvalue="([^"]+)")[^>]*>/)?.[1];
-  if (!csrf) throw new Error("Nasr demo logout form has no CSRF value");
+  if (!csrf) throw new Error("Core demo logout form has no CSRF value");
   if ((await request("/logout", { method: "POST", headers, body: new URLSearchParams({ csrf: "invalid" }) })).status !== 403) {
-    throw new Error("Nasr demo logout accepted an invalid CSRF value");
+    throw new Error("Core demo logout accepted an invalid CSRF value");
   }
   const exit = await request("/logout", { method: "POST", headers, body: new URLSearchParams({ csrf }) });
   if (exit.status !== 303 || exit.headers.get("location") !== "/" ||
-      (await request("/api/session-check", { headers })).status !== 401) throw new Error("Nasr demo logout did not end the session");
+      (await request("/api/session-check", { headers })).status !== 401) throw new Error("Core demo logout did not end the session");
   return ["/", "/starter", "/gallery", "/dashboard", "/dashboard/users", "/dashboard/users/[id]", "/dashboard/users/new", "/dashboard/roles", "/signout"];
 }
 
@@ -596,7 +596,7 @@ async function smoke(request, { project, items, approval, designPrinciples = [],
     for (const label of [project.displayName ?? project, project.subtitle].filter(Boolean)) {
       if (!text.includes(escapeHtml(label))) failures.push(route+": missing project identity "+label);
     }
-    if (/محیط آموزشی (?:قالب )?نصر/.test(text)) failures.push(route+": template identity leakage");
+    if (/محیط آموزشی (?:قالب )?پایه/.test(text)) failures.push(route+": template identity leakage");
     let previous = -1;
     for (const id of ["principles","foundation","primitives","patterns","guidelines"]) {
       const position = text.indexOf('id="'+id+'"');
@@ -655,7 +655,7 @@ async function smoke(request, { project, items, approval, designPrinciples = [],
   }
   return {
     failures,
-    prototypePages: await verifyNasrDemo(request),
+    prototypePages: await verifyCoreDemo(request),
     checkedShowcaseStates: items.reduce((total, { states }) => total + states.length, 0),
     checkedStepNumbers: numbers.length,
     controlRows: [...markup.matchAll(/\bdata-ds-control-row(?:=|\s|>)/g)].length,

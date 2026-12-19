@@ -52,7 +52,7 @@ export async function loadPlan(file, approved = true) {
     throw new Error("Only theme-and-extend plans can override catalog tokens");
   }
   if (overrides.length || darkOverrides.length) {
-    const catalog = await readJson(path.join(root, "catalog", "nasr-catalog.json"));
+    const catalog = await readJson(path.join(root, "catalog", "core-catalog.json"));
     const rootTokens = catalog.tokens.filter(({ global, scope }) => global && scope.includes(":root")).map(({ name }) => name);
     for (const group of [overrides, darkOverrides]) {
     const tokens = new Set(rootTokens);

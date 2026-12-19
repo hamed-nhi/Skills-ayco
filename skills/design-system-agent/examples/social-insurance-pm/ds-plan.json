@@ -5,7 +5,7 @@
     "displayName": "تأمین اجتماعی",
     "subtitle": "زبان طراحی خدمات بیمه‌شده و میز کار کارشناس"
   },
-  "designSystem": "nasr",
+  "designSystem": "core",
   "strategy": "theme-and-extend",
   "designPrinciples": [
     {
@@ -53,7 +53,7 @@
       ]
     },
     "density": "متعادل در هر دو پنل",
-    "visualTone": "رسمی، خوانا و متکی به توکن‌ها و کامپوننت‌های نصر",
+    "visualTone": "رسمی، خوانا و متکی به توکن‌ها و کامپوننت‌های پایه",
     "followUps": [
       {
         "question": "ثبت مغایرت از کجا شروع شود؟",
@@ -86,52 +86,52 @@
     {
       "token": "--ds-color-primary-50",
       "value": "#edf9f7",
-      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی نصر"
+      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی پایه"
     },
     {
       "token": "--ds-color-primary-100",
       "value": "#d0f0eb",
-      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی نصر"
+      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی پایه"
     },
     {
       "token": "--ds-color-primary-200",
       "value": "#a7e2da",
-      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی نصر"
+      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی پایه"
     },
     {
       "token": "--ds-color-primary-300",
       "value": "#75ccc2",
-      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی نصر"
+      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی پایه"
     },
     {
       "token": "--ds-color-primary-400",
       "value": "#47acaa",
-      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی نصر"
+      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی پایه"
     },
     {
       "token": "--ds-color-primary-500",
       "value": "#196d73",
-      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی نصر"
+      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی پایه"
     },
     {
       "token": "--ds-color-primary-600",
       "value": "#08434a",
-      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی نصر"
+      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی پایه"
     },
     {
       "token": "--ds-color-primary-700",
       "value": "#114e55",
-      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی نصر"
+      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی پایه"
     },
     {
       "token": "--ds-color-primary-800",
       "value": "#0f4048",
-      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی نصر"
+      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی پایه"
     },
     {
       "token": "--ds-color-primary-900",
       "value": "#0b3038",
-      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی نصر"
+      "reason": "اعمال پالت فیروزه‌ای سازمانی روی مقیاس رنگ اصلی پایه"
     }
   ],
   "requirements": [
@@ -209,7 +209,7 @@
       "requirementIds": [
         "app-shell"
       ],
-      "nasrExports": [
+      "coreExports": [
         "Button"
       ],
       "approach": "پوستهٔ مرجع با هدر و ناحیهٔ ناوبری قابل تنظیم.",
@@ -225,7 +225,7 @@
       "requirementIds": [
         "insurance-history"
       ],
-      "nasrExports": [
+      "coreExports": [
         "Table",
         "Badge",
         "Button"
@@ -246,7 +246,7 @@
       "requirementIds": [
         "discrepancy-intake"
       ],
-      "nasrExports": [
+      "coreExports": [
         "Stepper",
         "TextField",
         "Button"
@@ -266,7 +266,7 @@
       "requirementIds": [
         "document-completion"
       ],
-      "nasrExports": [
+      "coreExports": [
         "FileUpload",
         "FileItem",
         "Badge",
@@ -288,7 +288,7 @@
       "requirementIds": [
         "request-timeline"
       ],
-      "nasrExports": [
+      "coreExports": [
         "Accordion",
         "Badge",
         "Button"
@@ -309,7 +309,7 @@
       "requirementIds": [
         "review-work-queue"
       ],
-      "nasrExports": [
+      "coreExports": [
         "Table",
         "Search",
         "Badge",
@@ -331,7 +331,7 @@
       "requirementIds": [
         "case-review"
       ],
-      "nasrExports": [
+      "coreExports": [
         "Accordion",
         "Badge",
         "FileItem"
@@ -352,7 +352,7 @@
       "requirementIds": [
         "review-outcome"
       ],
-      "nasrExports": [
+      "coreExports": [
         "TextField",
         "Button",
         "Badge"

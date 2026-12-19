@@ -213,7 +213,7 @@
     },
     "designSystem": {
       "enum": [
-        "nasr",
+        "core",
         null
       ]
     },
@@ -524,7 +524,7 @@
           "name",
           "tier",
           "requirementIds",
-          "nasrExports",
+          "coreExports",
           "approach",
           "states"
         ],
@@ -551,7 +551,7 @@
           "requirementIds": {
             "$ref": "#/$defs/nonEmptyList"
           },
-          "nasrExports": {
+          "coreExports": {
             "type": "array",
             "uniqueItems": true,
             "items": {
