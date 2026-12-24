@@ -8,6 +8,7 @@ A collection of standalone agent skills. Each skill lives in its own directory u
 | [architecture-designer](skills/architecture-designer/SKILL.md) | Define software architecture, module boundaries, data ownership, and infrastructure before implementation. |
 | [design-system-agent](skills/design-system-agent/SKILL.md) | Build and verify an RTL design system and package it for UI/UX handoff. |
 | [meeting-report](skills/meeting-report/SKILL.md) | Draft, revise, or verify meeting minutes from notes, transcripts, or accessible recordings. |
+| [persian-pro-writer](skills/persian-pro-writer/SKILL.md) | Write, revise, and audit formal or academic Persian while preserving the source document’s structure and evidence. |
 | [prompt-contract-auditor](skills/prompt-contract-auditor/SKILL.md) | Audit Generator vs. Evaluator alignment or v1.0 to v1.1 prompt changes with minimal, domain-safe surgical edits. |
 | [prompt-workflow-router](skills/prompt-workflow-router/SKILL.md) | Route prompt auditing, optimization, skill authoring, and evaluation tasks to the right skill with progressive disclosure. |
 | [voice-to-meeting-report](skills/voice-to-meeting-report/SKILL.md) | Turn meeting audio into formal Persian minutes using the bundled right-to-left Word template when requested. |
