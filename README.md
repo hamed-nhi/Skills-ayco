@@ -6,6 +6,8 @@ A collection of standalone agent skills. Each skill lives in its own directory u
 | --- | --- |
 | [agent-skill-scout](skills/agent-skill-scout/SKILL.md) | Compare agent skills, rules, and MCP servers using current sources and source inspection. |
 | [architecture-designer](skills/architecture-designer/SKILL.md) | Define software architecture, module boundaries, data ownership, and infrastructure before implementation. |
+| [ayco-simplify](skills/ayco-simplify/SKILL.md) | Visualize requirements, Mermaid, or code as standalone interactive HTML/SVG/WebM diagrams, explainers, and local code analysis with full Persian RTL and offline Mikhak font support. |
+| [ayco-simplify-pr](skills/ayco-simplify-pr/SKILL.md) | Explain git branch changes, diffs, GitHub pull requests, and GitLab merge requests with change-marked diagrams and story walkthroughs. Requires ayco-simplify. |
 | [design-system-agent](skills/design-system-agent/SKILL.md) | Build and verify an RTL design system and package it for UI/UX handoff. |
 | [meeting-report](skills/meeting-report/SKILL.md) | Draft, revise, or verify meeting minutes from notes, transcripts, or accessible recordings. |
 | [persian-pro-writer](skills/persian-pro-writer/SKILL.md) | Write, revise, and audit formal or academic Persian while preserving the source document’s structure and evidence. |

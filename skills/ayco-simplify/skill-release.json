@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "skillId": "ayco-simplify",
+  "channel": "stable",
+  "version": "3.4.0",
+  "source": {
+    "repository": "https://github.com/hamed-nhi/Skills-ayco"
+  },
+  "updateManifestUrl": "https://ayco-simplify.local/skill-updates/ayco-simplify/stable.json"
+}
