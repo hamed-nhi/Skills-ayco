@@ -7,7 +7,7 @@ A collection of standalone agent skills. Each skill lives in its own directory u
 | [agent-skill-scout](skills/agent-skill-scout/SKILL.md) | Compare agent skills, rules, and MCP servers using current sources and source inspection. |
 | [architecture-designer](skills/architecture-designer/SKILL.md) | Define software architecture, module boundaries, data ownership, and infrastructure before implementation. |
 | [ayco-simplify](skills/ayco-simplify/SKILL.md) | Visualize requirements, Mermaid, code, git diffs, GitHub PRs, and GitLab MRs as standalone interactive HTML/SVG/WebM diagrams, explainers, and local code analysis with full Persian RTL and offline Mikhak font support. |
-| [codebase-onboarding-fa](skills/codebase-onboarding-fa/SKILL.md) | Progressive, architectural Persian (RTL) codebase onboarding with Vazirmatn dark-mode HTML lessons, codebase maps, glossaries, and interactive quizzes. |
+| [codebase-onboarding-fa](skills/codebase-onboarding-fa/SKILL.md) | Progressive, architectural Persian (RTL) codebase onboarding for the AI-coding era: Vazirmatn dark-mode HTML lessons focused on architecture, structure, mechanics, component interactions, inputs/outputs, design decisions, and performance (no code minutiae). |
 | [design-system-agent](skills/design-system-agent/SKILL.md) | Build and verify an RTL design system and package it for UI/UX handoff. |
 | [meeting-report](skills/meeting-report/SKILL.md) | Draft, revise, or verify meeting minutes from notes, transcripts, or accessible recordings. |
 | [persian-pro-writer](skills/persian-pro-writer/SKILL.md) | Write, revise, and audit formal or academic Persian while preserving the source document’s structure and evidence. |
